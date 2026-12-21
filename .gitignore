@@ -4,3 +4,6 @@ dist/
 build/
 *.ipa
 .xtool/
+tools/foto/
+tools/ljud/ut/
+.secrets/

@@ -86,10 +86,10 @@ export const RUTTER = [
   { id: 'lovo', namn: ['Leafholm', 'Lövö'], pris: 14000, niva: 4, x: 70, y: 70 },
   { id: 'palmvik', namn: ['Palm Cove', 'Palmvik'], pris: 70000, niva: 5, x: 84, y: 54 },
   { id: 'bergstad', namn: ['Peakton', 'Bergstad'], pris: 350000, niva: 6, x: 18, y: 18 },
-  { id: 'isfjord', namn: ['Icefjord', 'Isfjord'], pris: 1800000, niva: 7, x: 58, y: 10 },
-  { id: 'korallon', namn: ['Coral Isle', 'Korallön'], pris: 9000000, niva: 8, x: 88, y: 84 },
-  { id: 'okenport', namn: ['Dune Gate', 'Ökenport'], pris: 45000000, niva: 9, x: 12, y: 80 },
-  { id: 'fjarranstad', namn: ['Farhaven', 'Fjärranstad'], pris: 220000000, niva: 10, x: 90, y: 16 },
+  { id: 'isfjord', namn: ['Icefjord', 'Isfjord'], pris: 1200000, niva: 7, x: 58, y: 10 },
+  { id: 'korallon', namn: ['Coral Isle', 'Korallön'], pris: 5000000, niva: 8, x: 88, y: 84 },
+  { id: 'okenport', namn: ['Dune Gate', 'Ökenport'], pris: 20000000, niva: 9, x: 12, y: 80 },
+  { id: 'fjarranstad', namn: ['Farhaven', 'Fjärranstad'], pris: 80000000, niva: 10, x: 90, y: 16 },
 ];
 export const RUTT_BONUS = 0.25;        // +25 % biljettpris per öppen rutt
 

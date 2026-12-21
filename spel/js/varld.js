@@ -118,7 +118,7 @@ export function uppdragIdag(){
   if(S.uppdrag.dag !== d){
     let fro = 0; for(const c of d) fro = (fro * 31 + c.charCodeAt(0)) | 0;
     const pool = D.UPPDRAG.slice(), lista = [];
-    for(let i = 0; i < 3; i++){ const j = Math.abs(fro + i * 7919) % pool.length; const u = pool.splice(j, 1)[0]; const skala = u.t === 'bygg' ? 1 : 1 + (S.niva - 1) * 0.6;
+    for(let i = 0; i < 3; i++){ const j = Math.abs(fro + i * 7919) % pool.length; const u = pool.splice(j, 1)[0]; const skala = u.t === 'bygg' ? 1 : u.t === 'tank' || u.t === 'incheck' ? 1 + (S.niva - 1) * 0.15 : 1 + (S.niva - 1) * 0.6;
       lista.push({ t: u.t, n: Math.max(1, Math.round(u.n * skala)), b: u.b, v: 0, tagen: false }); }
     S.uppdrag = { dag: d, lista, bonus: false };
   }
@@ -326,7 +326,7 @@ export function uppdatera(dt){
   if(V.spawnT <= 0){
     const behovet = Array.from({ length: S.gater }, (_, g) => Math.max(0, behov(g))).reduce((a, b) => a + b, 0);
     const iKo = V.koIn.length + V.folk.filter(f => f.lage === 'tillKo').length;
-    if(behovet > 0 && iKo < 10 && V.bilar.length < 2 && (S.guide.klar || V.guideFolk < 3)){
+    if(behovet > 0 && iKo < 10 && V.bilar.length < 2 && (S.guide.klar || (V.guideFolk < 3 && !V.bilar.length))){
       const n = S.guide.klar ? Math.min(behovet, 1 + ((Math.random() * Math.min(5, 1 + S.niva * 0.6)) | 0)) : 3;
       nyttFordon(n);
     }
@@ -423,14 +423,14 @@ export function stallUt(plats, typ){
   const pd = D.PYNTDATA[typ]; if(!pd || S.niva < pd.niva || !betala(pd.pris)) return false;
   S.pynt[plats] = typ; pa('byggt', 'pynt'); spara(); return true;
 }
-// rutten: med mynt, eller resten med biljetter (1 biljett = 1 % av priset, minst 1)
+// rutten: med mynt, eller resten med biljetter (hela rutten kostar 40 + 40 × nivån biljetter, mynten man har räknas av)
 export function oppnaRutt(id, medBiljetter = false){
   const r = D.RUTTER.find(x => x.id === id); if(!r || S.rutter.includes(id) || S.niva < r.niva) return false;
   if(medBiljetter){ const b = biljettRest(r); if(S.biljetter < b){ pa('saknar', 'biljetter'); return false; } S.biljetter -= b; S.mynt = Math.max(0, S.mynt - r.pris); }
   else if(!betala(r.pris)) return false;
   S.rutter.push(id); pa('rutt', r); if(!S.forsta.rutt){ S.forsta.rutt = 1; pa('stat', 'forsta_rutt'); } spara(); return true;
 }
-export const biljettRest = (r) => Math.max(1, Math.ceil(Math.max(0, r.pris - S.mynt) / r.pris * 100));
+export const biljettRest = (r) => Math.max(1, Math.ceil(Math.max(0, r.pris - S.mynt) / r.pris * (40 + 40 * r.niva)));
 
 // ================= köp i App Store =================
 export function geKop(k){

@@ -288,7 +288,7 @@ export const brygga = (len) => bild('brygga' + len, 10, len + 2, (P) => {
 // planen sedda uppifrån. Klasser: 0 Mås, 1 Tärna, 2 Svala, 3 Trana, 4 Albatross.
 // Ritas med nosen åt höger och vrids sedan till riktningen (0 ner, 1 upp, 2 vänster, 3 höger).
 // =====================================================================================
-export const PLANMATT = [[18, 22], [22, 26], [28, 28], [34, 30], [42, 32]];   // [längd, spännvidd]
+export const PLANMATT = [[22, 26], [26, 28], [32, 30], [38, 31], [44, 32]];   // [längd, spännvidd]
 function planHoger(P, k, farg, fi){
   const [L, S] = PLANMATT[k], cy = 1 + (S >> 1), kr = FARGER[farg] || FARGER.bla, b = k >= 3 ? 2 : 1;   // b = halva kroppens bredd
   const x0 = 1, x1 = x0 + L - 1;
@@ -355,7 +355,7 @@ const IK = {
   biljett(P){ P.rect(1, 4, 14, 9, F.kram[0]); P.rect(1, 4, 14, 2, F.bla[2]); P.rect(10, 6, 1, 7, F.kram[2]); for(let y = 7; y < 13; y += 2) P.px(10, y, F.kram[0]); P.rect(3, 8, 5, 1, F.bla[3]); P.rect(3, 10, 4, 1, F.kram[3]); P.rect(12, 8, 2, 3, F.orange[1]); },
   plan(P){ P.rect(2, 7, 12, 2, VIT[0]); P.rect(6, 2, 3, 12, VIT[1]); P.rect(6, 2, 3, 1, F.bla[2]); P.rect(6, 13, 3, 1, F.bla[2]); P.rect(1, 5, 2, 6, F.bla[2]); P.rect(13, 7, 2, 2, F.glas[2]); P.rect(3, 7, 10, 1, F.bla[1]); },
   stol(P){ P.rect(4, 2, 8, 8, ROD[2]); P.rect(5, 3, 6, 6, ROD[1]); P.rect(5, 3, 6, 1, ROD[0]); P.rect(3, 10, 10, 3, ROD[2]); P.rect(3, 10, 10, 1, ROD[1]); P.rect(4, 13, 1, 2, STEN[3]); P.rect(11, 13, 1, 2, STEN[3]); },
-  mane(P){ P.ellips(8, 8, 6, 6, GUL[1]); P.ellips(11, 6, 5, 5, -1); for(let y = 0; y < 16; y++) for(let x = 0; x < 16; x++){ const dx = x - 11, dy = y - 6; if(dx * dx + dy * dy <= 26 && P.get(x, y) >= 0) P.px(x, y, -1); } P.px(5, 6, GUL[0]); P.px(13, 12, VIT[0]); P.px(14, 3, VIT[0]); },
+  mane(P){ for(let y = 0; y < 16; y++) for(let x = 0; x < 16; x++){ const a = (x - 8) ** 2 + (y - 8) ** 2, b = (x - 11) ** 2 + (y - 6) ** 2; if(a <= 40 && b > 26) P.px(x, y, x + y < 12 ? GUL[0] : GUL[1]); } P.px(13, 12, VIT[0]); P.px(14, 3, VIT[0]); P.px(12, 1, VIT[1]); },
   krona(P){ P.rect(2, 7, 12, 6, GUL[1]); P.rect(2, 12, 12, 1, GUL[3]); for(const x of [2, 7, 12]) P.rect(x, 3, 2, 4, GUL[1]); P.px(2, 3, GUL[0]); P.px(7, 3, GUL[0]); P.rect(7, 9, 2, 2, ROD[1]); P.rect(3, 9, 2, 2, F.bla[1]); P.rect(11, 9, 2, 2, F.gron[1]); },
   bunt(P){ for(let i = 0; i < 3; i++){ P.rect(2 + i, 3 + i * 3, 11, 6, F.kram[i ? 1 : 0]); P.rect(2 + i, 3 + i * 3, 11, 1, F.bla[2]); } P.rect(6, 11, 3, 2, F.orange[1]); P.rect(10, 4, 4, 10, GUL[1]); P.rect(10, 4, 1, 10, GUL[0]); },
   gava(P){ P.rect(2, 6, 12, 8, ROD[1]); P.rect(2, 6, 12, 2, ROD[0]); P.rect(7, 6, 2, 8, GUL[1]); P.rect(1, 5, 14, 2, ROD[2]); P.rect(7, 5, 2, 2, GUL[2]); P.ellips(5, 3, 2, 1, GUL[1]); P.ellips(10, 3, 2, 1, GUL[1]); },
