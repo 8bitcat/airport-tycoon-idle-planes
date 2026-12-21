@@ -1,0 +1,470 @@
+// Flygplatsens tillstånd och simulering. S = sparfilen, V = det som bara finns medan spelet körs.
+// Resenärerna går gatan → incheckningskön → disken → säkerhetskön → kontrollen → (en butik) → sin gate → ombord.
+// Planen: landar på banan → taxar till gaten → avstigning → tankning och lastning → ombordstigning → taxar ut → lyfter.
+// Koordinater i bildpunkter på kartan (ritning.js KARTA). Händelser till skärmen går genom pa(namn, data).
+import { T as tr } from './i18n.js';
+import * as D from './data.js';
+import { KARTA as K, gateX, diskX, kontrollX, BUTIK, PLANMATT } from './ritning.js';
+import { NYCKEL } from './config.js';
+import { nyResenar, personal } from './folk.js';
+
+export const NU = () => Date.now();
+export const dagId = (t = NU()) => { const d = new Date(t); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+const veckaNr = (t = NU()) => Math.floor((t / 864e5 + 3) / 7);
+const LAGER = NYCKEL + '.spar';
+
+// ---------- händelser till skärmen ----------
+const lyss = [];
+export const nar = (fn) => lyss.push(fn);
+const pa = (n, d) => { for(const f of lyss) try { f(n, d); } catch(e){ console.error(e); } };
+
+// ================= sparfilen =================
+function ny(){
+  return { v: 1, mynt: 20, biljetter: 20, niva: 1, diskar: 1, kontroller: 0, gater: 1, bana: 0, banaB: false,
+    stn: { cafe: 0, bagage: 0, taxfree: 0, restaurang: 0, lounge: 0 }, pers: { incheckare: 0, markpersonal: 0, vakter: 0, vardinnor: 0, piloter: 0 },
+    klass: [0], pynt: [null, null, null, null, null], rutter: [], farg: 'bla', farger: ['bla'], ager: {},
+    avg: 0, res: 0, handla: 0, guide: { steg: 0, klar: false }, dag: { tagen: '', index: 0, svit: 0 },
+    uppdrag: { dag: '', lista: [], bonus: false }, charter: '', sist: NU(), takt: 0, sessioner: 0, erbj: {}, turbo: 0,
+    dagar: [], forsta: {}, tx: [], notisFragad: false, idag: { d: '', res: 0 }, skapad: NU(), varldKlar: false };
+}
+export let S = ny();
+export function ladda(){
+  let s = null; try { s = JSON.parse(localStorage.getItem(LAGER) || 'null'); } catch { /* trasig */ }
+  const forsta = !s;
+  const bas = ny();
+  S = Object.assign(bas, s || {});
+  for(const k of ['stn', 'pers', 'guide', 'dag', 'uppdrag', 'idag', 'erbj', 'forsta', 'ager']) S[k] = Object.assign(ny()[k], S[k] || {});
+  while(S.klass.length < S.gater) S.klass.push(0);
+  return forsta;
+}
+export function spara(){ S.sist = NU(); try { localStorage.setItem(LAGER, JSON.stringify(S)); } catch { /* fullt */ } }
+export function nollstall(){ S = ny(); spara(); }
+
+// ================= körtid =================
+export const V = { t: 0, folk: [], plan: [], bilar: [], koIn: [], koKon: [], disk: [], kon: [], extra: null,
+  bana: { A: null, B: null }, spawnT: 1.2, flyt: [], tjanatMin: [], lastTakt: 0, startTid: NU(), sparT: 0, nyLayout: 0, guideFolk: 0 };
+let nid = 1;
+
+// ================= uträkningar =================
+export const plats = (k) => D.PLAN[k];
+export const harLounge = () => S.stn.lounge > 0;
+export const pyntBonus = () => S.pynt.reduce((a, p) => a + (p ? D.PYNTDATA[p].bonus : 0), 0) / 100;
+export const forstaKlass = () => !!(S.ager.forstaklass || S.ager.helabolaget);
+export const nattflyg = () => !!(S.ager.nattflyg || S.ager.helabolaget);
+export const turbo = () => S.turbo > NU();
+export const veckansRutt = () => { const o = S.rutter; return o.length ? o[veckaNr() % o.length] : null; };
+export function biljettMult(rutt){
+  let m = 1 + D.RUTT_BONUS * S.rutter.length + pyntBonus() + 0.08 * S.pers.vardinnor + (harLounge() ? D.STATIONER.lounge.per * S.stn.lounge / 100 : 0);
+  if(rutt && rutt === veckansRutt()) m *= 1.5;
+  if(forstaKlass()) m *= 2;
+  if(turbo()) m *= 2;
+  return m;
+}
+export const flygTid = (k) => D.PLAN[k].flyg * (1 - 0.15 * S.pers.piloter);
+export const maxKlass = () => { let m = 0; D.PLAN.forEach((p, i) => { if(S.niva >= p.niva && S.bana >= p.bana) m = i; }); return m; };
+export const antalPlan = (k, a) => S.klass.slice(0, S.gater).filter(x => x >= k).length;
+export function nastaRutt(){ return D.RUTTER.find(r => !S.rutter.includes(r.id)) || null; }
+export function malVarde(m){
+  switch(m.t){
+    case 'avg': return [S.avg, m.n];
+    case 'res': return [S.res, m.n];
+    case 'disk': return [S.diskar, m.n];
+    case 'kontroll': return [S.kontroller, m.n];
+    case 'gate': return [S.gater, m.n];
+    case 'station': return [Math.min(m.n, S.stn[m.id] | 0), m.n];
+    case 'bana': return [Math.min(S.bana, m.n), m.n];
+    case 'banaB': return [S.banaB ? 1 : 0, 1];
+    case 'rutt': return [S.rutter.includes(m.id) ? 1 : 0, 1];
+    case 'plan': return [Math.min(antalPlan(m.k), m.a), m.a];
+  }
+  return [0, 1];
+}
+export const malKlart = (m) => { const [v, n] = malVarde(m); return v >= n; };
+export const aktuellaMal = () => (D.NIVAER[S.niva] || {}).mal || [];
+export function malText(m){
+  const nm = (p) => tr(p);
+  switch(m.t){
+    case 'avg': return tr(['Send off {0} flights', 'Skicka iväg {0} flyg'], m.n);
+    case 'res': return tr(['Fly {0} travellers', 'Flyg {0} resenärer'], fmt(m.n));
+    case 'disk': return tr(['{0} check-in desks', '{0} incheckningsdiskar'], m.n);
+    case 'kontroll': return m.n === 1 ? tr(['Build the security check', 'Bygg säkerhetskontrollen']) : tr(['{0} security lanes', '{0} säkerhetskontroller'], m.n);
+    case 'gate': return tr(['{0} gates', '{0} gater'], m.n);
+    case 'station': return m.n > 1 ? tr(['{0} at level {1}', '{0} i nivå {1}'], nm(D.STATIONER[m.id].namn), m.n) : tr(['Build: {0}', 'Bygg: {0}'], nm(D.STATIONER[m.id].namn));
+    case 'bana': return tr(['Build: {0}', 'Bygg: {0}'], nm(D.BANA[m.n].namn));
+    case 'banaB': return tr(['Build: {0}', 'Bygg: {0}'], nm(D.BANA_B.namn));
+    case 'rutt': return tr(['Open the route to {0}', 'Öppna rutten till {0}'], nm(D.RUTTER.find(r => r.id === m.id).namn));
+    case 'plan': return m.a === 1 ? tr(['A {0}', 'Ett {0}'], nm(D.PLAN[m.k].typ)) : tr(['{0} planes: {1} or bigger', '{0} plan: {1} eller större'], m.a, nm(D.PLAN[m.k].namn));
+  }
+  return '';
+}
+export const malIkon = (m) => ({ avg: 'plan', res: 'vaska', disk: 'disk', kontroll: 'skanner', gate: 'gate', station: D.STATIONER[m.id]?.ikon, bana: 'bana', banaB: 'bana', rutt: 'karta', plan: 'plan' })[m.t] || 'stjarna';
+export function fmt(n){
+  n = Math.floor(n);
+  if(n < 10000) return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+  const e = [[1e12, 'T'], [1e9, 'B'], [1e6, 'M'], [1e3, 'K']].find(([v]) => n >= v);
+  const x = n / e[0]; return (x < 100 ? x.toFixed(1).replace(/\.0$/, '') : Math.floor(x)) + e[1];
+}
+export const tidText = (s) => { s = Math.max(0, Math.ceil(s)); if(s < 60) return s + ' s'; const m = Math.ceil(s / 60); return m < 60 ? m + ' min' : Math.floor(m / 60) + ' h ' + (m % 60) + ' min'; };
+export const speldagar = () => S.dagar.length;
+function tjana(m, x, y){
+  m = Math.round(m); S.mynt += m; V.tjanatMin.push([NU(), m]);
+  if(S.uppdrag.dag === dagId()) uppdragSteg('tjana', m);
+  if(x != null) V.flyt.push({ x, y, text: '+' + fmt(m), ikon: 'mynt', t: V.t });
+}
+
+// ================= dagens uppdrag =================
+export function uppdragIdag(){
+  const d = dagId();
+  if(S.uppdrag.dag !== d){
+    let fro = 0; for(const c of d) fro = (fro * 31 + c.charCodeAt(0)) | 0;
+    const pool = D.UPPDRAG.slice(), lista = [];
+    for(let i = 0; i < 3; i++){ const j = Math.abs(fro + i * 7919) % pool.length; const u = pool.splice(j, 1)[0]; const skala = u.t === 'bygg' ? 1 : 1 + (S.niva - 1) * 0.6;
+      lista.push({ t: u.t, n: Math.max(1, Math.round(u.n * skala)), b: u.b, v: 0, tagen: false }); }
+    S.uppdrag = { dag: d, lista, bonus: false };
+  }
+  return S.uppdrag.lista;
+}
+export function uppdragSteg(t, n = 1){
+  for(const u of uppdragIdag()) if(u.t === t && !u.tagen && u.v < u.n){ u.v = Math.min(u.n, u.v + n); if(u.v >= u.n) pa('uppdragKlart', u); }
+}
+export const uppdragText = (u) => tr(D.UPPDRAG.find(x => x.t === u.t).text, fmt(u.n));
+export function taUppdrag(i){
+  const u = uppdragIdag()[i]; if(!u || u.tagen || u.v < u.n) return false;
+  u.tagen = true; S.biljetter += u.b;
+  if(!S.uppdrag.bonus && S.uppdrag.lista.every(x => x.tagen)){ S.uppdrag.bonus = true; S.biljetter += 25; pa('uppdragBonus'); }
+  spara(); return true;
+}
+export const uppdragVantar = () => uppdragIdag().some(u => u.v >= u.n && !u.tagen);
+
+// ================= resenärerna =================
+const utseende = (charter) => nyResenar(charter);
+export const LOOK = {
+  du: personal('pilot', 2, 2),         // flygledaren Siv i menyerna ritas med figur.js, på kartan som pilot
+  incheck: personal('incheck', 1, 1), vakt: personal('vakt', 3, 2), mark: personal('mark', 0, 0),
+  vard: personal('vard', 4, 3), pilot: personal('pilot', 1, 4), cafe: personal('cafe', 2, 5),
+};
+const koInPos = (i) => i < 8 ? [100 - 11 * i, 284] : [23 + 11 * (i - 8), 292];
+const koKonPos = (i) => [108 + 10 * Math.min(i, 8), 238 + (i > 8 ? 6 : 0)];
+const vantPos = (g, j) => [gateX(g) - 9 + (j % 4) * 6, 155 + (j >> 2) * 7];
+function ny_fig(x, y, o){ const f = Object.assign({ id: nid++, x, y, mal: [], lage: 'in', dir: 2, gar: false, t0: V.t, fart: 24, vant: 0 }, o); V.folk.push(f); return f; }
+const fig = (id) => V.folk.find(f => f.id === id);
+// efterfrågan: platser som saknar resenär, per gate
+function behov(g){
+  const p = V.plan[g]; if(!p || p.lage === 'taxiUt' || p.lage === 'startar') return 0;
+  const har = V.folk.filter(f => f.gate === g && f.lage !== 'ankomst').length + p.ombord;
+  return D.PLAN[p.klass].figurer - har;
+}
+function valjGate(){
+  let bast = -1, b = 0;
+  for(let g = 0; g < S.gater; g++){ const n = behov(g); if(n > b){ b = n; bast = g; } }
+  return bast;
+}
+function nyttFordon(antal){
+  const bus = antal >= 3;
+  V.bilar.push({ typ: bus ? 'buss' : 'taxi', x: 210, y: K.GATA + 15, lage: 'kommer', antal, t: V.t });
+  if(bus) pa('ljud', 'vaska');
+}
+function stigAv(bil){
+  for(let i = 0; i < bil.antal; i++){
+    const g = valjGate(); if(g < 0) break;
+    const p = V.plan[g], vikt = D.PLAN[p.klass].pax / D.PLAN[p.klass].figurer;
+    const f = ny_fig(bil.x - 4 + i * 3, K.GATA + 10, { gate: g, vikt, look: utseende(p.charter), charter: !!p.charter, vant: i * 0.35 });
+    f.mal = [[96, K.V3 + 6], [96, K.V3 - 4]];
+    f.lage = 'tillKo';
+    if(!S.guide.klar) V.guideFolk++;
+  }
+}
+function stallIKo(f){ V.koIn.push(f.id); f.lage = 'koIn'; ordnaKoIn(); }
+function ordnaKoIn(){ V.koIn.forEach((id, i) => { const f = fig(id); if(f){ const [x, y] = koInPos(i); f.mal = [[x, y]]; } }); }
+function ordnaKoKon(){ V.koKon.forEach((id, i) => { const f = fig(id); if(f){ const [x, y] = koKonPos(i); f.mal = [[x, y]]; } }); }
+const framme = (f) => !f.mal.length;
+// checka in nästa i kön på en ledig disk. av = 'du' | 'personal'
+export function checkaIn(av = 'du'){
+  if(!V.koIn.length){ if(av === 'du') pa('tom', 'incheck'); return false; }
+  const f = fig(V.koIn[0]); if(!f || !framme(f)){ return false; }
+  let d = -1; for(let i = 0; i < S.diskar; i++) if(!V.disk[i]?.fig){ d = i; break; }
+  if(d < 0){
+    if(av === 'du'){ // skynda på den som står vid disken
+      const upp = V.disk.find(x => x?.fig && x.tid > 0.35); if(upp){ upp.tid = 0.3; pa('ljud', 'stampel'); return true; }
+      pa('fullt', 'disk'); }
+    return false;
+  }
+  V.koIn.shift(); ordnaKoIn();
+  V.disk[d] = { fig: f.id, tid: av === 'du' ? 0.5 : D.INCHECK_TAKT[S.pers.incheckare] || 2 };
+  f.lage = 'tillDisk'; f.disk = d; f.mal = [[f.x, 270], [diskX(d), 270]];
+  if(av === 'du'){ pa('ljud', 'stampel'); uppdragSteg('incheck'); if(!S.forsta.incheck){ S.forsta.incheck = 1; pa('stat', 'forsta_incheckning'); } }
+  return true;
+}
+function efterDisk(f){
+  f.disk = null;
+  if(S.kontroller <= 0){ f.lage = 'tillLounge'; f.mal = [[96, 214], [96, 186]]; return; }
+  V.koKon.push(f.id); f.lage = 'koKon'; ordnaKoKon();
+}
+export function skanna(av = 'du'){
+  let n = 0;
+  for(const k of V.kon) if(k?.fig && k.tid > 0.3){ k.tid = 0.25; n++; }
+  if(av === 'du'){ if(n){ pa('ljud', 'skanner'); } else pa('tom', 'kontroll'); }
+  return n > 0;
+}
+function tillLounge(f){
+  // en butik på vägen? (öppna butiker, 40 % chans)
+  const oppna = Object.keys(BUTIK).filter(k => S.stn[k] > 0 && k !== 'lounge');
+  if(S.stn.lounge > 0 && f.charter) oppna.push('lounge');
+  if(oppna.length && Math.random() < 0.4){
+    const b = oppna[(Math.random() * oppna.length) | 0], [x0, x1] = BUTIK[b];
+    f.lage = 'tillButik'; f.butik = b; f.mal = [[96, 167], [(x0 + x1) / 2 + (Math.random() * 10 - 5), 171]]; return;
+  }
+  tillGate(f);
+}
+function tillGate(f){
+  const vid = V.folk.filter(x => x.gate === f.gate && (x.lage === 'vantar' || x.lage === 'tillGate')).length;
+  const [x, y] = vantPos(f.gate, vid % 8);
+  f.lage = 'tillGate'; f.mal = [[f.x, 167], [x, 167], [x, y]];
+}
+
+// ================= planen =================
+const BANA_Y = { A: K.A0 + (K.AH >> 1), B: K.B0 + (K.BH >> 1) };
+export function nyttPlan(g, borta = 3){
+  V.plan[g] = { g, klass: S.klass[g] || 0, lage: 'borta', t: borta, x: 260, y: BANA_Y.A, z: 40, dir: 2, vag: [], service: 0, ombord: 0, last: 5, charter: false, rutt: null, bana: null };
+}
+const standY = () => K.STAND;
+function satVag(p, punkter){ p.vag = punkter.map(q => ({ ...q })); }
+function startaLandning(p, bana){
+  p.bana = bana; V.bana[bana] = p; const y = BANA_Y[bana];
+  p.klass = S.klass[p.g] || 0;
+  if(!S.guide.klar && S.avg === 0) p.last = 5;
+  p.charter = S.guide.klar && S.charter !== dagId() && p.klass >= 0 && !V.plan.some(q => q && q.charter);
+  if(p.charter){ S.charter = dagId(); pa('charter', p); }
+  p.lage = 'landar'; p.x = 250; p.y = y; p.z = 34; p.dir = 2;
+  satVag(p, [{ x: 150, y, z: 0, f: 70 }, { x: 44, y, z: 0, f: 46 }, { x: 44, y: K.TAXI, z: 0, f: 18, slapp: 1 }, { x: gateX(p.g), y: K.TAXI, z: 0, f: 22 }, { x: gateX(p.g), y: standY(), z: 0, f: 14, dir: 0 }]);
+  pa('ljud', 'landa');
+}
+function startaUt(p){
+  p.lage = 'taxiUt'; p.dir = 0;
+  satVag(p, [{ x: gateX(p.g), y: K.TAXI, z: 0, f: 12, dir: 0 }, { x: 22, y: K.TAXI, z: 0, f: 24 }]);
+}
+function startaStart(p, bana){
+  p.bana = bana; V.bana[bana] = p; p.lage = 'startar'; const y = BANA_Y[bana];
+  satVag(p, [{ x: 22, y, z: 0, f: 18 }, { x: 30, y, z: 0, f: 20 }, { x: 128, y, z: 0, f: 62 }, { x: 260, y: y - 30, z: 40, f: 95 }]);
+  // biljettintäkten när planet lyfter
+  const r = S.rutter.length ? S.rutter[(S.avg) % S.rutter.length] : null;
+  p.rutt = r;
+  const pd = D.PLAN[p.klass], fyllt = p.vikter || 0;
+  let m = fyllt * pd.biljett * biljettMult(r);
+  if(p.charter) m *= 4;
+  tjana(m, p.x, p.y - 10);
+  if(p.charter){ S.biljetter += 15; V.flyt.push({ x: p.x + 10, y: p.y - 24, text: '+15', ikon: 'biljett', t: V.t }); }
+  S.avg++; S.res += Math.round(fyllt); uppdragSteg('avg'); uppdragSteg('res', Math.round(fyllt));
+  if(S.idag.d !== dagId()) S.idag = { d: dagId(), res: 0 }; S.idag.res += Math.round(fyllt);
+  p.last = p.ombord; p.ombord = 0; p.vikter = 0; p.charter = false;
+  pa('ljud', 'lyft'); pa('avgang', { p, m, rutt: r });
+  if(!S.forsta.avg){ S.forsta.avg = 1; pa('stat', 'forsta_vinst'); }
+}
+// spelaren trycker på planet: tankning och lastning går fortare
+export function tanka(g){
+  const p = V.plan[g]; if(!p) return false;
+  if(p.lage === 'service'){ p.service = Math.min(1, p.service + 0.34); pa('ljud', 'tanka'); uppdragSteg('tank'); if(!S.forsta.tank){ S.forsta.tank = 1; pa('stat', 'forsta_tankning'); } return true; }
+  if(p.lage === 'ombord'){ p.vantat = Math.max(p.vantat, 30); return true; }
+  return false;
+}
+function uppdateraPlan(p, dt){
+  // rörelse längs vägen
+  if(p.vag.length){
+    const m = p.vag[0], dx = m.x - p.x, dy = m.y - p.y, dz = (m.z ?? p.z) - p.z, d = Math.hypot(dx, dy), steg = m.f * dt * (turbo() ? 1.3 : 1);
+    if(m.dir != null) p.dir = m.dir; else if(Math.abs(dx) > Math.abs(dy)) p.dir = dx < 0 ? 2 : 3; else if(Math.abs(dy) > 0.5) p.dir = dy < 0 ? 1 : 0;
+    if(d <= steg){ p.x = m.x; p.y = m.y; p.z = m.z ?? p.z; p.vag.shift(); if(m.slapp && p.bana){ V.bana[p.bana] = null; p.bana = null; } }
+    else { const k = steg / d; p.x += dx * k; p.y += dy * k; p.z += dz * k; }
+    if(p.vag.length) return;
+  }
+  switch(p.lage){
+    case 'borta': p.t -= dt; if(p.t <= 0){ const b = !V.bana.A ? 'A' : S.banaB && !V.bana.B ? 'B' : null; if(b) startaLandning(p, b); else p.t = 0.5; } break;
+    case 'landar': p.lage = 'avstig'; p.t = 0; p.kvar = Math.min(6, p.last | 0); p.service = 0; break;
+    case 'avstig':
+      p.t -= dt;
+      if(p.kvar > 0 && p.t <= 0){ p.kvar--; p.t = 0.45; const f = ny_fig(gateX(p.g), 128, { lage: 'ankomst', look: utseende(false), vikt: 0 }); f.mal = [[gateX(p.g), 140], [3, 152]]; }
+      if(p.kvar <= 0 && p.t <= 0){ p.lage = 'service'; pa('ljud', 'dingdong'); }
+      break;
+    case 'service': {
+      const fart = D.MARK_FART[S.pers.markpersonal] * (1 + D.STATIONER.bagage.per / 100 * S.stn.bagage);
+      p.service = Math.min(1, p.service + fart * dt);
+      if(p.service >= 1){ p.lage = 'ombord'; p.vantat = 0; p.bordT = 0; pa('klarForOmbord', p); }
+      break; }
+    case 'ombord': {
+      p.vantat += dt; p.bordT -= dt;
+      const full = p.ombord >= D.PLAN[p.klass].figurer;
+      if(p.bordT <= 0){
+        const f = V.folk.find(x => x.gate === p.g && x.lage === 'vantar');
+        if(f && !full){ f.lage = 'ombordGar'; f.mal = [[gateX(p.g), 140], [gateX(p.g), 128]]; p.bordT = 0.4 / (1 + 0.35 * S.pers.vardinnor); }
+      }
+      const pavag = V.folk.some(x => x.gate === p.g && x.lage !== 'ankomst' && x.lage !== 'ombordGar');
+      const gar = V.folk.some(x => x.gate === p.g && x.lage === 'ombordGar');
+      if(!gar && (full || (p.ombord > 0 && (!pavag && p.vantat > 3 || p.vantat > 16)))) startaUt(p);
+      break; }
+    case 'taxiUt': { const b = !V.bana.A ? 'A' : S.banaB && !V.bana.B ? 'B' : null; if(b) startaStart(p, b); break; }
+    case 'startar': V.bana[p.bana] = null; p.bana = null; p.lage = 'borta'; p.t = flygTid(p.klass); p.x = 260; p.z = 40; break;
+  }
+}
+// Startpaketets extra propellerplan: landar och lyfter igen («touch and go») var 45:e sekund
+function uppdateraExtra(dt){
+  if(!S.ager.startpaket || !S.guide.klar) return;
+  const e = V.extra || (V.extra = { lage: 'borta', t: 20, x: 260, y: BANA_Y.A, z: 40, dir: 2, vag: [], klass: 0 });
+  if(e.vag.length){ const m = e.vag[0], dx = m.x - e.x, dy = m.y - e.y, d = Math.hypot(dx, dy) || 1, steg = m.f * dt; e.dir = dx < 0 ? 2 : 3;
+    if(d <= steg){ e.x = m.x; e.y = m.y; e.z = m.z; e.vag.shift(); if(m.tjana){ tjana(D.PLAN[0].pax * D.PLAN[0].biljett * biljettMult(null), e.x, e.y - 8); pa('ljud', 'lyft'); } if(m.slapp){ V.bana.A = null; } }
+    else { e.x += dx / d * steg; e.y += dy / d * steg; e.z += (m.z - e.z) * Math.min(1, steg / d); } return; }
+  if(e.lage === 'borta'){ e.t -= dt; if(e.t <= 0 && !V.bana.A){ V.bana.A = e; e.lage = 'tng'; e.x = 250; e.z = 34; const y = BANA_Y.A;
+    e.vag = [{ x: 140, y, z: 0, f: 70 }, { x: 70, y, z: 0, f: 40 }, { x: -60, y: y - 26, z: 36, f: 80, tjana: 0 }, { x: -70, y: y - 30, z: 40, f: 80, slapp: 1 }]; e.vag[2].tjana = 1; pa('ljud', 'landa'); } }
+  else if(e.lage === 'tng'){ e.lage = 'borta'; e.t = 45; e.x = 260; }
+}
+
+// ================= uppdateringen varje bildruta =================
+export function uppdatera(dt){
+  V.t += dt;
+  // plan till nya gater
+  for(let g = 0; g < S.gater; g++) if(!V.plan[g]) nyttPlan(g, g === 0 && !S.guide.klar ? 1.2 : 4 + g * 3);
+  // bilar med resenärer
+  V.spawnT -= dt;
+  if(V.spawnT <= 0){
+    const behovet = Array.from({ length: S.gater }, (_, g) => Math.max(0, behov(g))).reduce((a, b) => a + b, 0);
+    const iKo = V.koIn.length + V.folk.filter(f => f.lage === 'tillKo').length;
+    if(behovet > 0 && iKo < 10 && V.bilar.length < 2 && (S.guide.klar || V.guideFolk < 3)){
+      const n = S.guide.klar ? Math.min(behovet, 1 + ((Math.random() * Math.min(5, 1 + S.niva * 0.6)) | 0)) : 3;
+      nyttFordon(n);
+    }
+    V.spawnT = S.guide.klar ? Math.max(1.4, 4.6 - S.niva * 0.3 - S.rutter.length * 0.12) : 1;
+  }
+  for(const b of V.bilar){
+    if(b.lage === 'kommer'){ b.x -= 60 * dt; if(b.x <= 112){ b.x = 112; b.lage = 'star'; b.t = V.t; stigAv(b); } }
+    else if(b.lage === 'star'){ if(V.t - b.t > 1.6) b.lage = 'aker'; }
+    else { b.x -= 70 * dt; if(b.x < -40) b.bort = true; }
+  }
+  V.bilar = V.bilar.filter(b => !b.bort);
+  // personerna går
+  for(const f of V.folk){
+    if(f.vant > 0){ f.vant -= dt; continue; }
+    const m = f.mal[0];
+    if(m){
+      const dx = m[0] - f.x, dy = m[1] - f.y, d = Math.hypot(dx, dy), steg = f.fart * dt;
+      if(Math.abs(dx) > Math.abs(dy)) f.dir = dx < 0 ? 2 : 3; else if(Math.abs(dy) > 0.3) f.dir = dy < 0 ? 1 : 0;
+      f.gar = true;
+      if(d <= steg){ f.x = m[0]; f.y = m[1]; f.mal.shift(); } else { f.x += dx / d * steg; f.y += dy / d * steg; }
+      if(f.mal.length) continue;
+    }
+    f.gar = false;
+    switch(f.lage){
+      case 'tillKo': stallIKo(f); break;
+      case 'koIn': f.dir = 1; break;
+      case 'tillDisk': f.lage = 'vidDisk'; f.dir = 1; break;
+      case 'koKon': f.dir = 2; break;
+      case 'tillKontroll': f.lage = 'iKontroll'; f.dir = 1; break;
+      case 'genom': tillLounge(f); break;
+      case 'tillLounge': tillLounge(f); break;
+      case 'tillButik': f.lage = 'iButik'; f.dir = 0; f.handlaT = 1.3; break;
+      case 'iButik': f.handlaT -= dt; if(f.handlaT <= 0){ const st = D.STATIONER[f.butik], lv = S.stn[f.butik];
+        if(f.butik !== 'lounge'){ tjana(st.per * lv * (1 + 0.5 * (S.niva - 1)) * (turbo() ? 2 : 1), f.x, f.y - 30); S.handla++; uppdragSteg('handla'); pa('ljud', 'mynt'); }
+        tillGate(f); } break;
+      case 'tillGate': f.lage = 'vantar'; f.dir = 0; break;
+      case 'ombordGar': { const p = V.plan[f.gate]; if(p){ p.ombord++; p.vikter = (p.vikter || 0) + f.vikt; } f.bort = true; break; }
+      case 'ankomst': f.bort = true; break;
+    }
+  }
+  V.folk = V.folk.filter(f => !f.bort);
+  // diskarna
+  for(let i = 0; i < S.diskar; i++){
+    const d = V.disk[i];
+    if(d?.fig){ const f = fig(d.fig); if(!f){ V.disk[i] = null; continue; }
+      if(f.lage === 'vidDisk'){ d.tid -= dt; if(d.tid <= 0){ V.disk[i] = null; efterDisk(f); } } }
+  }
+  if(S.pers.incheckare > 0) for(let i = 0; i < S.diskar; i++){ if(!V.disk[i]?.fig){ if(!checkaIn('personal')) break; } }
+  // säkerhetskontrollen
+  for(let i = 0; i < S.kontroller; i++){
+    const k = V.kon[i];
+    if(k?.fig){ const f = fig(k.fig); if(!f){ V.kon[i] = null; continue; }
+      if(f.lage === 'iKontroll'){ k.tid -= dt; if(k.tid <= 0){ V.kon[i] = null; f.lage = 'genom'; f.mal = [[kontrollX[i], 186]]; } } }
+    else if(V.koKon.length){ const f = fig(V.koKon[0]); if(f && framme(f)){ V.koKon.shift(); ordnaKoKon(); V.kon[i] = { fig: f.id, tid: D.KONTROLL_TID[S.pers.vakter] };
+      f.lage = 'tillKontroll'; f.mal = [[kontrollX[i] + 6, 222], [kontrollX[i], 214]]; } }
+  }
+  // planen
+  for(let g = 0; g < S.gater; g++) if(V.plan[g]) uppdateraPlan(V.plan[g], dt);
+  uppdateraExtra(dt);
+  // flytande texter
+  V.flyt = V.flyt.filter(f => V.t - f.t < 1.5);
+  // intäkten per minut (till tiden borta)
+  const nu = NU(); V.tjanatMin = V.tjanatMin.filter(([t]) => nu - t < 300000);
+  if(nu - V.lastTakt > 30000){ V.lastTakt = nu; const sum = V.tjanatMin.reduce((a, [, m]) => a + m, 0), min = Math.min(5, (nu - V.startTid) / 60000); if(min > 0.5) S.takt = Math.round((S.takt || 0) * 0.6 + sum / Math.max(1, min) * 0.4); }
+  // nästa nivå
+  if(S.guide.klar && aktuellaMal().length && aktuellaMal().every(malKlart) && !S.varldKlar) nyNiva();
+  V.sparT += dt; if(V.sparT > 5){ V.sparT = 0; spara(); }
+}
+function nyNiva(){
+  if(S.niva >= D.MAXNIVA){ S.varldKlar = true; pa('varldKlar'); spara(); return; }
+  S.niva++; S.biljetter += 20; pa('niva', S.niva); spara();
+}
+
+// ================= byggen och köp med mynt =================
+function betala(p){ if(S.mynt < p){ pa('saknar', 'mynt'); return false; } S.mynt -= p; uppdragSteg('bygg'); V.nyLayout++; return true; }
+export const prisDisk = () => D.DISKAR[S.diskar]?.pris ?? null;
+export const prisKontroll = () => D.KONTROLLER[S.kontroller]?.pris ?? null;
+export const prisGate = () => D.GATER[S.gater]?.pris ?? null;
+export const prisBana = () => D.BANA[S.bana + 1]?.pris ?? null;
+export const prisStation = (id) => D.STATIONER[id].pris[S.stn[id]] ?? null;
+export const prisPersonal = (id) => D.PERSONAL[id].pris[S.pers[id] + 1] ?? null;
+export function byggDisk(){ const d = D.DISKAR[S.diskar]; if(!d || S.niva < d.niva || !betala(d.pris)) return false; S.diskar++; pa('byggt', 'disk'); spara(); return true; }
+export function byggKontroll(){ const d = D.KONTROLLER[S.kontroller]; if(!d || S.niva < d.niva || !betala(d.pris)) return false; S.kontroller++; pa('byggt', 'kontroll'); spara(); return true; }
+export function byggGate(){ const d = D.GATER[S.gater]; if(!d || S.niva < d.niva || !betala(d.pris)) return false; S.klass[S.gater] = 0; S.gater++; pa('byggt', 'gate'); spara(); return true; }
+export function byggBana(){ const d = D.BANA[S.bana + 1]; if(!d || S.niva < d.niva || !betala(d.pris)) return false; S.bana++; pa('byggt', 'bana'); spara(); return true; }
+export function byggBanaB(){ if(S.banaB || S.niva < D.BANA_B.niva || !betala(D.BANA_B.pris)) return false; S.banaB = true; pa('byggt', 'banaB'); spara(); return true; }
+export function byggStation(id){ const st = D.STATIONER[id], p = st.pris[S.stn[id]]; if(p == null || S.niva < st.niva || !betala(p)) return false; S.stn[id]++; pa('byggt', id); spara(); return true; }
+export function anstall(id){ const pd = D.PERSONAL[id], p = pd.pris[S.pers[id] + 1]; if(p == null || S.niva < pd.niva || !betala(p)) return false; S.pers[id]++; pa('anstallt', id); spara(); return true; }
+export function nyttPlanKlass(g, k){
+  const pd = D.PLAN[k]; if(!pd || k <= (S.klass[g] || 0) || k > maxKlass() || !betala(pd.pris)) return false;
+  S.klass[g] = k; pa('byggt', 'plan'); spara(); return true;
+}
+export function stallUt(plats, typ){
+  const pd = D.PYNTDATA[typ]; if(!pd || S.niva < pd.niva || !betala(pd.pris)) return false;
+  S.pynt[plats] = typ; pa('byggt', 'pynt'); spara(); return true;
+}
+// rutten: med mynt, eller resten med biljetter (1 biljett = 1 % av priset, minst 1)
+export function oppnaRutt(id, medBiljetter = false){
+  const r = D.RUTTER.find(x => x.id === id); if(!r || S.rutter.includes(id) || S.niva < r.niva) return false;
+  if(medBiljetter){ const b = biljettRest(r); if(S.biljetter < b){ pa('saknar', 'biljetter'); return false; } S.biljetter -= b; S.mynt = Math.max(0, S.mynt - r.pris); }
+  else if(!betala(r.pris)) return false;
+  S.rutter.push(id); pa('rutt', r); if(!S.forsta.rutt){ S.forsta.rutt = 1; pa('stat', 'forsta_rutt'); } spara(); return true;
+}
+export const biljettRest = (r) => Math.max(1, Math.ceil(Math.max(0, r.pris - S.mynt) / r.pris * 100));
+
+// ================= köp i App Store =================
+export function geKop(k){
+  if(k === 'startpaket'){ S.ager.startpaket = true; S.biljetter += 500; if(!S.farger.includes('rod')) S.farger.push('rod'); S.farg = 'rod'; }
+  else if(k === 'forstaklass') S.ager.forstaklass = true;
+  else if(k === 'nattflyg') S.ager.nattflyg = true;
+  else if(k === 'biljettbunt') S.biljetter += 5000;
+  else if(k === 'biljettficka') S.biljetter += 300;
+  else if(k === 'helabolaget'){ S.ager.helabolaget = S.ager.forstaklass = S.ager.nattflyg = true; S.biljetter += 8000; for(const f of D.FARGVAL) if(!S.farger.includes(f.id)) S.farger.push(f.id); }
+  else return false;
+  spara(); return true;
+}
+
+// ================= tiden borta och dagens gåva =================
+export function tidBorta(){
+  const borta = (NU() - (S.sist || NU())) / 1000;
+  if(borta < 120 || !S.guide.klar) return null;
+  const tak = (nattflyg() ? 24 : 8) * 3600;
+  const eff = Math.max(0.1, (S.pers.incheckare > 0 ? 1 : 0.3) * (S.pers.markpersonal > 0 ? 1 : 0.4));
+  const perS = Math.max(S.takt || 0, S.gater * 20) / 60;
+  const fick = Math.floor(perS * Math.min(borta, tak) * eff), miste = Math.floor(perS * Math.max(0, borta - tak) * eff);
+  if(fick < 5) return null;
+  S.mynt += fick; spara();
+  return { fick, miste, borta, tak };
+}
+export const gavaIdag = () => S.dag.tagen !== dagId();
+export function taGava(){
+  if(!gavaIdag()) return null;
+  const igar = dagId(NU() - 864e5);
+  S.dag.svit = S.dag.tagen === igar ? S.dag.svit + 1 : 1;
+  const k = D.DAGKORT[S.dag.index % 7], f = (1 + (S.niva - 1) * 1.5) * (1 + Math.min(1, (S.dag.svit - 1) * 0.1));
+  const m = Math.round((k.m || 0) * f), b = k.b || 0;
+  S.mynt += m; S.biljetter += b; S.dag.tagen = dagId(); S.dag.index++;
+  spara(); return { m, b, dag: ((S.dag.index - 1) % 7) + 1 };
+}
+export const gavaVarde = (i) => { const k = D.DAGKORT[i], f = 1 + (S.niva - 1) * 1.5; return { m: Math.round((k.m || 0) * f), b: k.b || 0, k }; };
+export { PLANMATT };

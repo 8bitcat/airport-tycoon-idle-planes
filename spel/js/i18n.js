@@ -1,36 +1,45 @@
-// Språken. All text i spelet är par [engelska, svenska]; L() väljer. Övriga språk slås upp med den engelska texten som
-// nyckel i js/i18n/<id>.js (export default { "English": "Översättning" }), och saknas en text visas engelskan.
-// {0}, {1} byts mot argument. Språket väljs före allt annat (top-level await); ett byte laddar om sidan.
-//   ?lang=de   tvingar ett språk (tester, skärmbilder)
-// 15 språk med latinska bokstäver, så att pixeltypsnittet (js/font.js) kan rita dem (BESLUT.md 2026-12-14).
-export const LANGS = [
+// Språket i flygplatsen. Varje text i koden skrivs som ett par: T(['English', 'Svenska'], ...arg).
+// Övriga 13 språk: js/i18n/<kod>.js exporterar { "English": "översättning" }. Saknas en rad visas engelskan.
+// ?lang=xx väljer språk för prov och skärmbilder. Byte av språk sparas och laddar om sidan.
+import { NYCKEL } from './config.js';
+
+export const SPRAKEN = [
   ['en', 'English'], ['sv', 'Svenska'], ['de', 'Deutsch'], ['fr', 'Français'], ['es', 'Español'], ['it', 'Italiano'],
   ['pt', 'Português'], ['nl', 'Nederlands'], ['da', 'Dansk'], ['nb', 'Norsk'], ['fi', 'Suomi'], ['pl', 'Polski'],
   ['tr', 'Türkçe'], ['id', 'Bahasa Indonesia'], ['ms', 'Bahasa Melayu'],
 ];
-const KEY = 'idleplanes.sprak';
-const IDS = LANGS.map((l) => l[0]);
-function pick() {
-  try { const q = new URLSearchParams(location.search).get('lang'); if (q && IDS.includes(q)) return q; } catch { /* ok */ }
-  try { const s = localStorage.getItem(KEY); if (s && IDS.includes(s)) return s; } catch { /* ok */ }
-  for (const l of (typeof navigator !== 'undefined' && (navigator.languages || [navigator.language])) || []) {
-    const b = String(l || '').toLowerCase().split('-')[0];
-    const id = b === 'no' || b === 'nn' ? 'nb' : b === 'in' ? 'id' : b;
-    if (IDS.includes(id)) return id;
-  }
+const KODER = new Set(SPRAKEN.map(s => s[0]));
+const SPARAD = NYCKEL + '.sprak';
+
+function forstaVal(){
+  const ur = (v) => { const b = String(v || '').toLowerCase().split(/[-_]/)[0]; const m = { no: 'nb', nn: 'nb', in: 'id' }[b] || b; return KODER.has(m) ? m : null; };
+  try { const q = ur(new URL(location.href).searchParams.get('lang')); if(q) return q; } catch { /* inget */ }
+  try { const s = ur(localStorage.getItem(SPARAD)); if(s) return s; } catch { /* inget */ }
+  const lista = (typeof navigator === 'object' && (navigator.languages || [navigator.language])) || [];
+  for(const l of lista){ const k = ur(l); if(k) return k; }
   return 'en';
 }
-export const LANG = typeof window !== 'undefined' ? pick() : 'en';
-let D = {};
-if (LANG !== 'en' && LANG !== 'sv') { try { D = (await import(`./i18n/${LANG}.js`)).default || {}; } catch (e) { console.warn('språket saknas:', LANG, e?.message); } }
-export const langName = (id = LANG) => (LANGS.find((l) => l[0] === id) || LANGS[0])[1];
-export function setLang(l) {
-  if (!IDS.includes(l) || l === LANG) return;
-  try { localStorage.setItem(KEY, l); } catch { /* ok */ }
-  try { const u = new URL(location.href); u.searchParams.delete('lang'); location.replace(u.toString()); } catch { location.reload(); }
+export const SPRAK = typeof window === 'object' ? forstaVal() : 'en';
+
+let ordbok = {};
+if(SPRAK !== 'en' && SPRAK !== 'sv'){
+  try { ordbok = (await import(`./i18n/${SPRAK}.js`)).default || {}; } catch(e){ console.warn('saknar språkfil', SPRAK); }
 }
-export function L(p, ...a) {
-  let s = Array.isArray(p) ? (LANG === 'sv' ? p[1] : LANG === 'en' ? p[0] : D[p[0]] ?? p[0]) : String(p ?? '');
-  a.forEach((v, i) => { s = s.split(`{${i}}`).join(String(v)); });
-  return s;
+
+export function T(par, ...arg){
+  let ut;
+  if(!Array.isArray(par)) ut = String(par ?? '');
+  else if(SPRAK === 'sv') ut = par[1];
+  else if(SPRAK === 'en') ut = par[0];
+  else ut = ordbok[par[0]] ?? par[0];
+  for(let i = 0; i < arg.length; i++) ut = ut.replaceAll('{' + i + '}', String(arg[i]));
+  return ut;
 }
+export const sprakNamn = (k = SPRAK) => (SPRAKEN.find(s => s[0] === k) || SPRAKEN[0])[1];
+export function bytSprak(k){
+  if(!KODER.has(k) || k === SPRAK) return;
+  try { localStorage.setItem(SPARAD, k); } catch { /* inget */ }
+  const u = new URL(location.href); u.searchParams.delete('lang'); location.replace(u.href);
+}
+// ett namn inne i en mening: små bokstäver, utom på tyska
+export const liten = (s) => SPRAK === 'de' ? s : s.charAt(0).toLowerCase() + s.slice(1);
