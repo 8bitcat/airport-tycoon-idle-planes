@@ -2,7 +2,8 @@
 //   node tools/storebilder.cjs [en|sv|de…|alla]   → app/store/skarmbilder/<spelspråk>/iphone69-N.png (1320×2868)
 //   node tools/storebilder.cjs iap                → app/store/iap/granskning.jpg (butiken med köpen, 1206×2622)
 // Bara 6,9" behövs: Apple skalar ner till 6,5" (UIDeviceFamily [1], ingen iPad).
-// Bilderna: 1 hotellet fullt med gäster, 2 byggmenyn, 3 personalen, 4 dagens gåva, 5 välkommen tillbaka med intjäningen.
+// Bilderna: 1 flygplatsen full av resenärer och plan, 2 världskartan med rutterna, 3 byggmenyn, 4 Sivs dagliga uppdrag,
+// 5 välkommen tillbaka med intjäningen.
 const fs = require('fs'), path = require('path'), http = require('http');
 const { chromium } = require('D:/Qisy/QISYFrontend/QISYFrontend-1/node_modules/playwright');
 const ROT = path.resolve(__dirname, '..'), SPEL = path.join(ROT, 'spel');
@@ -13,15 +14,15 @@ const VP = IAP ? { w: 402, h: 874 } : { w: 440, h: 956 };   // × 3 = 1206×2622
 const TYP = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.png': 'image/png', '.json': 'application/json', '.m4a': 'audio/mp4', '.ttf': 'font/ttf' };
 setTimeout(() => { console.error('tidsgräns'); process.exit(2); }, 1200000);
 
-// en spelare som kommit långt: fyra stjärnor, nästan alla rum på olika nivåer, restaurang, pool och spa, personal
+// en spelare som kommit långt: nivå 8, fem gater med jetplan, två banor, åtta rutter, stationer och personal
 function spar() {
   const nu = Date.now(), d = new Date(), idag = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-  const rum = {}; for (const [id, n] of Object.entries({ 101: 4, 102: 4, 201: 3, 202: 4, 203: 3, 301: 3, 302: 2, 401: 4, 402: 3, 501: 2, 502: 1 })) rum[id] = { niva: n };
-  return { v: 1, mynt: 48250, dia: 85, stj: 4, rum, anl: { restaurang: { klar: true }, pool: { klar: true }, spa: { klar: true } },
-    pers: { rec: 3, stad: 3, stadfart: 2, kock: 2, bo: 1 }, gaster: 412, nojda: 380, ager: {}, tema: {},
-    guide: { steg: 9, klar: true }, dag: { senast: idag, index: 4, svit: 5, tagen: idag }, vip: { dag: idag }, sist: nu,
-    takt: 0, sessioner: 30, erbj: { start: nu - 4e8, sedd: true }, turbo: 0, skapad: nu - 9 * 864e5, dagar: [idag], forsta: {}, tx: [],
-    notisFragad: true, vipKlar: 3, gIdag: { d: idag, n: 46 } };
+  return { v: 1, mynt: 642500, biljetter: 1850, niva: 8, diskar: 4, kontroller: 3, gater: 5, bana: 2, banaB: true, klass: [3, 2, 3, 2, 1],
+    stn: { cafe: 3, bagage: 2, taxfree: 2, restaurang: 1, lounge: 0 }, pers: { incheckare: 3, markpersonal: 3, vakter: 2, vardinnor: 2, piloter: 2 },
+    pynt: ['bank', 'vaxt', 'tavla', 'vaxt', 'bank'], rutter: ['solvik', 'norrhamn', 'kvarnby', 'lovo', 'palmvik', 'bergstad', 'isfjord'],
+    farg: 'bla', farger: ['bla'], ager: {}, avg: 2400, res: 61000, handla: 0, guide: { steg: 9, klar: true }, dag: { tagen: idag, index: 4, svit: 5 },
+    sist: nu, takt: 0, sessioner: 30, erbj: { startpaket: nu - 4e8 }, turbo: 0, dagar: [idag], forsta: {}, tx: [], notisFragad: true,
+    idag: { d: idag, res: 1240 }, skapad: nu - 9 * 864e5, varldKlar: false };
 }
 
 const srv = http.createServer((q, s) => { const f = path.join(SPEL, decodeURIComponent(q.url.split('?')[0])); if (!f.startsWith(SPEL) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { s.writeHead(404); return s.end(); }
@@ -31,7 +32,7 @@ const srv = http.createServer((q, s) => { const f = path.join(SPEL, decodeURICom
   for (const lang of SPRAK) {
     const pg = await br.newPage({ viewport: { width: VP.w, height: VP.h }, deviceScaleFactor: 3 });
     pg.on('pageerror', (e) => fel.push(`${lang}: ${e.message}`));
-    await pg.route(/stats\.8bitcat\.io|appar\.8bitcat\.io|hotel\.8bitcat\.io|github\.io/, (r) => r.fulfill({ status: 503, body: '' }));
+    await pg.route(/stats\.8bitcat\.io|appar\.8bitcat\.io|airport\.8bitcat\.io|github\.io/, (r) => r.fulfill({ status: 503, body: '' }));
     await pg.addInitScript((s) => { if (!sessionStorage.getItem('lagd')) { localStorage.clear(); localStorage.setItem('idleplanes.spar', JSON.stringify(s)); sessionStorage.setItem('lagd', '1'); } }, spar());
     await pg.goto(`http://127.0.0.1:${port}/index.html?lang=${lang}&notch=1${IAP ? '&testkop=1' : ''}`);
     await pg.waitForFunction(() => window.SPEL, null, { timeout: 60000 });
@@ -48,13 +49,19 @@ const srv = http.createServer((q, s) => { const f = path.join(SPEL, decodeURICom
     const mapp = path.join(ROT, 'app', 'store', 'skarmbilder', lang); fs.mkdirSync(mapp, { recursive: true });
     for (const f of fs.readdirSync(mapp)) if (f.startsWith('iphone69-')) fs.unlinkSync(path.join(mapp, f));
     let n = 0; const bild = async (vanta) => { await pg.waitForTimeout(vanta); n++; await pg.screenshot({ path: path.join(mapp, `iphone69-${n}.png`) }); };
-    // låt hotellet gå en stund så att bussen kommer, kön fylls och rummen får gäster
-    await pg.waitForTimeout(14000); await stang();
-    await bild(200);                                                          // 1 hotellet med gäster
-    await tryck(/^navbygg$/); await bild(300); await stang(); await pg.waitForTimeout(300);        // 2 byggmenyn
-    await tryck(/^navpersonal$/); await bild(300); await stang(); await pg.waitForTimeout(300);    // 3 personalen
-    await ev(() => { window.SPEL.T.modal = 'gava'; window.SPEL.T.mscroll = 0; }); await bild(500); await stang();   // 4 dagens gåva
-    await ev(() => { window.SPEL.T.modal = 'valkommen'; window.SPEL.T.mdata = { borta: 30600, fick: 18400, miste: 0, tak: 28800 }; }); await bild(600);   // 5 välkommen tillbaka
+    // låt flygplatsen gå en stund så att bussarna kommer, köerna fylls och planen går ombord
+    await ev(() => { for (let i = 0; i < 600; i++) window.SPEL.W.uppdatera(0.1); });
+    await pg.waitForTimeout(4000);
+    // vänta in ett ögonblick då minst fyra plan står vid gaterna (ombord, service eller avstigning)
+    await ev(() => { const V = window.SPEL.V, vid = () => V.plan.filter((p) => p && ['ombord', 'service', 'avstig'].includes(p.lage)).length;
+      const hist = {}; let i = 0; for (; i < 3000 && vid() < 4; i++){ window.SPEL.W.uppdatera(0.1); for (const p of V.plan) if (p) hist[p.lage] = (hist[p.lage] || 0) + 1; }
+      return i; });
+    await pg.waitForTimeout(1500); await stang();
+    await bild(200);                                                                               // 1 flygplatsen
+    await tryck(/^navkarta$/); await bild(500); await stang(); await pg.waitForTimeout(300);      // 2 världskartan
+    await tryck(/^navbygg$/); await bild(300); await stang(); await pg.waitForTimeout(300);       // 3 byggmenyn
+    await ev(() => { window.SPEL.oppna('uppdrag'); }); await bild(500); await stang();             // 4 Sivs uppdrag
+    await ev(() => { window.SPEL.oppna('valkommen', { borta: 30600, fick: 184000, miste: 0, tak: 28800 }); }); await bild(600);   // 5 välkommen tillbaka
     console.log(`✓ ${lang}: ${n} bilder`);
     await pg.close();
   }
