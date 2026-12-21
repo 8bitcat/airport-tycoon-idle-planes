@@ -1,5 +1,5 @@
 """HOTEL TYCOON: PIXEL RESORT — musik med ACE-Step v1 3.5B (lokalt, Apache 2.0), instrumentalt, egna melodier.
-Kopia av dino-zoo-tycoon-1.1/tools/ljud/gen_dz_musik.py. Filen hamnar i spel/audio/music/: lounge (hotellet,
+Kopia av dino-zoo-tycoon-1.1/tools/ljud/gen_dz_musik.py. Filen hamnar i spel/audio/music/: terminal (flygplatsen,
 slinga 60–90 s). Två tagningar; ht_valj.py väljer den bästa.
 
   set SANTA_LAS_I_SKRIPTET=1 & python santa_kor.py venv-ace/Scripts/python.exe <denna fil> lounge [--fro 3]
@@ -17,13 +17,13 @@ sys.path.insert(0, AI)
 
 ROT = os.path.dirname(os.path.abspath(__file__))
 UT = os.path.join(ROT, "ut", "musik")
-BAS = ("instrumental, original melody, no vocals, video game soundtrack for a cozy pixel art seaside hotel "
-       "tycoon game, high quality")
+BAS = ("instrumental, original melody, no vocals, video game soundtrack for a cozy pixel art small island "
+       "airport tycoon game, high quality")
 LATAR = {
-    # hotellet: lobbyn, gäster som checkar in, solnedgång vid havet
-    "lounge": (f"{BAS}, relaxed sunny beach lounge jazz, warm vibraphone melody with cheerful ukulele strumming, soft "
-               "brushed drums, gentle upright bass walking line, light bossa groove, cozy seaside hotel lobby at "
-               "golden hour, seamless loop, F major, 92 bpm", 110.0, (1, 2)),
+    # terminalen: resenärer med rullväskor, propellerplan som lyfter över havet, resglad morgon
+    "terminal": (f"{BAS}, light cheerful travel music, warm acoustic guitar fingerpicking with bright glockenspiel "
+                 "melody, soft shaker and gentle brushed snare, round upright bass, sunny holiday departure morning, "
+                 "breezy and hopeful, seamless loop, G major, 100 bpm", 110.0, (1, 2)),
 }
 
 

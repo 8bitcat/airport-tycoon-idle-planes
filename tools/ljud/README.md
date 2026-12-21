@@ -6,7 +6,7 @@ med venv:erna i `D:\GamesProjects\ai-ljud` (samma kedja som Dino Zoo Tycoon), in
 
 | Del | Antal | Modell | Skript |
 |---|---|---|---|
-| Musik: `lounge` (hotellet), sömlös slinga 60–90 s | 1 låt × 2 tagningar | ACE-Step | `gen_ht_musik.py` |
+| Musik: `terminal` (hotellet), sömlös slinga 60–90 s | 1 låt × 2 tagningar | ACE-Step | `gen_ht_musik.py` |
 | Effekter: grav, borste, klonk, krasch, hacka, spricka, hitta, trasig, mynt, kassa, kop, klick, pussla, vral, oh, fanfar | 16 ljud × 3 tagningar | Stable Audio Open | `gen_ht_sfx.py`, promptarna i `ht_promptar.py` |
 | Val, trimning, nivå, kodning till `spel/audio/`, `manifest.json`, README, kontroll | – | ingen GPU | `ht_valj.py auto` |
 | Commit av `spel/audio/` och notis till Carl i Tornet | – | – | `ht_commit.sh` |

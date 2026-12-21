@@ -4,7 +4,7 @@ Kopia av dino-zoo-tycoon-1.1/tools/ljud/dz_valj.py.
   venv-ace/Scripts/python ht_valj.py auto       trimma + mät alla varianter, välj bästa, koda sfx och musik,
                                                 manifest.json, README, kontroll
   venv-ace/Scripts/python ht_valj.py koda vral=2 klick=1 ...   tvinga ett val (sedan manifest + kontroll)
-  venv-ace/Scripts/python ht_valj.py musik lounge=1
+  venv-ace/Scripts/python ht_valj.py musik terminal=1
   venv-ace/Scripts/python ht_valj.py kontroll   längd, nivå och klipp för de kodade filerna
 Ingen lyssnar: valet görs på mått (tystnad, längd, klipp, sömmen i musiken).
 Effekterna jämnas till ungefär samma ljudstyrka (RMS i den hörbara delen), toppar högst -1,5 dBFS före AAC och
@@ -31,7 +31,7 @@ FFMPEG = shutil.which("ffmpeg") or (r"C:\Users\palss\AppData\Local\Microsoft\Win
                                      r".Winget.Source_8wekyb3d8bbwe\ffmpeg-9.0.1-full_build\bin\ffmpeg.exe")
 
 # musik: (slinga?, min s, max s)
-LATAR = {"lounge": (True, 60.0, 90.0)}
+LATAR = {"terminal": (True, 60.0, 90.0)}
 # sfx: (minsta önskade längd, längsta längd) i s
 LANGD = {"pling": (0.4, 1.2), "dorr": (0.2, 0.8), "buss": (0.8, 2.0), "hjarta": (0.3, 0.9), "oj": (0.2, 0.7),
          "stad": (0.4, 1.2), "bygg": (0.5, 1.4), "mynt": (0.15, 0.6), "kassa": (0.5, 1.2), "kop": (0.3, 0.9),

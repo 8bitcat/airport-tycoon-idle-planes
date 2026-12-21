@@ -13,12 +13,12 @@ fi
 KONTROLL=$(grep "^FEL:" tools/ljud/ut/valj.log 2>/dev/null | tail -1)
 git add -- spel/audio
 if git diff --cached --quiet -- spel/audio; then echo "$(date '+%F %T') ht_commit: inget nytt i spel/audio"; exit 0; fi
-git commit -q -m "feat(ljud): egen AI-musik och 13 effekter (ACE-Step + Stable Audio, lokalt)
+git commit -q -m "feat(ljud): egen AI-musik och 16 effekter (ACE-Step + Stable Audio, lokalt)
 
-Loungemusiken är en sömlös slinga från ACE-Step, och effekterna för receptionen, städningen,
-bygget och kassan är från Stable Audio Open, gjorda på det egna grafikkortet. Bästa tagningen
+Terminalmusiken är en sömlös slinga från ACE-Step, och effekterna för planen, incheckningen,
+kontrollen och kassan är från Stable Audio Open, gjorda på det egna grafikkortet. Bästa tagningen
 valdes på mått av tools/ljud/ht_valj.py; manifest.json listar filerna. Kontroll: ${KONTROLL:-?}
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" -- spel/audio \
-  && { echo "$(date '+%F %T') ht_commit: $(git log -1 --oneline)"; klart ljud "Airport Tycoon: 1 låt och 13 ljud är klara och committade (spel/audio, $(git log -1 --format=%h)). Kontroll: ${KONTROLL:-?}"; } \
+  && { echo "$(date '+%F %T') ht_commit: $(git log -1 --oneline)"; klart ljud "Airport Tycoon: 1 låt och 16 ljud är klara och committade (spel/audio, $(git log -1 --format=%h)). Kontroll: ${KONTROLL:-?}"; } \
   || { echo "$(date '+%F %T') ht_commit: commit misslyckades"; klart annat "Airport Tycoon ljud är gjorda men commit misslyckades; se tools/ljud/ut/kedja.log."; }
