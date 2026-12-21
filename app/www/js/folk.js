@@ -98,3 +98,44 @@ function rita(P, L, dir, steg){
     else { rect(0, 9, 3, 4, vc[0]); rect(0, 12, 3, 1, vc[1]); px(2, 8, SKO); px(3, 8, SKO); }
   }
 }
+
+// Flygledaren Siv i guiden och menyerna: en större figur, 22×28 bildpunkter med fötterna i (11, 26).
+// anim 'idle' | 'wave' | 'jubel'. Ritas i flygplatsens egen stil (headset, marinblå uniform, orange slips).
+const SIVC = new Map();
+export function siv(anim = 'idle', fi = 0){
+  const f = anim === 'idle' ? (fi % 24 === 0 ? 1 : 0) : fi & 1;
+  const nyckel = anim + f; let c = SIVC.get(nyckel); if(c) return c;
+  const P = A.Pix(22, 28), hud = HUD[1], H = HAR[4], J = [0x4f7fa8, 0x36587c, 0x24384f], O = [0xffc08a, 0xf08a3c, 0xc8642a];
+  const BAND = 0x2b2238, VIT = PAL.vitt, GULD = 0xf6d050, ROSA = 0xf2a08c;
+  P.skugga(11, 26, 6, 1, 0.3);
+  const d = anim === 'jubel' && f ? -1 : 0, rect = (x, y, w, h, col) => P.rect(x, y + d, w, h, col), px = (x, y, col) => P.px(x, y + d, col);
+  // benen och skorna
+  rect(7, 20, 3, 6, J[1]); rect(12, 20, 3, 6, J[2]); rect(7, 20, 1, 5, J[0]);
+  rect(6, 25, 4, 1, SKO); rect(12, 25, 4, 1, SKO);
+  // jackan med skjortan, slipsen och knapparna
+  rect(6, 12, 10, 9, J[1]); rect(6, 12, 2, 9, J[0]); rect(14, 12, 2, 9, J[2]);
+  rect(9, 12, 4, 2, VIT[0]); px(9, 14, VIT[1]); px(12, 14, VIT[1]);
+  rect(10, 13, 2, 1, O[0]); rect(10, 14, 2, 3, O[1]); px(11, 16, O[2]);
+  px(8, 17, GULD); px(13, 17, GULD); px(8, 19, GULD); px(13, 19, GULD);
+  rect(6, 20, 10, 1, J[2]);
+  // armarna
+  const upp = (x) => { rect(x, 6, 2, 7, J[1]); px(x, 6, J[0]); rect(x, 4, 2, 2, hud[0]); };
+  const ner = (x, s) => { rect(x, 13, 2, 7, s ? J[2] : J[0]); rect(x, 20, 2, 2, hud[s ? 1 : 0]); };
+  if(anim === 'jubel'){ upp(4); upp(16); }
+  else if(anim === 'wave'){ ner(4, 0); if(f){ rect(16, 7, 2, 6, J[1]); rect(17, 5, 2, 2, hud[0]); } else { upp(16); } }
+  else { ner(4, 0); ner(16, 1); }
+  // huvudet
+  rect(7, 3, 8, 8, hud[1]); rect(8, 2, 6, 1, hud[1]); rect(8, 11, 6, 1, hud[1]);
+  rect(7, 4, 1, 6, hud[0]); rect(14, 4, 1, 6, hud[2]); rect(8, 11, 6, 1, hud[2]);
+  // håret: en grå page
+  rect(7, 1, 8, 3, H[1]); rect(8, 1, 5, 1, H[0]); rect(6, 2, 1, 7, H[1]); rect(15, 2, 1, 7, H[2]); rect(8, 3, 6, 1, H[0]);
+  // ansiktet
+  if(anim === 'idle' && f){ rect(9, 7, 1, 1, hud[2]); rect(12, 7, 1, 1, hud[2]); }
+  else { px(9, 6, OGA); px(9, 7, OGA); px(12, 6, OGA); px(12, 7, OGA); }
+  px(8, 8, ROSA); px(13, 8, ROSA);
+  if(anim === 'jubel'){ rect(10, 9, 2, 1, OGA); } else { px(10, 9, hud[2]); px(11, 9, hud[2]); px(9, 8, hud[1]); }
+  // headsetet med mikrofonen
+  rect(7, 0, 8, 1, BAND); rect(5, 5, 2, 3, BAND); rect(15, 5, 2, 3, BAND); px(5, 5, 0x4e4a66);
+  px(15, 8, BAND); px(14, 9, BAND); px(13, 10, O[1]);
+  P.kontur(); c = P.canvas(); SIVC.set(nyckel, c); return c;
+}

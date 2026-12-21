@@ -118,7 +118,7 @@ export function uppdragIdag(){
   if(S.uppdrag.dag !== d){
     let fro = 0; for(const c of d) fro = (fro * 31 + c.charCodeAt(0)) | 0;
     const pool = D.UPPDRAG.slice(), lista = [];
-    for(let i = 0; i < 3; i++){ const j = Math.abs(fro + i * 7919) % pool.length; const u = pool.splice(j, 1)[0]; const skala = u.t === 'bygg' ? 1 : 1 + (S.niva - 1) * 0.6;
+    for(let i = 0; i < 3; i++){ const j = Math.abs(fro + i * 7919) % pool.length; const u = pool.splice(j, 1)[0]; const skala = u.t === 'bygg' ? 1 : u.t === 'tank' || u.t === 'incheck' ? 1 + (S.niva - 1) * 0.15 : 1 + (S.niva - 1) * 0.6;
       lista.push({ t: u.t, n: Math.max(1, Math.round(u.n * skala)), b: u.b, v: 0, tagen: false }); }
     S.uppdrag = { dag: d, lista, bonus: false };
   }
@@ -139,7 +139,7 @@ export const uppdragVantar = () => uppdragIdag().some(u => u.v >= u.n && !u.tage
 // ================= resenärerna =================
 const utseende = (charter) => nyResenar(charter);
 export const LOOK = {
-  du: personal('pilot', 2, 2),         // flygledaren Siv i menyerna ritas med figur.js, på kartan som pilot
+  du: personal('pilot', 2, 2),         // flygledaren Siv i menyerna ritas med folk.siv(), på kartan som pilot
   incheck: personal('incheck', 1, 1), vakt: personal('vakt', 3, 2), mark: personal('mark', 0, 0),
   vard: personal('vard', 4, 3), pilot: personal('pilot', 1, 4), cafe: personal('cafe', 2, 5),
 };

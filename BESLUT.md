@@ -4,6 +4,14 @@ Rekommenderade val som togs utan att fråga (appstore.md: «gå på rekommendera
 
 ## 2026-12-21
 
+- **Inskick med bygge 1 (utan AI-ljud), på App Store-lägets begäran:** spelet står inte tyst (syntljud och klick finns i
+  `ljud.js` som reserv), så 1.0 väntar inte på GPU-jobb 354. Ljudeffekterna och musiken släpps som självuppdatering
+  (version.json + zip på Pages) när 1.0 är ute. Bygge 1: VALID 18:28 (UTC−8 10:28), inskickskoll 0 fel/0 varningar.
+- **Carls ändring via tornet (airport-tycoon-idle-planes-fe):** resenärerna går själva till kön, bagageband bakom disken,
+  bagagebil som lastar planet, personal vid boardingdisken, säkerhetskontroll som dras ut. Tornsessionen äger
+  `spel/js/varld.js`, `folk.js`, `ritning.js` och `skarm.js` tills den säger klart. Ändringen går ut som
+  självuppdatering eller 1.0.1 efter godkännandet.
+
 - **Likhetskoll före inskick:** första körningen gav 30 % mot Hotel Tycoon (gränsen). Nästan allt kom från `figur.js`
   (569 rader, delad med Hotel, Hospital och Drömgården), som bara användes till Sivs porträtt. Jag tog bort den och ritade
   Siv i flygplatsens egen kod (`folk.siv()`: headset, marinblå uniform, orange slips). Nu: Hotel 10 %, Hospital 6 %,
