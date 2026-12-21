@@ -537,7 +537,7 @@ function mKompisar(){
     await v?.nollstall?.(); }, { farg: 'natt', id: 'vnoll', size: 13 });
   MR.inre = { x: Ri.x, y: Ri.y + 122, w: Ri.w, h: Ri.h - 122 - 50 };
   if(!l.length){ txtBryt(tr(['No friends yet. Share your code and see how far your friends\' airports have come!', 'Inga kompisar än. Dela din kod och se hur långt kompisarnas flygplatser har kommit!']), Ri.x + 4, Ri.y + 140, Ri.w - 8, { size: 13, farg: INK2 }); return; }
-  lista(l.map(f => (x, y, w) => rad(x, y, w, 'kompis', f.namn || f.kod, tr(['Level {0}', 'Nivå {0}'], f.rang || 1) + (f.stjarnor ? ' · ' + tr(['{0} travellers today', '{0} resenärer i dag'], f.stjarnor) : ''), null, null, { h: 52 })), 56);
+  lista(l.map(f => (x, y, w) => rad(x, y, w, 'kompis', f.namn || f.kod, tr(['Level {0}', 'Nivå {0}'], f.rang || 1) + (f.idag && f.idag.stjarnor ? ' · ' + tr(['{0} travellers today', '{0} resenärer i dag'], f.idag.stjarnor) : ''), null, null, { h: 52 })), 56);
 }
 // ---------- dagens gåva och uppdragen ----------
 function mGava(){
