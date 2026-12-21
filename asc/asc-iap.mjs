@@ -1,6 +1,6 @@
 // Airport Tycoon: Idle Planes köp i App Store Connect via App Store Connect API (nyckeln "Codemagic", App Manager) – kopierad från
-// heroes-tycoon/asc/asc-iap.mjs 2026-12-20. Köpen = spelets butik (spel/js/plattform.js PRODUKTER), betalplanen i KONCEPT.md
-// och grundreglerna G1–G7: ett köp ≤ $0.99 (Dricksburken) och ett ≥ $19.99 (Diamantkistan), inga slumplådor. Nyckelfilen läses bara här för att signera anropen –
+// heroes-tycoon/asc/asc-iap.mjs 2026-12-20. Köpen = spelets butik (spel/js/shop.js PRODUKTER), betalplanen i KONCEPT.md
+// och grundreglerna G1–G7: ett köp ≤ $0.99 (Biljettfickan) och ett ≥ $19.99 (Hela flygbolaget), inga slumplådor. Nyckelfilen läses bara här för att signera anropen –
 // den skrivs aldrig ut. Verktyget skickar aldrig in något (köpen följer med 1.0 i samma reviewSubmission: node asc/asc-app.mjs skicka).
 //   node asc/asc-iap.mjs lista            vad som finns: produkter, språk, pris, länder, bild
 //   node asc/asc-iap.mjs allt             skapa det som saknas: produkter, språk, pris, länder, bild, Review Notes
@@ -16,7 +16,7 @@ const HAR = path.dirname(fileURLToPath(import.meta.url)), STORE = path.join(HAR,
 const ISS = '08e19ca3-bbeb-4a09-8096-06f1e3eb6e4b', KID = '94H7H2CY53', APP = '6850307586';   // Airport Tycoon: Idle Planes
 const KEYFILE = 'C:/Users/palss/Downloads/AuthKey_94H7H2CY53.p8';
 const BILD = path.join(STORE, 'iap', 'granskning.jpg');   // butiken i spelet, iPhone 1206×2622 (tools/storebilder.cjs iap)
-const REVIEW = 'Open the game, tap "Shop" in the bottom bar. Tab "Offers": Five-Star Pack, Golden Key, Luxury Suite (and the Welcome Bag when it is offered). Tab "Diamonds": Tip Jar, Diamond Pouch, Diamond Chest. Each purchase is delivered at once (coins and diamonds at the top, theme rooms in each room\'s menu, bellhop Bo at the stairs). The non-consumables come back with "Restore purchases" (in the Shop and in the menu at the top right). Nothing has to be bought: coins come from guests.';
+const REVIEW = 'Open the game, tap "Shop" in the bottom bar. Tab "Offers": The Whole Airline, First Class, Night Flights (and the Starter Pack when it is offered). Tab "Tickets": Ticket Pocket and Ticket Bundle. Each purchase is delivered at once (tickets at the top, the extra red plane lands on the runway, First Class shows x2 under the level). The non-consumables come back with "Restore purchases" (in the Shop and in the menu at the top right). Nothing has to be bought: coins come from flights and tickets from goals, missions and the daily gift.';
 const key = fs.readFileSync(KEYFILE, 'utf8');
 const b64 = (o) => Buffer.from(typeof o === 'string' ? o : JSON.stringify(o)).toString('base64url');
 function jwt() {
@@ -43,13 +43,12 @@ const tyst404 = (pr) => pr.catch((e) => { if (e.status === 404) return null; thr
 const PFX = 'io.eightbitcat.airporttycoonidleplanes.';
 // { sku: PFX + '<nyckel>', typ: 'CONSUMABLE' | 'NON_CONSUMABLE', usd: 0.99, loc: { 'en-US': [namn ≤ 30, beskrivning ≤ 45], sv: [...] } }
 const PRODUKTER = [
-  { sku: PFX + 'dricks', typ: 'CONSUMABLE', usd: 0.99, loc: { 'en-US': ['Tip Jar', '2,000 coins and 20 diamonds'], sv: ['Dricksburken', '2 000 mynt och 20 diamanter'] } },
-  { sku: PFX + 'valkomst', typ: 'NON_CONSUMABLE', usd: 1.99, loc: { 'en-US': ['Welcome Bag', '5,000 coins, 50 diamonds, bellhop Bo'], sv: ['Välkomstväskan', '5 000 mynt, 50 diamanter, piccolon Bo'] } },
-  { sku: PFX + 'diamantpase', typ: 'CONSUMABLE', usd: 2.99, loc: { 'en-US': ['Diamond Pouch', '150 diamonds to finish buildings'], sv: ['Diamantpåse', '150 diamanter för att bygga klart'] } },
-  { sku: PFX + 'lyxsvit', typ: 'NON_CONSUMABLE', usd: 3.99, loc: { 'en-US': ['Luxury Suite', 'Two theme rooms: villa and disco'], sv: ['Lyxsviten', 'Två temarum: villa och disco'] } },
-  { sku: PFX + 'guldnyckel', typ: 'NON_CONSUMABLE', usd: 5.99, loc: { 'en-US': ['Golden Key', 'Double income, 24-hour till'], sv: ['Guldnyckeln', 'Dubbla intäkter, kassa för 24 h'] } },
-  { sku: PFX + 'femstjarne', typ: 'NON_CONSUMABLE', usd: 11.99, loc: { 'en-US': ['Five-Star Pack', 'Golden Key, 1,000 diamonds and more'], sv: ['Femstjärnepaketet', 'Guldnyckeln, 1 000 diamanter med mera'] } },
-  { sku: PFX + 'diamantkista', typ: 'CONSUMABLE', usd: 19.99, loc: { 'en-US': ['Diamond Chest', '2,500 diamonds'], sv: ['Diamantkistan', '2 500 diamanter'] } },
+  { sku: PFX + 'biljettficka', typ: 'CONSUMABLE', usd: 0.99, loc: { 'en-US': ['Ticket Pocket', '300 tickets'], sv: ['Biljettfickan', '300 biljetter'] } },
+  { sku: PFX + 'startpaket', typ: 'NON_CONSUMABLE', usd: 1.99, loc: { 'en-US': ['Starter Pack', 'Extra plane, 500 tickets, red colour'], sv: ['Startpaketet', 'Extra plan, 500 biljetter, röd färg'] } },
+  { sku: PFX + 'forstaklass', typ: 'NON_CONSUMABLE', usd: 4.99, loc: { 'en-US': ['First Class', 'Double ticket income forever'], sv: ['Första klass', 'Dubbla biljettintäkter för alltid'] } },
+  { sku: PFX + 'nattflyg', typ: 'NON_CONSUMABLE', usd: 5.99, loc: { 'en-US': ['Night Flights', 'Earn for 24 hours while away'], sv: ['Nattflyg', 'Tjäna i 24 timmar medan du är borta'] } },
+  { sku: PFX + 'biljettbunt', typ: 'CONSUMABLE', usd: 9.99, loc: { 'en-US': ['Ticket Bundle', '5,000 tickets'], sv: ['Biljettbunten', '5 000 biljetter'] } },
+  { sku: PFX + 'helabolaget', typ: 'NON_CONSUMABLE', usd: 24.99, loc: { 'en-US': ['The Whole Airline', 'First Class, Night Flights and more'], sv: ['Hela flygbolaget', 'Första klass, Nattflyg med mera'] } },
 ];
 // övriga språk: app/iap-<ASC-språk>.json { "<nyckel>": [namn, beskrivning] } (skrivs av spelsessionen med översättningarna)
 const IAPDIR = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'app');

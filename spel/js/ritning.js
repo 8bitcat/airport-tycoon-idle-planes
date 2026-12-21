@@ -480,24 +480,39 @@ export const stadPrick = (oppen, nasta) => bild('stad' + (oppen ? 1 : 0) + (nast
 // appikonen: 64×64 bildpunkter, förstoras ×16 till 1024×1024 (tools/ikon.cjs)
 // =====================================================================================
 export function appikon(){
-  const P = A.Pix(64, 64);
-  for(let y = 0; y < 64; y++) for(let x = 0; x < 64; x++) P.px(x, y, y < 40 ? (y < 14 ? F.bla[0] : 0x8ec4ea) : GRAS[1]);
-  for(let y = 40; y < 64; y++) for(let x = 0; x < 64; x++) if(H(x, y, 3) < 0.06) P.px(x, y, GRAS[2]);
-  P.rect(0, 46, 64, 10, F.asf[2]); for(let x = 3; x < 64; x += 8) P.rect(x, 51, 4, 1, VIT[0]);
-  P.ellips(14, 12, 7, 3, VIT[0]); P.ellips(20, 10, 6, 4, VIT[0]); P.ellips(50, 18, 6, 2, VIT[0]);
+  const B = A.Pix(64, 64), P = A.Pix(64, 64);
+  for(let y = 0; y < 64; y++) for(let x = 0; x < 64; x++) B.px(x, y, y < 42 ? (y < 16 ? F.bla[0] : 0x8ec4ea) : GRAS[1]);
+  for(let y = 42; y < 64; y++) for(let x = 0; x < 64; x++) if(H(x, y, 3) < 0.06) B.px(x, y, GRAS[2]);
+  B.rect(0, 48, 64, 10, F.asf[2]); for(let x = 3; x < 64; x += 8) B.rect(x, 52, 4, 2, VIT[0]);
+  // moln (bakgrund, utan kontur)
+  B.ellips(30, 8, 6, 2, VIT[0]); B.ellips(36, 6, 5, 3, VIT[0]);
   // tornet
-  P.rect(50, 24, 6, 22, F.vagg[1]); P.rect(55, 24, 1, 22, F.vagg[3]); P.rect(47, 18, 12, 6, F.bla[3]); P.rect(48, 19, 10, 4, F.glas[1]); P.rect(48, 16, 10, 2, ROD[2]);
+  P.rect(51, 24, 6, 24, F.vagg[1]); P.rect(56, 24, 1, 24, F.vagg[3]); P.rect(48, 17, 12, 7, F.bla[3]); P.rect(49, 18, 10, 4, F.glas[1]); P.rect(49, 18, 10, 1, F.glas[0]); P.rect(48, 15, 12, 2, ROD[2]); P.rect(53, 12, 1, 3, STEN[3]);
   // vindstruten
-  P.rect(6, 30, 1, 16, STEN[2]); for(let i = 0; i < 4; i++) P.rect(7 + i * 2, 30, 2, 3, i % 2 ? VIT[0] : F.orange[1]);
-  // planet, stort, snett uppåt höger
-  const kr = FARGER.bla;
-  for(let i = 0; i < 30; i++){ const x = 12 + i, y = 38 - Math.round(i * 0.45); P.rect(x, y - 2, 1, 5, i < 2 ? kr[2] : VIT[i % 9 === 0 ? 1 : 0]); P.px(x, y + 2, VIT[2]); if(i > 3 && i < 26) P.px(x, y, kr[1]); }
-  for(let i = 0; i < 14; i++){ P.rect(25 + Math.round(i * 0.3), 33 - i, 5, 1, VIT[0]); P.rect(23 - Math.round(i * 0.1), 36 + Math.round(i * 0.5), 5, 1, VIT[1]); }
-  P.rect(12, 30, 3, 6, kr[2]); P.rect(13, 31, 1, 4, kr[1]);
-  P.rect(40, 23, 2, 2, F.glas[2]);
-  for(let y = 20; y < 30; y += 2) P.px(43, y + 1, STEN[2]);
-  P.kontur(8, 8, 50, 40);
-  const c = P.canvas(), ut = document.createElement('canvas'); ut.width = ut.height = 1024;
-  const g = ut.getContext('2d'); g.imageSmoothingEnabled = false; g.fillStyle = '#8ec4ea'; g.fillRect(0, 0, 1024, 1024); g.drawImage(c, 0, 0, 1024, 1024);
+  P.rect(38, 36, 1, 12, STEN[2]); for(let i = 0; i < 4; i++) P.rect(39 + i * 2, 36 + (i > 2 ? 1 : 0), 2, 3, i % 2 ? VIT[0] : F.orange[1]);
+  // planet i sidovy, nosen åt höger
+  const X0 = 6, X1 = 46, T = 22, U = 30, o = F.orange, bl = F.bla;
+  // stjärtfenan
+  for(let i = 0; i < 12; i++){ const y = T - 1 - i, x = X0 + 3 - Math.round(i * 0.45), b = 9 - Math.round(i * 0.35); P.rect(x, y, b, 1, o[1]); P.px(x + b - 1, y, o[2]); }
+  P.rect(X0 - 1, T - 11, 3, 1, o[0]);
+  for(let x = X0; x <= X1; x++){
+    let top = T, bot = U;
+    if(x < X0 + 9) bot = U - Math.round((X0 + 9 - x) * 0.7);
+    if(x > X1 - 6){ const t = x - (X1 - 6); top = T + Math.round(t * t * 0.14); bot = U - Math.round(t * t * 0.06); }
+    for(let y = top; y <= bot; y++) P.px(x, y, y === bot ? VIT[2] : (y >= bot - 2 ? VIT[1] : VIT[0]));
+    if(x > X0 + 2 && x < X1 - 3 && U - 2 >= top) P.px(x, U - 3, o[1]);
+  }
+  for(let x = X0 + 12; x < X1 - 8; x += 3){ P.px(x, T + 3, bl[2]); P.px(x, T + 4, bl[3]); }
+  P.rect(X1 - 5, T + 2, 3, 2, F.glas[1]); P.px(X1 - 5, T + 2, F.glas[0]);
+  P.px(X0 + 16, T + 3, VIT[2]); P.px(X0 + 16, T + 4, VIT[2]); P.px(X0 + 16, T + 5, VIT[2]);
+  // höjdrodret
+  P.rect(X0 - 1, U - 6, 8, 2, VIT[1]); P.rect(X0 - 1, U - 5, 8, 1, VIT[2]);
+  // vingen + motorn
+  for(let i = 0; i < 7; i++) P.rect(26 - i * 2, U + 1 + i, 9 - i, 1, i < 2 ? VIT[1] : VIT[2]);
+  P.rect(27, U + 2, 7, 3, STEN[1]); P.rect(27, U + 4, 7, 1, STEN[2]); P.rect(33, U + 2, 1, 3, STEN[3]);
+  P.kontur(0, 0, 64, 64);
+  const c = B.canvas(), c2 = P.canvas(), ut = document.createElement('canvas'); ut.width = ut.height = 1024;
+  const g = ut.getContext('2d'); g.imageSmoothingEnabled = false; g.fillStyle = '#8ec4ea'; g.fillRect(0, 0, 1024, 1024);
+  g.drawImage(c, 0, 0, 1024, 1024); g.drawImage(c2, 0, 0, 1024, 1024);
   return ut;
 }

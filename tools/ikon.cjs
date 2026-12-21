@@ -13,7 +13,7 @@ const srv = http.createServer((q, s) => { const f = path.join(ROT, decodeURIComp
   if(fel.length){ console.error(fel); process.exit(1); }
   fs.mkdirSync(UT, { recursive: true });
   for(const [n, f] of [['appicon', 'ikon'], ['splash', 'splash']]){ const d = await p.evaluate(f => window.__ut[f](), f); fs.writeFileSync(path.join(UT, n + '.png'), Buffer.from(d.split(',')[1], 'base64')); }
-  await b.close(); srv.close();
+  b.close().catch(() => {}); srv.close();
   execFileSync('python', ['-c', "from PIL import Image\nimport sys\nfor f in sys.argv[1:]: Image.open(f).convert('RGB').save(f)", path.join(UT, 'appicon.png'), path.join(UT, 'splash.png')]);
-  console.log('✓ spel/assets/ui/appicon.png och splash.png (RGB)');
+  console.log('✓ spel/assets/ui/appicon.png och splash.png (RGB)'); process.exit(0);
 });
