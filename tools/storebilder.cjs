@@ -37,7 +37,7 @@ const srv = http.createServer((q, s) => { const f = path.join(SPEL, decodeURICom
     await pg.goto(`http://127.0.0.1:${port}/index.html?lang=${lang}&notch=1${IAP ? '&testkop=1' : ''}`);
     await pg.waitForFunction(() => window.SPEL, null, { timeout: 60000 });
     const ev = (f, a) => pg.evaluate(f, a);
-    const stang = () => ev(() => { window.SPEL.T.modal = null; window.SPEL.T.mdata = null; });
+    const stang = () => ev(() => { window.SPEL.T.modal = null; window.SPEL.T.mdata = null; window.SPEL.T.toast = null; window.SPEL.T.konf = []; });
     const tryck = async (re) => { const k = (await ev(() => window.SPEL.kn())).find((k) => re.test(k.id || '')); if (!k) { fel.push(`${lang}: ingen tryckyta ${re}`); return; } await pg.mouse.click(k.x + k.w / 2, k.y + k.h / 2); await pg.waitForTimeout(600); };
     await pg.waitForTimeout(1500); await stang(); await pg.waitForTimeout(400);
     if (IAP) {

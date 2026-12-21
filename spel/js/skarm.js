@@ -294,7 +294,8 @@ function rad(x, y, w, ikon, titel, text, knTxt, fn, o = {}){
   rit(R.lapp(w >> 1, hh >> 1, !!o.markera), x, y);
   if(ikon) rit(R.ikon(ikon), x + 8, y + (hh >> 1) - 16);
   const tx = x + (ikon ? 46 : 12), kbw = knTxt != null ? (o.kbw || 100) : 0;
-  txt(titel, tx, text ? y + 16 : y + (hh >> 1), { size: 14, bold: true, max: w - (tx - x) - kbw - 12 });
+  const tmax = w - (tx - x) - kbw - 12; let ts = 14; while(ts > 11 && textBredd(titel, ts, true) > tmax) ts--;
+  txt(titel, tx, text ? y + 16 : y + (hh >> 1), { size: ts, bold: true, max: tmax });
   if(text){ const mx = w - (tx - x) - kbw - 12, ryms = Math.max(1, Math.floor((hh - 43) / 13) + 1); let sz = 12; while(sz > 10 && antalRader(text, mx, sz) > ryms) sz--;
     txtBryt(text, tx, y + 33, mx, { size: sz, farg: INK2, rad: sz + 1 }); }
   if(knTxt != null) return knapp(x + w - kbw - 6, y + (hh >> 1) - 20, kbw, 40, knTxt, fn, { farg: o.farg || 'gron', av: o.av, varfor: o.varfor, id: o.id || titel + knTxt, ikon: o.kIkon, size: 14 });
