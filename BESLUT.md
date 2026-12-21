@@ -4,6 +4,8 @@ Rekommenderade val som togs utan att fråga (appstore.md: «gå på rekommendera
 
 ## 2026-12-21
 
+- **Inskickad 21 dec 20:01:** 1.0 bygge 1, id `8066df75-96f6-4df0-90f1-b28f5fd3bd33`, med alla 6 köp, AFTER_APPROVAL.
+
 - **Inskick med bygge 1 (utan AI-ljud), på App Store-lägets begäran:** spelet står inte tyst (syntljud och klick finns i
   `ljud.js` som reserv), så 1.0 väntar inte på GPU-jobb 354. Ljudeffekterna och musiken släpps som självuppdatering
   (version.json + zip på Pages) när 1.0 är ute. Bygge 1: VALID 18:28 (UTC−8 10:28), inskickskoll 0 fel/0 varningar.
