@@ -4,6 +4,27 @@ Rekommenderade val som togs utan att fråga (appstore.md: «gå på rekommendera
 
 ## 2026-12-21
 
+- **Incheckning, bagage och säkerhetskö (Carl 21 dec kväll: «Jag ska inte behöva trycka på personerna … ett litet rullband
+  bakom incheckningsdisken … en person som hämtar väskorna och kör ut det till planet … Boarding disken ska också ha en
+  person … säkerhets kontrollen. Där får man dra en kö. När man sätter upp den är kön bara två rutor»):**
+  - Varje disk har alltid en incheckare. Resenärerna ställer sig själva och checkas in på 4 s (Incheckare-uppgraderingen
+    sänker till 3,2 → 1,3 s). Tryck på incheckningen skyndar fortfarande på, men behövs inte. Dagens uppdrag «Checka in
+    {0} resenärer» räknar alla incheckningar (n 12 → 20).
+  - Alla resenärer har en väska i egen färg (8 färger). Klar vid disken: väskan hoppar upp på bandet bakom diskarna, åker
+    in i luckan i högerväggen och kommer ut på en bandstump på plattan. Bagagevagnen (traktor + släp, 6 väskor) hämtar
+    väskorna till plan som står vid gaten, kör längs terminalen och bagagekillen kastar in dem i planet.
+  - Planet väntar på väskorna till dem som är ombord, högst 20 s. Väskor till ett plan som redan gått tar nästa plan vid
+    samma gate. Takten är oförändrad: 6 flyg på 90 s för en nivå 3-spelare i både gamla och nya koden (`tools/taktprov.cjs`).
+  - Personal vid varje boardingdisk (vinkar under ombordstigningen).
+  - Säkerhetskön är ett rutnät 8 × 4 i hallen. När kontrollen byggs är kön 2 rutor (4 platser) och kö-läget öppnas.
+    Man drar med fingret från köns slut; varje ruta kostar 60 mynt × 1,32 per ruta. Fingret tillbaka på rutan före
+    slutet, eller ett tryck på slutet, tar bort sista rutan med mynten tillbaka. Är kön full väntar resenären vid disken,
+    så att incheckningen stannar, och en ruta säger «Säkerhetskön är full!». Kön finns också i Bygg-menyn.
+  - Gamla bagagekarusellen till vänster i hallen är borta; Bagagehallen (nivå 3) gör nu bandet och vagnen 15 % snabbare per
+    nivå. Markpersonalen gör också vagnen snabbare.
+  - Guiden steg 1 är nu «De checkar in själva. Titta: varje väska åker upp på bandet bakom disken!» och går vidare när de
+    tre har checkat in. `tools/guideprov.cjs`: klar efter 46 s, inga fel. 13 språk: 0 fel i i18n-koll.
+  - Går ut efter att 1.0 är godkänd (granskningen pågår), som självuppdatering eller 1.0.1.
 - **Inskickad 21 dec 20:01:** 1.0 bygge 1, id `8066df75-96f6-4df0-90f1-b28f5fd3bd33`, med alla 6 köp, AFTER_APPROVAL.
 
 - **Inskick med bygge 1 (utan AI-ljud), på App Store-lägets begäran:** spelet står inte tyst (syntljud och klick finns i

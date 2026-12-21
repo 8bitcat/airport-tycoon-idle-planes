@@ -1,10 +1,11 @@
 // Flygplatsens tillstånd och simulering. S = sparfilen, V = det som bara finns medan spelet körs.
-// Resenärerna går gatan → incheckningskön → disken → säkerhetskön → kontrollen → (en butik) → sin gate → ombord.
+// Resenärerna går gatan → incheckningskön → disken (väskan på bandet) → säkerhetskön → kontrollen → (en butik) → sin gate → ombord.
+// Väskorna: disken → bandet bakom diskarna → luckan → utloppet på plattan → bagagevagnen → sitt plan.
 // Planen: landar på banan → taxar till gaten → avstigning → tankning och lastning → ombordstigning → taxar ut → lyfter.
 // Koordinater i bildpunkter på kartan (ritning.js KARTA). Händelser till skärmen går genom pa(namn, data).
 import { T as tr } from './i18n.js';
 import * as D from './data.js';
-import { KARTA as K, gateX, diskX, kontrollX, BUTIK, PLANMATT } from './ritning.js';
+import { KARTA as K, gateX, diskX, kontrollX, BUTIK, PLANMATT, BAND, UTLOPP, VAGN, KO, koMitt } from './ritning.js';
 import { NYCKEL } from './config.js';
 import { nyResenar, personal } from './folk.js';
 
@@ -25,7 +26,7 @@ function ny(){
     klass: [0], pynt: [null, null, null, null, null], rutter: [], farg: 'bla', farger: ['bla'], ager: {},
     avg: 0, res: 0, handla: 0, guide: { steg: 0, klar: false }, dag: { tagen: '', index: 0, svit: 0 },
     uppdrag: { dag: '', lista: [], bonus: false }, charter: '', sist: NU(), takt: 0, sessioner: 0, erbj: {}, turbo: 0,
-    dagar: [], forsta: {}, tx: [], notisFragad: false, idag: { d: '', res: 0 }, skapad: NU(), varldKlar: false };
+    dagar: [], forsta: {}, tx: [], notisFragad: false, idag: { d: '', res: 0 }, skapad: NU(), varldKlar: false, ko: [] };
 }
 export let S = ny();
 export function ladda(){
@@ -35,6 +36,8 @@ export function ladda(){
   S = Object.assign(bas, s || {});
   for(const k of ['stn', 'pers', 'guide', 'dag', 'uppdrag', 'idag', 'erbj', 'forsta', 'ager']) S[k] = Object.assign(ny()[k], S[k] || {});
   while(S.klass.length < S.gater) S.klass.push(0);
+  if(!Array.isArray(S.ko)) S.ko = [];
+  if(S.kontroller > 0 && S.ko.length < 2) S.ko = KO_START.map(x => x.slice());
   return forsta;
 }
 export function spara(){ S.sist = NU(); try { localStorage.setItem(LAGER, JSON.stringify(S)); } catch { /* fullt */ } }
@@ -42,7 +45,7 @@ export function nollstall(){ S = ny(); spara(); }
 
 // ================= körtid =================
 export const V = { t: 0, folk: [], plan: [], bilar: [], koIn: [], koKon: [], disk: [], kon: [], extra: null,
-  bana: { A: null, B: null }, spawnT: 1.2, flyt: [], tjanatMin: [], lastTakt: 0, startTid: NU(), sparT: 0, nyLayout: 0, guideFolk: 0 };
+  bana: { A: null, B: null }, vaskor: [], vagn: { x: VAGN.hem, dir: 2, lage: 'hemma', last: [], gater: [], t: 0 }, koFullT: -99, spawnT: 1.2, flyt: [], tjanatMin: [], lastTakt: 0, startTid: NU(), sparT: 0, nyLayout: 0, guideFolk: 0 };
 let nid = 1;
 
 // ================= uträkningar =================
@@ -139,12 +142,20 @@ export const uppdragVantar = () => uppdragIdag().some(u => u.v >= u.n && !u.tage
 // ================= resenärerna =================
 const utseende = (charter) => nyResenar(charter);
 export const LOOK = {
+  gate: personal('vard', 2, 1),
   du: personal('pilot', 2, 2),         // flygledaren Siv i menyerna ritas med folk.siv(), på kartan som pilot
   incheck: personal('incheck', 1, 1), vakt: personal('vakt', 3, 2), mark: personal('mark', 0, 0),
   vard: personal('vard', 4, 3), pilot: personal('pilot', 1, 4), cafe: personal('cafe', 2, 5),
 };
 const koInPos = (i) => i < 8 ? [100 - 11 * i, 284] : [23 + 11 * (i - 8), 292];
-const koKonPos = (i) => [108 + 10 * Math.min(i, 8), 238 + (i > 8 ? 6 : 0)];
+// plats i i säkerhetskön: två per ruta, den främre närmast kontrollerna. [x, y, dir]
+export function koPlats(i){
+  const ko = S.ko, t = Math.min(i >> 1, ko.length - 1), [x, y] = koMitt(ko[t]);
+  const [fx, fy] = t === 0 ? [x, y - 12] : koMitt(ko[t - 1]), dx = Math.sign(fx - x), dy = Math.sign(fy - y), o = i & 1 ? -3 : 3;
+  return [x + dx * o, y + dy * o, dy < 0 ? 1 : dx < 0 ? 2 : dx > 0 ? 3 : 0];
+}
+export const koPlatser = () => 2 * S.ko.length;
+const kanKo = () => V.koKon.length < koPlatser();
 const vantPos = (g, j) => [gateX(g) - 9 + (j % 4) * 6, 155 + (j >> 2) * 7];
 function ny_fig(x, y, o){ const f = Object.assign({ id: nid++, x, y, mal: [], lage: 'in', dir: 2, gar: false, t0: V.t, fart: 24, vant: 0 }, o); V.folk.push(f); return f; }
 const fig = (id) => V.folk.find(f => f.id === id);
@@ -176,33 +187,41 @@ function stigAv(bil){
 }
 function stallIKo(f){ V.koIn.push(f.id); f.lage = 'koIn'; ordnaKoIn(); }
 function ordnaKoIn(){ V.koIn.forEach((id, i) => { const f = fig(id); if(f){ const [x, y] = koInPos(i); f.mal = [[x, y]]; } }); }
-function ordnaKoKon(){ V.koKon.forEach((id, i) => { const f = fig(id); if(f){ const [x, y] = koKonPos(i); f.mal = [[x, y]]; } }); }
+function ordnaKoKon(){ V.koKon.forEach((id, i) => { const f = fig(id); if(f){ const [x, y, d] = koPlats(i); f.mal = [[x, y]]; f.kodir = d; } }); }
 const framme = (f) => !f.mal.length;
-// checka in nästa i kön på en ledig disk. av = 'du' | 'personal'
-export function checkaIn(av = 'du'){
-  if(!V.koIn.length){ if(av === 'du') pa('tom', 'incheck'); return false; }
-  const f = fig(V.koIn[0]); if(!f || !framme(f)){ return false; }
-  let d = -1; for(let i = 0; i < S.diskar; i++) if(!V.disk[i]?.fig){ d = i; break; }
-  if(d < 0){
-    if(av === 'du'){ // skynda på den som står vid disken
-      const upp = V.disk.find(x => x?.fig && x.tid > 0.35); if(upp){ upp.tid = 0.3; pa('ljud', 'stampel'); return true; }
-      pa('fullt', 'disk'); }
-    return false;
+// incheckningen sköts av personalen vid varje disk; resenärerna ställer sig själva. av = 'du' skyndar på dem som står vid diskarna
+export const incheckTid = () => D.INCHECK_TAKT[S.pers.incheckare] ?? 4;
+export function checkaIn(av = 'personal'){
+  if(av === 'du'){
+    let n = 0; for(let i = 0; i < S.diskar; i++){ const x = V.disk[i]; if(x?.fig && x.tid > 0.3){ x.tid = Math.max(0.3, x.tid - 1); n++; } }
+    if(n) pa('ljud', 'stampel'); return n > 0;
   }
+  if(!V.koIn.length) return false;
+  const f = fig(V.koIn[0]); if(!f || !framme(f)) return false;
+  let d = -1; for(let i = 0; i < S.diskar; i++) if(!V.disk[i]?.fig){ d = i; break; }
+  if(d < 0) return false;
   V.koIn.shift(); ordnaKoIn();
-  V.disk[d] = { fig: f.id, tid: av === 'du' ? 0.5 : D.INCHECK_TAKT[S.pers.incheckare] || 2 };
+  V.disk[d] = { fig: f.id, tid: incheckTid() };
   f.lage = 'tillDisk'; f.disk = d; f.mal = [[f.x, 270], [diskX(d), 270]];
-  if(av === 'du'){ pa('ljud', 'stampel'); uppdragSteg('incheck'); if(!S.forsta.incheck){ S.forsta.incheck = 1; pa('stat', 'forsta_incheckning'); } }
   return true;
 }
-function efterDisk(f){
-  f.disk = null;
-  if(S.kontroller <= 0){ f.lage = 'tillLounge'; f.mal = [[96, 214], [96, 186]]; return; }
-  V.koKon.push(f.id); f.lage = 'koKon'; ordnaKoKon();
+// klar vid disken: väskan åker upp på bandet, resenären går till säkerhetskön (eller väntar vid disken om kön är full)
+function incheckad(f, i){
+  if(f.look.vaska >= 0){
+    const b = { id: nid++, agare: f.id, farg: f.look.vaska, gate: f.gate, x: f.x + 4, y: f.y - 4, z: 0 };
+    hopp(b, diskX(i) + 4, BAND.y, 0.45, 'band'); V.vaskor.push(b);
+    f.look = { ...f.look, vaska: -1 };
+  }
+  uppdragSteg('incheck');
+  if(!S.forsta.incheck){ S.forsta.incheck = 1; pa('stat', 'forsta_incheckning'); }
+  if(S.kontroller <= 0){ V.disk[i] = null; f.disk = null; f.lage = 'tillLounge'; f.mal = [[96, 214], [96, 186]]; return; }
+  if(kanKo()){ V.disk[i] = null; tillKoKon(f); }
+  else { f.lage = 'vantarKo'; f.dir = 2; if(V.t - V.koFullT > 25){ V.koFullT = V.t; pa('koFull'); } }
 }
+function tillKoKon(f){ f.disk = null; V.koKon.push(f.id); f.lage = 'koKon'; ordnaKoKon(); }
 export function skanna(av = 'du'){
   let n = 0;
-  for(const k of V.kon) if(k?.fig && k.tid > 0.3){ k.tid = 0.25; n++; }
+  for(let i = 0; i < S.kontroller; i++){ const k = V.kon[i]; if(k?.fig && k.tid > 0.3){ k.tid = 0.25; n++; } }
   if(av === 'du'){ if(n){ pa('ljud', 'skanner'); } else pa('tom', 'kontroll'); }
   return n > 0;
 }
@@ -220,6 +239,103 @@ function tillGate(f){
   const vid = V.folk.filter(x => x.gate === f.gate && (x.lage === 'vantar' || x.lage === 'tillGate')).length;
   const [x, y] = vantPos(f.gate, vid % 8);
   f.lage = 'tillGate'; f.mal = [[f.x, 167], [x, 167], [x, y]];
+}
+
+// ================= väskorna och bagagevagnen =================
+const VAGN_MAX = 6;
+export const bagFart = () => (1 + 0.25 * S.pers.markpersonal) * (1 + 0.15 * S.stn.bagage);
+const vaska = (id) => V.vaskor.find(b => b.id === id);
+// väskan flyger i en båge till (x1, y1) och får sedan läget next
+function hopp(b, x1, y1, dur, next){ b.h = { x0: b.x, y0: b.y, x1, y1, t: 0, dur, next }; b.lage = 'hopp'; }
+// ägaren har gått ombord (finns inte längre på kartan) eller står vid gaten
+const agareOmbord = (b, g) => { const f = fig(b.agare); return !f || (f.gate === g && (f.lage === 'vantar' || f.lage === 'ombordGar')); };
+const vidGate = (g) => { const p = V.plan[g]; return !!p && ['avstig', 'service', 'ombord'].includes(p.lage) && !p.vag.length; };
+// väskans plats på släpet (tre i bredd, två lager); släpet hänger efter traktorn
+export function vagnPlats(v, k){
+  const sl = v.x + (v.dir === 3 ? -14 : 14);
+  return [sl + ((k % 3) - 1) * 4, VAGN.y - 3 - (k >= 3 ? 3 : 0)];
+}
+export const utPlats = (k) => k < 3 ? [UTLOPP.x, UTLOPP.y0 + 4 * k] : [UTLOPP.x - 7 - ((k - 3) % 3) * 5, UTLOPP.y1 - ((k - 3) / 3 | 0) * 3];
+function uppdateraVaskor(dt){
+  for(const b of V.vaskor){
+    if(b.lage === 'hopp'){
+      const h = b.h; h.t += dt; const a = Math.min(1, h.t / h.dur);
+      b.x = h.x0 + (h.x1 - h.x0) * a; b.y = h.y0 + (h.y1 - h.y0) * a; b.z = Math.sin(Math.PI * a) * 8;
+      if(a >= 1){ b.lage = h.next; b.h = null; b.z = 0;
+        if(b.lage === 'ombord'){ b.bort = true; pa('ljud', 'vaska'); } }
+    } else if(b.lage === 'tunnel'){ b.t -= dt; if(b.t <= 0){ b.lage = 'ute'; b.x = UTLOPP.x; b.y = UTLOPP.y1 + 4; } }
+  }
+  // bandet: den främsta går först, de andra stannar bakom
+  const fart = 14 * bagFart();
+  let fram = BAND.x1 + 6;
+  for(const b of V.vaskor.filter(x => x.lage === 'band').sort((a, c) => c.x - a.x)){
+    const mal = fram - 6; if(b.x < mal) b.x = Math.min(mal, b.x + fart * dt);
+    if(b.x >= BAND.x1){ b.lage = 'tunnel'; b.t = 1.2 / bagFart(); fram = BAND.x1 + 6; } else fram = b.x;
+  }
+  // utloppet: väskorna glider upp till sin plats
+  V.vaskor.filter(x => x.lage === 'ute').forEach((b, k) => { const [x, y] = utPlats(k);
+    b.x += Math.sign(x - b.x) * Math.min(Math.abs(x - b.x), 20 * dt); b.y += Math.sign(y - b.y) * Math.min(Math.abs(y - b.y), 12 * dt); });
+  V.vaskor = V.vaskor.filter(b => !b.bort);
+}
+// bagagevagnen: hämtar väskorna vid utloppet, kör till planen och lastar dem, kör tillbaka
+function uppdateraVagn(dt){
+  const v = V.vagn, fart = 42 * bagFart();
+  v.t -= dt;
+  switch(v.lage){
+    case 'hemma': {
+      if(v.t > 0) break;
+      if(v.last.length){ const b = vaska(v.last.pop()); if(b){ hopp(b, UTLOPP.x, UTLOPP.y1, 0.3, 'ute'); } v.t = 0.25; break; }   // det som inte kom fram
+      if(V.vaskor.some(b => b.lage === 'ute' && vidGate(b.gate))){ v.lage = 'lastar'; v.t = 0.2; }
+      break; }
+    case 'lastar': {
+      if(v.t > 0) break;
+      const b = V.vaskor.find(x => x.lage === 'ute' && vidGate(x.gate));
+      if(b && v.last.length < VAGN_MAX){ const [x, y] = vagnPlats(v, v.last.length); hopp(b, x, y, 0.3, 'vagn'); v.last.push(b.id); v.t = 0.22 / bagFart(); }
+      else if(!V.vaskor.some(x => x.lage === 'hopp' && x.h.next === 'vagn')){
+        v.gater = [...new Set(v.last.map(id => vaska(id)?.gate).filter(g => g != null))].sort((a, c) => c - a);
+        v.lage = 'kor';
+      }
+      break; }
+    case 'kor': {
+      if(!v.gater.length){ v.lage = 'tillbaka'; break; }
+      const mx = gateX(v.gater[0]) + 4;
+      if(Math.abs(v.x - mx) < 0.5){ v.x = mx; v.lage = 'lossar'; v.t = 0.3; }
+      else { v.dir = mx < v.x ? 2 : 3; v.x += Math.sign(mx - v.x) * Math.min(Math.abs(mx - v.x), fart * dt); }
+      break; }
+    case 'lossar': {
+      if(v.t > 0) break;
+      const g = v.gater[0], i = v.last.findIndex(id => vaska(id)?.gate === g);
+      if(i >= 0 && vidGate(g)){ const b = vaska(v.last.splice(i, 1)[0]); hopp(b, gateX(g) + 2, K.STAND + 6, 0.35, 'ombord'); v.t = 0.22 / bagFart(); }
+      else { v.gater.shift(); v.lage = 'kor'; }
+      break; }
+    case 'tillbaka':
+      if(Math.abs(v.x - VAGN.hem) < 0.5){ v.x = VAGN.hem; v.dir = 2; v.lage = 'hemma'; v.t = 0.3; }
+      else { v.dir = VAGN.hem < v.x ? 2 : 3; v.x += Math.sign(VAGN.hem - v.x) * Math.min(Math.abs(VAGN.hem - v.x), fart * dt); }
+      break;
+  }
+  v.last.forEach((id, k) => { const b = vaska(id); if(b && b.lage === 'vagn'){ const [x, y] = vagnPlats(v, k); b.x = x; b.y = y; } });
+}
+
+// ================= säkerhetskön som spelaren drar =================
+export const KO_START = [[7, 0], [7, 1]];
+export const KO_MAX = KO.kol * KO.rad;
+const rund = (p) => { const e = Math.pow(10, Math.max(0, Math.floor(Math.log10(p)) - 1)); return Math.round(p / e) * e; };
+export const prisKo = (n = S.ko.length) => n >= KO_MAX ? null : rund(60 * Math.pow(1.32, n - 2));
+export function koGrannar(){
+  if(!S.ko.length) return [];
+  const [c, r] = S.ko[S.ko.length - 1];
+  return [[c - 1, r], [c + 1, r], [c, r + 1], [c, r - 1]].filter(([x, y]) => x >= 0 && x < KO.kol && y >= 0 && y < KO.rad && !S.ko.some(([a, b]) => a === x && b === y));
+}
+export function koLagg(c, r){
+  if(S.kontroller <= 0 || !koGrannar().some(([x, y]) => x === c && y === r)) return false;
+  const p = prisKo(); if(p == null) return false;
+  if(S.mynt < p){ pa('saknar', 'mynt'); return false; }
+  S.mynt -= p; S.ko.push([c, r]); V.nyLayout++; ordnaKoKon(); spara(); return true;
+}
+// ta bort sista rutan (mynten tillbaka), om ingen står där
+export function koTaBort(){
+  if(S.ko.length <= KO_START.length || V.koKon.length > 2 * (S.ko.length - 1)) return false;
+  S.ko.pop(); S.mynt += prisKo(); V.nyLayout++; ordnaKoKon(); spara(); return true;
 }
 
 // ================= planen =================
@@ -298,7 +414,8 @@ function uppdateraPlan(p, dt){
       }
       const pavag = V.folk.some(x => x.gate === p.g && x.lage !== 'ankomst' && x.lage !== 'ombordGar');
       const gar = V.folk.some(x => x.gate === p.g && x.lage === 'ombordGar');
-      if(!gar && (full || (p.ombord > 0 && (!pavag && p.vantat > 3 || p.vantat > 16)))) startaUt(p);
+      const vaskorKvar = V.vaskor.some(b => b.gate === p.g && agareOmbord(b, p.g));   // planet väntar på väskorna till dem som är ombord (högst 20 s)
+      if(!gar && (full || (p.ombord > 0 && (!pavag && p.vantat > 3 || p.vantat > 16))) && (!vaskorKvar || p.vantat > 20)) startaUt(p);
       break; }
     case 'taxiUt': { const b = !V.bana.A ? 'A' : S.banaB && !V.bana.B ? 'B' : null; if(b) startaStart(p, b); break; }
     case 'startar': V.bana[p.bana] = null; p.bana = null; p.lage = 'borta'; p.t = flygTid(p.klass); p.x = 260; p.z = 40; break;
@@ -354,7 +471,7 @@ export function uppdatera(dt){
       case 'tillKo': stallIKo(f); break;
       case 'koIn': f.dir = 1; break;
       case 'tillDisk': f.lage = 'vidDisk'; f.dir = 1; break;
-      case 'koKon': f.dir = 2; break;
+      case 'koKon': f.dir = f.kodir ?? 1; break;
       case 'tillKontroll': f.lage = 'iKontroll'; f.dir = 1; break;
       case 'genom': tillLounge(f); break;
       case 'tillLounge': tillLounge(f); break;
@@ -372,9 +489,10 @@ export function uppdatera(dt){
   for(let i = 0; i < S.diskar; i++){
     const d = V.disk[i];
     if(d?.fig){ const f = fig(d.fig); if(!f){ V.disk[i] = null; continue; }
-      if(f.lage === 'vidDisk'){ d.tid -= dt; if(d.tid <= 0){ V.disk[i] = null; efterDisk(f); } } }
+      if(f.lage === 'vidDisk'){ d.tid -= dt; if(d.tid <= 0) incheckad(f, i); }
+      else if(f.lage === 'vantarKo'){ if(S.kontroller <= 0 || kanKo()){ V.disk[i] = null; if(S.kontroller <= 0){ f.disk = null; f.lage = 'tillLounge'; f.mal = [[96, 214], [96, 186]]; } else tillKoKon(f); } } }
   }
-  if(S.pers.incheckare > 0) for(let i = 0; i < S.diskar; i++){ if(!V.disk[i]?.fig){ if(!checkaIn('personal')) break; } }
+  for(let i = 0; i < S.diskar; i++){ if(!V.disk[i]?.fig){ if(!checkaIn('personal')) break; } }
   // säkerhetskontrollen
   for(let i = 0; i < S.kontroller; i++){
     const k = V.kon[i];
@@ -386,6 +504,8 @@ export function uppdatera(dt){
   // planen
   for(let g = 0; g < S.gater; g++) if(V.plan[g]) uppdateraPlan(V.plan[g], dt);
   uppdateraExtra(dt);
+  uppdateraVaskor(dt);
+  uppdateraVagn(dt);
   // flytande texter
   V.flyt = V.flyt.filter(f => V.t - f.t < 1.5);
   // intäkten per minut (till tiden borta)
@@ -409,7 +529,7 @@ export const prisBana = () => D.BANA[S.bana + 1]?.pris ?? null;
 export const prisStation = (id) => D.STATIONER[id].pris[S.stn[id]] ?? null;
 export const prisPersonal = (id) => D.PERSONAL[id].pris[S.pers[id] + 1] ?? null;
 export function byggDisk(){ const d = D.DISKAR[S.diskar]; if(!d || S.niva < d.niva || !betala(d.pris)) return false; S.diskar++; pa('byggt', 'disk'); spara(); return true; }
-export function byggKontroll(){ const d = D.KONTROLLER[S.kontroller]; if(!d || S.niva < d.niva || !betala(d.pris)) return false; S.kontroller++; pa('byggt', 'kontroll'); spara(); return true; }
+export function byggKontroll(){ const d = D.KONTROLLER[S.kontroller]; if(!d || S.niva < d.niva || !betala(d.pris)) return false; S.kontroller++; if(S.ko.length < 2) S.ko = KO_START.map(x => x.slice()); pa('byggt', 'kontroll'); spara(); return true; }
 export function byggGate(){ const d = D.GATER[S.gater]; if(!d || S.niva < d.niva || !betala(d.pris)) return false; S.klass[S.gater] = 0; S.gater++; pa('byggt', 'gate'); spara(); return true; }
 export function byggBana(){ const d = D.BANA[S.bana + 1]; if(!d || S.niva < d.niva || !betala(d.pris)) return false; S.bana++; pa('byggt', 'bana'); spara(); return true; }
 export function byggBanaB(){ if(S.banaB || S.niva < D.BANA_B.niva || !betala(D.BANA_B.pris)) return false; S.banaB = true; pa('byggt', 'banaB'); spara(); return true; }
@@ -449,7 +569,7 @@ export function tidBorta(){
   const borta = (NU() - (S.sist || NU())) / 1000;
   if(borta < 120 || !S.guide.klar) return null;
   const tak = (nattflyg() ? 24 : 8) * 3600;
-  const eff = Math.max(0.1, (S.pers.incheckare > 0 ? 1 : 0.3) * (S.pers.markpersonal > 0 ? 1 : 0.4));
+  const eff = Math.max(0.1, (S.pers.markpersonal > 0 ? 1 : 0.4));
   const perS = Math.max(S.takt || 0, S.gater * 20) / 60;
   const fick = Math.floor(perS * Math.min(borta, tak) * eff), miste = Math.floor(perS * Math.max(0, borta - tak) * eff);
   if(fick < 5) return null;

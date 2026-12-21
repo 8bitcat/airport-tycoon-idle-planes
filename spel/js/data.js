@@ -45,7 +45,7 @@ export const BANA_B = { namn: ['Second runway', 'Bana 2'], niva: 7, pris: 300000
 // stationer med nivåer: bonus per nivå
 export const STATIONER = {
   cafe: { niva: 2, pris: [250, 900, 4000, 20000, 120000], ikon: 'kaffe', namn: ['Café', 'Kafé'], text: ['Travellers buy coffee while they wait: +{0} coins each.', 'Resenärerna köper kaffe medan de väntar: +{0} mynt var.'], per: 3 },
-  bagage: { niva: 3, pris: [1800, 6000, 30000, 200000, 1500000], ikon: 'bagage', namn: ['Baggage hall', 'Bagagehallen'], text: ['Bags reach the planes faster: planes are ready {0}% sooner.', 'Väskorna kommer fram fortare: planen blir klara {0} % snabbare.'], per: 15 },
+  bagage: { niva: 3, pris: [1800, 6000, 30000, 200000, 1500000], ikon: 'bagage', namn: ['Baggage hall', 'Bagagehallen'], text: ['Faster belt and baggage cart: the bags reach the planes {0}% sooner.', 'Snabbare band och bagagevagn: väskorna når planen {0} % fortare.'], per: 15 },
   taxfree: { niva: 4, pris: [3200, 15000, 80000, 500000, 3000000], ikon: 'taxfree', namn: ['Duty free', 'Taxfree'], text: ['Travellers shop before boarding: +{0} coins each.', 'Resenärerna handlar före ombordstigningen: +{0} mynt var.'], per: 12 },
   restaurang: { niva: 6, pris: [45000, 200000, 1000000, 5000000, 25000000], ikon: 'restaurang', namn: ['Restaurant', 'Restaurang'], text: ['A meal before take-off: +{0} coins each.', 'En måltid före avgång: +{0} mynt var.'], per: 60 },
   lounge: { niva: 8, pris: [500000, 2500000, 12000000, 60000000, 300000000], ikon: 'lounge', namn: ['First class lounge', 'Första klass-lounge'], text: ['All tickets cost {0}% more.', 'Alla biljetter kostar {0} % mer.'], per: 10 },
@@ -62,9 +62,9 @@ export const PYNTDATA = {
 // ---------- personalen (nivå 0 = ingen) ----------
 export const PERSONAL = {
   incheckare: { niva: 1, pris: [0, 60, 800, 10000, 140000], ikon: 'disk', namn: ['Check-in staff', 'Incheckare'],
-    text: ['Checks travellers in by themselves, also while you are away.', 'Checkar in resenärerna själva, även när du är borta.'] },
+    text: ['Faster check-in at every desk.', 'Snabbare incheckning vid varje disk.'] },
   markpersonal: { niva: 1, pris: [0, 120, 1600, 22000, 280000], ikon: 'tanka', namn: ['Ground crew', 'Markpersonal'],
-    text: ['Refuel the planes and load the bags by themselves.', 'Tankar planen och lastar väskorna själva.'] },
+    text: ['Refuel the planes by themselves and drive the bags out faster.', 'Tankar planen själva och kör ut väskorna fortare.'] },
   vakter: { niva: 2, pris: [0, 500, 9000, 120000, 1400000], ikon: 'skanner', namn: ['Security staff', 'Säkerhetsvakter'],
     text: ['Faster security check.', 'Snabbare säkerhetskontroll.'] },
   vardinnor: { niva: 2, pris: [0, 900, 16000, 320000], ikon: 'stol', namn: ['Cabin crew', 'Kabinpersonal'],
@@ -72,7 +72,7 @@ export const PERSONAL = {
   piloter: { niva: 3, pris: [0, 2500, 45000, 950000], ikon: 'plan', namn: ['Pilots', 'Piloter'],
     text: ['Shorter flights: the planes are back 15% sooner per level.', 'Kortare flygningar: planen är tillbaka 15 % fortare per nivå.'] },
 };
-export const INCHECK_TAKT = [0, 4.0, 3.0, 2.2, 1.5];     // sekunder per resenär och disk
+export const INCHECK_TAKT = [4.0, 3.2, 2.5, 1.8, 1.3];   // sekunder per resenär och disk (nivå 0 = den första incheckaren vid varje disk)
 export const KONTROLL_TID = [3.0, 2.4, 1.8, 1.3, 1.0];
 export const MARK_FART = [0, 0.14, 0.22, 0.32, 0.46];     // andel av tankning och lastning per sekund
 
@@ -109,7 +109,7 @@ export const UPPDRAG = [
   { t: 'avg', n: 6, b: 10, text: ['Send off {0} flights', 'Skicka iväg {0} flyg'] },
   { t: 'res', n: 40, b: 10, text: ['Fly {0} travellers', 'Flyg {0} resenärer'] },
   { t: 'tank', n: 8, b: 10, text: ['Refuel planes {0} times', 'Tanka planen {0} gånger'] },
-  { t: 'incheck', n: 12, b: 15, text: ['Check in {0} travellers yourself', 'Checka in {0} resenärer själv'] },
+  { t: 'incheck', n: 20, b: 15, text: ['Check in {0} travellers', 'Checka in {0} resenärer'] },
   { t: 'handla', n: 15, b: 15, text: ['{0} purchases in the shops', '{0} köp i butikerna'] },
   { t: 'bygg', n: 2, b: 20, text: ['Build or upgrade {0} things', 'Bygg eller uppgradera {0} saker'] },
 ];
