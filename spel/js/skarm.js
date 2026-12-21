@@ -4,7 +4,7 @@ import { T as tr, SPRAK, SPRAKEN, sprakNamn, bytSprak, liten as gemen } from './
 import * as D from './data.js';
 import * as R from './ritning.js';
 import * as W from './varld.js';
-import { liten as figur } from './folk.js';
+import { liten as figur, siv } from './folk.js';
 import * as shop from './shop.js';
 import * as rate from './rate.js';
 import * as notis from './notify.js';
@@ -13,14 +13,14 @@ import { vakna, spela, spelaMusik, ljudVal, sattLjud } from './ljud.js';
 import { VERSION, APPNAMN, STATS_APP } from './config.js';
 
 const cv = document.getElementById('spel'), g = cv.getContext('2d');
-const FIG = window.FIGUR, K = R.KARTA;
+const K = R.KARTA;
 const Q = new URLSearchParams(location.search);
 const NU = W.NU, S = () => W.S, V = W.V;
 const st8 = () => window.stats8 || null;
 const h = (n, f) => { try { st8()?.h(n, f); } catch { /* inget */ } };
 const fmt = W.fmt;
 const INK = '#2b2238', INK2 = '#5a4c6e', ROD = '#c23e3a', GRON = '#4c8a36';
-const SIV = FIG.norm({ body: 1, skin: 2, hair: 4, hcol: 2, hat: 3, top: 21, tcol: 14, bot: 1, bcol: 10, acc: 19 });
+const sivRita = (anim, fi, x, y) => rit(siv(anim, fi), x - 22, y - 54); // Siv med fötterna i (x, y)
 const flygplats = () => tr(['Gull Island Airport', 'Måsholmens flygplats']);
 
 // ================= skärmens mått =================
@@ -564,7 +564,7 @@ function mGava(){
 function mUppdrag(){
   ruta(tr(['Control tower: today\'s missions', 'Flygledartornet: dagens uppdrag']), 460);
   const s = S(), Ri = MR.inre, l = W.uppdragIdag();
-  FIG.rita(g, SIV, 'wave', 0, Math.floor(T.t * 5), Ri.x + 26, Ri.y + 62);
+  sivRita('wave', Math.floor(T.t * 5), Ri.x + 26, Ri.y + 62);
   txtBryt(tr(['Siv in the tower has three missions for you every day. Do all three for a bonus.', 'Siv i tornet har tre uppdrag åt dig varje dag. Klara alla tre så får du en bonus.']), Ri.x + 60, Ri.y + 12, Ri.w - 64, { size: 12, farg: INK2 });
   l.forEach((u, i) => { const y = Ri.y + 78 + i * 70, klar = u.v >= u.n;
     if(u.tagen) rad(Ri.x, y, Ri.w, 'bock', W.uppdragText(u), tr(['Collected', 'Hämtat']), null, null);
@@ -602,7 +602,7 @@ function mNiva(){
   const n = T.mdata.niva;
   ruta(tr(['Level {0}!', 'Nivå {0}!'], n), 500, { lasa: true });
   const Ri = MR.inre;
-  FIG.rita(g, SIV, 'jubel', 0, Math.floor(T.t * 8), Ri.x + Ri.w / 2, Ri.y + 66);
+  sivRita('jubel', Math.floor(T.t * 8), Ri.x + Ri.w / 2, Ri.y + 66);
   const th = txtBryt(tr(['{0} is now: {1}', '{0} är nu: {1}'], flygplats(), tr(D.NIVAER[n].namn)), Ri.x + Ri.w / 2, Ri.y + 86, Ri.w, { size: 14, bold: true, align: 'center' });
   let y = Ri.y + 92 + th;
   for(const [ik, t] of [...nyttPaNiva(n).slice(0, 4), ['biljett', '+20 ' + tr(['tickets', 'biljetter'])]]){ rad(Ri.x, y, Ri.w, ik, t, '', null, null, { h: 44 }); y += 50; }
@@ -611,7 +611,7 @@ function mNiva(){
 function mVarldKlar(){
   ruta(tr(['World Airport!', 'Världsflygplatsen!']), 380, { lasa: true });
   const Ri = MR.inre;
-  FIG.rita(g, SIV, 'jubel', 0, Math.floor(T.t * 8), Ri.x + Ri.w / 2, Ri.y + 66);
+  sivRita('jubel', Math.floor(T.t * 8), Ri.x + Ri.w / 2, Ri.y + 66);
   txtBryt(tr(['You turned a grass strip into the biggest airport in the world. Thank you for playing! New airports are coming in an update.', 'Du har gjort en gräsbana till världens största flygplats. Tack för att du spelar! Nya flygplatser kommer i en uppdatering.']), Ri.x + 6, Ri.y + 92, Ri.w - 12, { size: 14 });
   knapp(Ri.x, Ri.y + Ri.h - 50, Ri.w, 46, tr(['Great!', 'Härligt!']), stang, { farg: 'gul', id: 'vkok' });
 }
@@ -720,14 +720,14 @@ function ritaGuide(){
     } else if(!gr.nere) g.fillRect(0, 0, Wd, Hd);
   }
   const w = jamn(Math.min(Wd - 24, 360)), x = jamn((Wd - w) / 2);
-  const th = jamn(Math.max(96, 34 + antalRader(gr.text, w - 96, 14) * 18) + (gr.nasta ? 50 : 0));
+  const th = jamn(Math.max(96, 34 + antalRader(gr.text, w - 96, 14) * 18) + 50); // nedersta raden: Hoppa över (+ Nästa)
   const ty = gr.nere ? jamn(Hd - SB - th - 60) : gr.r && gr.r.y < Hd / 2 ? jamn(Hd - SB - th - 120) : jamn(ST + 104);
   rit(R.kort(w >> 1, th >> 1, false), x, ty);
-  FIG.rita(g, SIV, gr.nasta ? 'wave' : 'idle', 0, Math.floor(T.t * 5), x + 40, ty + 74);
+  sivRita(gr.nasta ? 'wave' : 'idle', Math.floor(T.t * 5), x + 40, ty + 74);
   txtBryt(gr.text, x + 80, ty + 22, w - 108, { size: 14, rad: 18 });
   if(gr.nasta) knapp(x + w - 140, ty + th - 54, 108, 42, tr(['Next', 'Nästa']), () => guideNasta(), { farg: 'gron', id: 'gnasta' });
   const ht = tr(['Skip guide', 'Hoppa över']), hw = jamn(textBredd(ht, 13, true) + 24);
-  knapp(x + 10, ty + th + 6, hw, 36, ht, guideHoppa, { farg: 'natt', id: 'ghoppa', size: 13 });
+  knapp(x + 16, ty + th - 50, hw, 36, ht, guideHoppa, { farg: 'natt', id: 'ghoppa', size: 13 });
 }
 
 // ================= erbjudanden =================

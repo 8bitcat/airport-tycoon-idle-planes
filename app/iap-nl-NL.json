@@ -1,0 +1,26 @@
+{
+  "biljettficka": [
+    "Ticketzakje",
+    "300 tickets"
+  ],
+  "startpaket": [
+    "Startpakket",
+    "Extra vliegtuig, 500 tickets, rode kleur"
+  ],
+  "forstaklass": [
+    "Eerste Klas",
+    "Voor altijd dubbele ticketinkomsten"
+  ],
+  "nattflyg": [
+    "Nachtvluchten",
+    "24 uur verdienen terwijl je weg bent"
+  ],
+  "biljettbunt": [
+    "Ticketbundel",
+    "5.000 tickets"
+  ],
+  "helabolaget": [
+    "De Hele Airline",
+    "Eerste Klas, Nachtvluchten en meer"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "biljettficka": [
+    "Tickettasche",
+    "300 Tickets"
+  ],
+  "startpaket": [
+    "Startpaket",
+    "Extra Flugzeug, 500 Tickets, rote Farbe"
+  ],
+  "forstaklass": [
+    "Erste Klasse",
+    "Doppelte Ticketeinnahmen für immer"
+  ],
+  "nattflyg": [
+    "Nachtflüge",
+    "24 Stunden verdienen, während du weg bist"
+  ],
+  "biljettbunt": [
+    "Ticketbündel",
+    "5.000 Tickets"
+  ],
+  "helabolaget": [
+    "Die ganze Airline",
+    "Erste Klasse, Nachtflüge und mehr"
+  ]
+}

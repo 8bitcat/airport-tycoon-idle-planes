@@ -1,0 +1,26 @@
+{
+  "biljettficka": [
+    "Taschino di biglietti",
+    "300 biglietti"
+  ],
+  "startpaket": [
+    "Pacchetto iniziale",
+    "Aereo extra, 500 biglietti, colore rosso"
+  ],
+  "forstaklass": [
+    "Prima classe",
+    "Incassi dai biglietti doppi per sempre"
+  ],
+  "nattflyg": [
+    "Voli notturni",
+    "Guadagni per 24 ore mentre sei via"
+  ],
+  "biljettbunt": [
+    "Blocco di biglietti",
+    "5.000 biglietti"
+  ],
+  "helabolaget": [
+    "Tutta la compagnia",
+    "Prima classe, Voli notturni e altro"
+  ]
+}

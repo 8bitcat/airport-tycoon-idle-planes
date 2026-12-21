@@ -139,7 +139,7 @@ export const uppdragVantar = () => uppdragIdag().some(u => u.v >= u.n && !u.tage
 // ================= resenärerna =================
 const utseende = (charter) => nyResenar(charter);
 export const LOOK = {
-  du: personal('pilot', 2, 2),         // flygledaren Siv i menyerna ritas med figur.js, på kartan som pilot
+  du: personal('pilot', 2, 2),         // flygledaren Siv i menyerna ritas med folk.siv(), på kartan som pilot
   incheck: personal('incheck', 1, 1), vakt: personal('vakt', 3, 2), mark: personal('mark', 0, 0),
   vard: personal('vard', 4, 3), pilot: personal('pilot', 1, 4), cafe: personal('cafe', 2, 5),
 };

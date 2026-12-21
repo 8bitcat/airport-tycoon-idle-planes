@@ -1,0 +1,26 @@
+{
+  "biljettficka": [
+    "Lipputasku",
+    "300 lippua"
+  ],
+  "startpaket": [
+    "Aloituspaketti",
+    "Lisäkone, 500 lippua, punainen väri"
+  ],
+  "forstaklass": [
+    "Ensiluokka",
+    "Tuplalipputulot ikuisesti"
+  ],
+  "nattflyg": [
+    "Yölennot",
+    "Tuottoa 24 tuntia poissa ollessasi"
+  ],
+  "biljettbunt": [
+    "Lippunippu",
+    "5 000 lippua"
+  ],
+  "helabolaget": [
+    "Koko lentoyhtiö",
+    "Ensiluokka, Yölennot ja paljon muuta"
+  ]
+}

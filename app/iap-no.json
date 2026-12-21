@@ -1,0 +1,26 @@
+{
+  "biljettficka": [
+    "Billettlomme",
+    "300 billetter"
+  ],
+  "startpaket": [
+    "Startpakke",
+    "Ekstra fly, 500 billetter, rød farge"
+  ],
+  "forstaklass": [
+    "Første klasse",
+    "Doble billettinntekter for alltid"
+  ],
+  "nattflyg": [
+    "Nattfly",
+    "Tjen i 24 timer mens du er borte"
+  ],
+  "biljettbunt": [
+    "Billettbunke",
+    "5 000 billetter"
+  ],
+  "helabolaget": [
+    "Hele flyselskapet",
+    "Første klasse, Nattfly og mer"
+  ]
+}
