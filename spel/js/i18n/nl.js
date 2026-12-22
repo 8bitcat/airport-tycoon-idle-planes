@@ -1,5 +1,12 @@
 // Nederlands (nl). Vertaald uit tools/texter.json.
 export default {
+  "travellers": "reizigers",
+  "This week": "Deze week",
+  "Share": "Delen",
+  "Share my airport": "Deel mijn luchthaven",
+  "My airport {0} is at level {1}: {2} flights and {3} travellers this week. Build yours in Airport Tycoon: Idle Planes!": "Mijn luchthaven {0} is op niveau {1}: {2} vluchten en {3} reizigers deze week. Bouw de jouwe in Airport Tycoon: Idle Planes!",
+  "Link copied.": "Link gekopieerd.",
+  "Level {0} · {1}": "Niveau {0} · {1}",
   "Locked": "Vergrendeld",
   "Unlocked": "Ontgrendeld",
   "Your colours": "Je kleuren",

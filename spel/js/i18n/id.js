@@ -1,5 +1,12 @@
 // Bahasa Indonesia (id) – terjemahan dari tools/texter.json
 export default {
+  "travellers": "penumpang",
+  "This week": "Minggu ini",
+  "Share": "Bagikan",
+  "Share my airport": "Bagikan bandaraku",
+  "My airport {0} is at level {1}: {2} flights and {3} travellers this week. Build yours in Airport Tycoon: Idle Planes!": "Bandaraku {0} ada di level {1}: {2} penerbangan dan {3} penumpang minggu ini. Bangun milikmu di Airport Tycoon: Idle Planes!",
+  "Link copied.": "Tautan disalin.",
+  "Level {0} · {1}": "Level {0} · {1}",
   "Locked": "Terkunci",
   "Unlocked": "Terbuka",
   "Your colours": "Warnamu",

@@ -1,5 +1,12 @@
 // Türkçe (tr) – tools/texter.json'dan çeviri
 export default {
+  "travellers": "yolcu",
+  "This week": "Bu hafta",
+  "Share": "Paylaş",
+  "Share my airport": "Havalimanımı paylaş",
+  "My airport {0} is at level {1}: {2} flights and {3} travellers this week. Build yours in Airport Tycoon: Idle Planes!": "Havalimanım {0} seviye {1}: bu hafta {2} uçuş ve {3} yolcu. Kendininkini Airport Tycoon: Idle Planes'te kur!",
+  "Link copied.": "Bağlantı kopyalandı.",
+  "Level {0} · {1}": "Seviye {0} · {1}",
   "Locked": "Kilitli",
   "Unlocked": "Açıldı",
   "Your colours": "Renklerin",

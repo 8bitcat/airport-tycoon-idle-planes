@@ -1,5 +1,12 @@
 // Português (Brasil) – tradução de tools/texter.json (chave = texto em inglês).
 export default {
+  "travellers": "viajantes",
+  "This week": "Esta semana",
+  "Share": "Partilhar",
+  "Share my airport": "Partilhar o meu aeroporto",
+  "My airport {0} is at level {1}: {2} flights and {3} travellers this week. Build yours in Airport Tycoon: Idle Planes!": "O meu aeroporto {0} está no nível {1}: {2} voos e {3} viajantes esta semana. Constrói o teu em Airport Tycoon: Idle Planes!",
+  "Link copied.": "Ligação copiada.",
+  "Level {0} · {1}": "Nível {0} · {1}",
   "Locked": "Bloqueada",
   "Unlocked": "Desbloqueada",
   "Your colours": "As tuas cores",

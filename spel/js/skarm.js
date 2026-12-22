@@ -441,7 +441,7 @@ function ritaModal(){
   const m = T.modal; if(!m) return;
   KN = [];
   ({ bygg: mBygg, personal: mPersonal, karta: mKarta, butik: mButik, meny: mMeny, sprak: mSprak, fler: mFler, kompisar: mKompisar, gava: mGava, uppdrag: mUppdrag,
-    mal: mMal, rontgen: mRontgen, valkommen: mValkommen, erbj: mErbj, niva: mNiva, varldKlar: mVarldKlar, belon: mBelon, notis: mNotis, gate: mGate, pynt: mPynt, station: mStation, hangar: mHangar })[m]?.();
+    mal: mMal, rontgen: mRontgen, valkommen: mValkommen, erbj: mErbj, niva: mNiva, varldKlar: mVarldKlar, belon: mBelon, notis: mNotis, gate: mGate, pynt: mPynt, station: mStation, hangar: mHangar, dela: mDela })[m]?.();
 }
 // en rad för en sak som byggs med mynt
 function byggRad(ikon, titel, text, pris, niva, fn, id, markera){
@@ -680,9 +680,36 @@ function mHangar(){
   });
   lista(rader, 76);
 }
+const typsnittKlart = () => { try { return !document.fonts || (document.fonts.check('400 20px Pix') && document.fonts.check('700 20px Pix')); } catch { return true; } };
+// ---------- dela min flygplats (s8): en bild av kartan med veckans siffror ----------
+const delaText = () => { const s = S(), vk = W.vecka(); return tr(['My airport {0} is at level {1}: {2} flights and {3} travellers this week. Build yours in Airport Tycoon: Idle Planes!', 'Min flygplats {0} är på nivå {1}: {2} flyg och {3} resenärer den här veckan. Bygg din egen i Airport Tycoon: Idle Planes!'], flygplats(), s.niva, fmt(vk.avg), fmt(vk.res)); };
+function gorDelaKort(){
+  const s = S(), vk = W.vecka(), kh = VY1 - VY0, K = 2, HH = 132, FH = 236;
+  const c = document.createElement('canvas'); c.width = Wd * K; c.height = HH + kh * K + FH;
+  const x = c.getContext('2d'); x.imageSmoothingEnabled = false;
+  x.drawImage(cv, 0, Math.round(VY0 * DPR), Math.round(Wd * DPR), Math.round(kh * DPR), 0, HH, Wd * K, kh * K);
+  const t = (str, tx, ty, size, farg, bold = true, align = 'left') => { x.font = `${bold ? 700 : 400} ${size}px ${FONT}`; x.fillStyle = farg; x.textAlign = align; x.textBaseline = 'middle'; x.fillText(String(str).replace(/f(?=[lfi])/g, 'f\u200c'), tx, ty); };
+  x.fillStyle = INK; x.fillRect(0, 0, c.width, HH); x.fillStyle = '#4f7fa8'; x.fillRect(0, HH - 8, c.width, 8);
+  x.drawImage(R.ikon('plan'), 24, 34, 64, 64);
+  t(flygplats(), 108, 50, 40, '#fff8ec'); t(tr(['Level {0} · {1}', 'Nivå {0} · {1}'], s.niva, tr(D.NIVAER[s.niva].namn)), 108, 96, 26, '#f0c860', false);
+  const fy = HH + kh * K; x.fillStyle = '#fdf0d8'; x.fillRect(0, fy, c.width, FH); x.fillStyle = '#d8c4a0'; x.fillRect(0, fy, c.width, 6);
+  t(tr(['This week', 'Den här veckan']), c.width / 2, fy + 40, 26, INK2, true, 'center');
+  const st = [['plan', fmt(vk.avg), tr(['flights', 'flyg'])], ['kompis', fmt(vk.res), tr(['travellers', 'resenärer'])], ['mynt', fmt(vk.mynt), tr(['coins', 'mynt'])]], bw = c.width / 3;
+  st.forEach(([ik, v, nm], i) => { const cx = bw * i + bw / 2; x.drawImage(R.ikon(ik), cx - 24, fy + 66, 48, 48); t(v, cx, fy + 138, 38, INK, true, 'center'); t(nm, cx, fy + 174, 22, INK2, false, 'center'); });
+  t('Airport Tycoon: Idle Planes', c.width / 2, fy + FH - 26, 20, INK2, true, 'center');
+  T.delaFil = null; try { c.toBlob(b => { if(b) T.delaFil = new File([b], 'my-airport.png', { type: 'image/png' }); }, 'image/png'); } catch { /* ingen fil, texten delas ändå */ }
+  return c;
+}
+function mDela(){
+  ruta(tr(['Share my airport', 'Dela min flygplats']), Hd);
+  const Ri = MR.inre, c = T.delaKort; if(!c) return stang();
+  const sk = Math.min(Ri.w / c.width, (Ri.h - 60) / c.height), w = c.width * sk, hh = c.height * sk;
+  g.imageSmoothingEnabled = true; g.drawImage(c, jamn(Ri.x + (Ri.w - w) / 2), Ri.y, w, hh); g.imageSmoothingEnabled = false;
+  knapp(Ri.x, Ri.y + Ri.h - 50, Ri.w, 46, tr(['Share', 'Dela']), async () => { const r = await rate.delaBild(T.delaFil, delaText()); if(r === 'delad') h('dela_bild'); else if(r === 'kopierad') toast(tr(['Link copied.', 'Länken är kopierad.']), 'dela'); }, { farg: 'gron', ikon: 'dela', id: 'delabild', size: 16 });
+}
 // ---------- menyn ----------
 function mMeny(){
-  ruta(tr(['Menu', 'Meny']), 716);
+  ruta(tr(['Menu', 'Meny']), 772);
   const lv = ljudVal(), rader = [];
   const vxl = (ikon, t, pa, fn, id) => (x, y, w) => rad(x, y, w, ikon, t, '', pa ? tr(['On', 'På']) : tr(['Off', 'Av']), fn, { farg: pa ? 'gron' : 'gra', id, h: 52, kbw: 80 });
   rader.push(vxl('musik', tr(['Music', 'Musik']), lv.musik, () => { sattLjud('musik', !lv.musik); if(!lv.musik) spelaMusik('terminal', true); }, 'mmusik'));
@@ -693,6 +720,7 @@ function mMeny(){
   rader.push(pil('sprak', tr(['Language', 'Språk']), () => oppna('sprak'), 'msprak', sprakNamn(), 128));
   rader.push(pil('kompis', tr(['Friends', 'Kompisar']), () => { oppna('kompisar'); notis.vanner?.lista?.(); }, 'mkomp'));
   rader.push(pil('spel', tr(['More games from 8bitcat', 'Fler spel från 8bitcat']), () => oppna('fler'), 'mfler'));
+  rader.push(pil('dela', tr(['Share my airport', 'Dela min flygplats']), () => { T.delaVantar = true; }, 'mdelabild'));
   rader.push(pil('dela', tr(['Invite a friend', 'Bjud in en vän']), () => rate.dela(), 'mdela'));
   rader.push(pil('betyg', tr(['Rate the game', 'Betygsätt spelet']), () => rate.betygLank(), 'mbetyg'));
   rader.push(pil('info', tr(['Show the guide again', 'Visa guiden igen']), () => { S().guide = { steg: 0, klar: false }; V.guideFolk = 0; T.forstaIntakt = null; stang(); W.spara(); }, 'mguide'));
@@ -1057,6 +1085,8 @@ function loop(){
   KN = [];
   g.setTransform(DPR, 0, 0, DPR, 0, 0); g.imageSmoothingEnabled = false;
   ritaKarta();
+  if(T.delaVantar && !typsnittKlart()){ T.delaVantar = false; Promise.all([400, 700].map(v => document.fonts.load(v + ' 20px Pix'))).finally(() => { T.delaVantar = true; }); }
+  if(T.delaVantar){ T.delaVantar = false; T.delaKort = gorDelaKort(); oppna('dela'); h('dela_visad'); }   // kartan utan knappar och rutor (s8)
   if(T.koLage){ if(T.modal || !S().kontroller) T.koLage = false; else ritaKoPanel(); }
   else { kartYtor(); ritaBotten(); }
   ritaHUD();

@@ -63,6 +63,14 @@ export function oppnaSpel(a){
   try { st()?.flerSpel(String(a.namn || a.id).toLowerCase().replace(/[^a-z0-9]+/g, '').slice(0, 30)); } catch { /* inget */ }
   oppna(a.url || butiksLank(a.id));
 }
+// dela bilden av flygplatsen (s8): filen om telefonen kan dela filer, annars texten med länken som «Bjud in en vän»
+export async function delaBild(fil, text){
+  const url = `https://apps.apple.com/app/id${APP_STORE_ID}`;
+  try {
+    if(fil && navigator.canShare?.({ files: [fil] })){ await navigator.share({ files: [fil], text: `${text} ${url}` }); return 'delad'; }
+  } catch(e){ if(/cancel|abort/i.test(String(e?.message || e?.name))) return 'avbruten'; }
+  return window.flerspel8 ? window.flerspel8.dela({ id: APP_STORE_ID, titel: APPNAMN, text }) : 'avbruten';
+}
 export function dela(){
   const text = T(['Build a tiny grass strip into a world airport with me in Airport Tycoon: Idle Planes!', 'Bygg en liten gräsbana till en världsflygplats med mig i Airport Tycoon: Idle Planes!']);
   return window.flerspel8 ? window.flerspel8.dela({ id: APP_STORE_ID, titel: APPNAMN, text }) : Promise.resolve('avbruten');

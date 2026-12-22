@@ -140,8 +140,10 @@ export function fmt(n){
 }
 export const tidText = (s) => { s = Math.max(0, Math.ceil(s)); if(s < 60) return s + ' s'; const m = Math.ceil(s / 60); return m < 60 ? m + ' min' : Math.floor(m / 60) + ' h ' + (m % 60) + ' min'; };
 export const speldagar = () => S.dagar.length;
+// veckans siffror till delningsbilden (s8); veckan börjar på måndag
+export function vecka(){ const id = Math.floor((Math.floor(NU() / 864e5) + 3) / 7); if(!S.vk || S.vk.id !== id) S.vk = { id, avg: 0, res: 0, mynt: 0 }; return S.vk; }
 function tjana(m, x, y){
-  m = Math.round(m); S.mynt += m; V.tjanatMin.push([NU(), m]);
+  m = Math.round(m); S.mynt += m; if(m > 0) vecka().mynt += m; V.tjanatMin.push([NU(), m]);
   if(S.uppdrag.dag === dagId()) uppdragSteg('tjana', m);
   if(x != null) V.flyt.push({ x, y, text: '+' + fmt(m), ikon: 'mynt', t: V.t });
 }
@@ -424,7 +426,7 @@ function startaStart(p, bana){
   if(p.charter){ S.biljetter += 15; V.flyt.push({ x: p.x + 10, y: p.y - 24, text: '+15', ikon: 'biljett', t: V.t }); }
   const ev = handelse(); if(ev && !ev.klar && r === ev.rutt){ S.ev.n++; if(S.ev.n >= D.HANDELSE_MAL){ S.ev.klar = true;
     if(!S.farger.includes('sol')){ S.farger.push('sol'); S.farg = 'sol'; } else S.biljetter += 50; pa('handelseKlar'); pa('stat', 'handelse_klar'); } }
-  S.avg++; S.res += Math.round(fyllt); uppdragSteg('avg'); uppdragSteg('res', Math.round(fyllt));
+  S.avg++; S.res += Math.round(fyllt); { const vk = vecka(); vk.avg++; vk.res += Math.round(fyllt); } uppdragSteg('avg'); uppdragSteg('res', Math.round(fyllt));
   if(S.idag.d !== dagId()) S.idag = { d: dagId(), res: 0 }; S.idag.res += Math.round(fyllt);
   p.last = p.ombord; p.ombord = 0; p.vikter = 0; p.charter = false;
   pa('ljud', 'lyft'); pa('avgang', { p, m, rutt: r });

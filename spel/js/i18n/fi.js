@@ -1,5 +1,12 @@
 // Suomi (fi). Käännetty tiedostosta tools/texter.json.
 export default {
+  "travellers": "matkustajaa",
+  "This week": "Tällä viikolla",
+  "Share": "Jaa",
+  "Share my airport": "Jaa lentokenttäni",
+  "My airport {0} is at level {1}: {2} flights and {3} travellers this week. Build yours in Airport Tycoon: Idle Planes!": "Lentokenttäni {0} on tasolla {1}: {2} lentoa ja {3} matkustajaa tällä viikolla. Rakenna omasi Airport Tycoon: Idle Planesissa!",
+  "Link copied.": "Linkki kopioitu.",
+  "Level {0} · {1}": "Taso {0} · {1}",
   "Locked": "Lukittu",
   "Unlocked": "Avattu",
   "Your colours": "Värisi",

@@ -1,5 +1,12 @@
 // Dansk (da). Oversat fra tools/texter.json.
 export default {
+  "travellers": "rejsende",
+  "This week": "Denne uge",
+  "Share": "Del",
+  "Share my airport": "Del min lufthavn",
+  "My airport {0} is at level {1}: {2} flights and {3} travellers this week. Build yours in Airport Tycoon: Idle Planes!": "Min lufthavn {0} er på niveau {1}: {2} flyvninger og {3} rejsende denne uge. Byg din egen i Airport Tycoon: Idle Planes!",
+  "Link copied.": "Linket er kopieret.",
+  "Level {0} · {1}": "Niveau {0} · {1}",
   "Locked": "Låst",
   "Unlocked": "Låst op",
   "Your colours": "Dine farver",
