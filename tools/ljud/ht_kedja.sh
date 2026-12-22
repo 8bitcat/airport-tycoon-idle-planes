@@ -42,7 +42,7 @@ steg() {   # steg <logg> <venv-python> <skript> [args]
   # och efter 10 nollor dödade den Stable Audio (rc 137, tre gånger 21 dec). Hängningar fångas ändå av vakten ovan
   # (var 5:e min) och av stoppvakten i jobb.mjs kor. Skriptet tar heavy.lock per ljud själv.
   if [ "${HT_SANTA:-0}" = 1 ]; then venv/Scripts/python.exe santa_kor.py "$@" > "$logg" 2>&1 &
-  else (cd "$(dirname "$2")" && PYTHONUNBUFFERED=1 "$AI/$1" -W ignore "$2" "${@:3}") > "$logg" 2>&1 & fi
+  else PYTHONUNBUFFERED=1 "$AI/$1" -W ignore "$2" "${@:3}" > "$logg" 2>&1 & fi   # ingen subshell: (cd …) hängde i fork 22 dec
   pid=$!
   printf '%s\n%s\n' "$logg" "$(cat /proc/$pid/winpid 2>/dev/null)" > $STEGLOGG
   wait $pid; rc=$?
