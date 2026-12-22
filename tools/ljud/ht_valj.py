@@ -1,4 +1,4 @@
-"""HOTEL TYCOON: PIXEL RESORT — efterbehandling, val och kodning till spelet. Ingen GPU.
+"""AIRPORT TYCOON: IDLE PLANES (kopia från Hotel Tycoon, listan över effekter rättad 22 dec) — efterbehandling, val och kodning till spelet. Ingen GPU.
 Kopia av dino-zoo-tycoon-1.1/tools/ljud/dz_valj.py.
 
   venv-ace/Scripts/python ht_valj.py auto       trimma + mät alla varianter, välj bästa, koda sfx och musik,
@@ -33,17 +33,19 @@ FFMPEG = shutil.which("ffmpeg") or (r"C:\Users\palss\AppData\Local\Microsoft\Win
 # musik: (slinga?, min s, max s)
 LATAR = {"terminal": (True, 60.0, 90.0)}
 # sfx: (minsta önskade längd, längsta längd) i s
-LANGD = {"pling": (0.4, 1.2), "dorr": (0.2, 0.8), "buss": (0.8, 2.0), "hjarta": (0.3, 0.9), "oj": (0.2, 0.7),
-         "stad": (0.4, 1.2), "bygg": (0.5, 1.4), "mynt": (0.15, 0.6), "kassa": (0.5, 1.2), "kop": (0.3, 0.9),
+LANGD = {"landa": (1.2, 3.0), "lyft": (1.2, 3.0), "tanka": (0.5, 2.0), "dingdong": (0.6, 2.0), "vaska": (0.4, 1.6),
+         "stampel": (0.2, 0.9), "skanner": (0.2, 0.9), "hjarta": (0.3, 0.9), "oj": (0.2, 0.7),
+         "bygg": (0.5, 1.4), "mynt": (0.15, 0.6), "kassa": (0.5, 1.2), "kop": (0.3, 0.9),
          "gava": (0.5, 1.4), "klick": (0.03, 0.15), "fanfar": (1.2, 2.6)}
 NYA = list(LANGD)
 TOPP = 10 ** (-1.5 / 20)   # -1,5 dBFS: marginal för AAC, så att inget klipper efter kodningen
 MAL_RMS = -16.0            # dBFS i den hörbara delen: effekterna låter ungefär lika starka
 AAC_TAK = -1.0             # toppen efter kodningen får vara högst så här (dBFS)
 FLERA = {"tyst": 60, "live": 50}
-OPT = {"buss": FLERA, "stad": FLERA, "bygg": FLERA, "kassa": FLERA, "gava": {"tyst": 48, "live": 50},
-       "kop": {"tyst": 48, "live": 50}, "fanfar": {"tyst": 45, "live": 50}, "pling": {"tyst": 45}, "mynt": {"tyst": 45},
-       "hjarta": {"tyst": 45}, "oj": {"tyst": 45}, "dorr": {"tyst": 42}}
+OPT = {"landa": FLERA, "lyft": FLERA, "tanka": FLERA, "vaska": FLERA, "bygg": FLERA, "kassa": FLERA,
+       "gava": {"tyst": 48, "live": 50}, "kop": {"tyst": 48, "live": 50}, "fanfar": {"tyst": 45, "live": 50},
+       "dingdong": {"tyst": 45}, "stampel": {"tyst": 45}, "skanner": {"tyst": 45}, "mynt": {"tyst": 45},
+       "hjarta": {"tyst": 45}, "oj": {"tyst": 45}}
 
 
 def hp(x, sr, f=40):

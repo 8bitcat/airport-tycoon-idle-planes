@@ -16,6 +16,13 @@ Varje effekt genererades i tre varianter och varje låt i två. Den bästa valde
 
 | Fil | Längd | Prompt |
 |---|---|---|
+| sfx/landa.m4a | 2.79 s | A small propeller airplane landing on a grass airstrip: engine humming down, soft wheels bumping on turf, propeller winding down, short, outdoor foley |
+| sfx/lyft.m4a | 2.38 s | A small airplane taking off: engine revving up to a smooth roar and a soft whoosh passing by, fading into the sky, short, outdoor foley |
+| sfx/tanka.m4a | 1.05 s | Refueling a small airplane: fuel hose nozzle clunk and a short liquid gurgle glug, close up foley, isolated |
+| sfx/dingdong.m4a | 1.54 s | A friendly two tone airport public address chime, soft electric piano ding dong, high then low, clean, isolated |
+| sfx/vaska.m4a | 0.92 s | A rolling suitcase with small plastic wheels being pulled over a smooth tiled floor, short, close up foley, isolated |
+| sfx/stampel.m4a | 0.32 s | A check in desk: a rubber stamp thump on paper and a small boarding pass printer whirr, short, close up foley, isolated |
+| sfx/skanner.m4a | 0.39 s | An airport security scanner: a short soft electronic double beep and a conveyor belt hum, friendly, close up, isolated |
 | sfx/hjarta.m4a | 0.53 s | A short happy sparkle, two soft rising bell tones with a warm twinkle, a traveler is delighted, cozy video game, isolated |
 | sfx/oj.m4a | 0.25 s | A short soft wooden bonk and a gentle low descending two note marimba boop, not possible, cute cozy video game, isolated |
 | sfx/bygg.m4a | 1.28 s | A few quick hammer taps on metal and wood and a short power drill whirr, something small being built, cheerful, short, close up foley |
