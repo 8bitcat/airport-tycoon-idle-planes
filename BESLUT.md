@@ -2,6 +2,13 @@
 
 Rekommenderade val som togs utan att fråga (appstore.md: «gå på rekommenderade val så långt vi kan gå»). Nyast överst.
 
+## 2026-12-22
+
+- **1.0 bygge 2 till TestFlight (Carl 22 dec: «ja, bygg till TestFlight»):** byggt från master `fc2f4fd` (kö, bagage,
+  personal vid gaten) via byggkön (jobb 385), inskickskoll 0 fel/0 varningar, VALID 10:31, IN_BETA_TESTING, Carl
+  INSTALLED. Inskicket 8066df75 har kvar bygge 1 och är orört (WAITING_FOR_REVIEW). Inget pushat till Pages.
+  1.0-rapporten beställd i tornet eftersom Carl nu är INSTALLED.
+
 ## 2026-12-21
 
 - **Incheckning, bagage och säkerhetskö (Carl 21 dec kväll: «Jag ska inte behöva trycka på personerna … ett litet rullband

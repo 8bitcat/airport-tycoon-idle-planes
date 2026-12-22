@@ -1,4 +1,4 @@
-# Airport Tycoon: Idle Planes – överlämning (21 dec 2026 kl. 20:55, efter inskicket av 1.0)
+# Airport Tycoon: Idle Planes – överlämning (22 dec 2026 kl. 10:45, bygge 2 i TestFlight medan 1.0 granskas)
 
 Bundle `io.eightbitcat.airporttycoonidleplanes`, Apple ID 6850307586, repo `8bitcat/airport-tycoon-idle-planes` (publikt,
 Pages = startsida, integritet, support och senare version.json). Server: Cloudflare Worker `airport` på
@@ -8,7 +8,12 @@ https://airport.8bitcat.io (servertestet godkänt). Koncept: `KONCEPT.md`.
 - **1.0 (bygge 1) är inskickad till App Review:** id `8066df75-96f6-4df0-90f1-b28f5fd3bd33`, WAITING_FOR_REVIEW, AFTER_APPROVAL.
   Alla 6 köp (biljettficka 0.99, startpaket 1.99, forstaklass 4.99, nattflyg 5.99, biljettbunt 9.99, helabolaget 24.99)
   ligger i samma inskick.
-- **TestFlight:** bygge 1 är VALID och IN_BETA_TESTING. Carl stod som **INVITED** kl. 19:30, och inbjudan är skickad igen.
+- **TestFlight:** bygge 1 och **bygge 2** är VALID och IN_BETA_TESTING. Carl står som **INSTALLED** (22 dec 10:40).
+- **Bygge 2 (22 dec 10:31, byggjobb 385, inskickskoll 0 fel/0 varningar, 2.3.8 ok)** är 1.0 från master `fc2f4fd`:
+  incheckning av sig själv, väskorna på bandet bakom diskarna, bagagevagnen ut till planen, personal vid boardingdisken
+  och säkerhetskön som man drar (2 rutor från start). **Bara för Carl i TestFlight**: det är INTE kopplat till
+  versionen som granskas (8066df75 har kvar bygge 1), och inget är pushat till Pages (ingen självuppdatering).
+- **1.0-rapporten är beställd i tornet** 22 dec 10:42: https://kingensdator.taildec823.ts.net/rapport/airport-tycoon-idle-planes/
 - **Bygge 1 har inget AI-ljud.** Spelet använder syntljuden i `spel/js/ljud.js`. Det var App Store-lägets beslut, som
   står i BESLUT.md.
 - **AI-ljudet är INTE klart, och GPU-jobb 354 är PAUSAT (21 dec 20:55).**
@@ -19,9 +24,9 @@ https://airport.8bitcat.io (servertestet godkänt). Koncept: `KONCEPT.md`.
   - `ht_start.cmd` gav upp 19:48 (`kedja.log`: «LJUD MISSLYCKADES»). Jobbet stod kvar som QUEUED utan någon process
     som körde det. Jag pausade det så att det inte blockerar kön. Ingen ljudprocess körs.
   - Inget i `spel/audio` är committat än. Loggar: `tools/ljud/ut/kedja.log`, `sfx-1..3.log`, `vakt.log`.
-- **Carls speländring är klar:** fe-sessionen gjorde incheckning av sig själv, bagageband och bagagevagn, personal vid
+- **Carls speländring (i bygge 2):** fe-sessionen gjorde incheckning av sig själv, bagageband och bagagevagn, personal vid
   gaten och en säkerhetskö som man drar. Den ligger som commit `fc2f4fd` på master, lokalt och **inte pushad**. Enligt
-  fe ger i18n-koll 0 fel på 13 språk och guideprovet går igenom. Den ingår inte i bygge 1 och går ut efter godkännandet.
+  fe ger i18n-koll 0 fel på 13 språk och guideprovet går igenom. Den ingår inte i bygge 1 (som granskas) men finns i bygge 2 i TestFlight, och går ut till alla efter godkännandet.
 - **Ingen session arbetar i mappen nu.** Inga vakter, loopar eller bakgrundsskal körs. Byggkön har inget jobb från appen.
 
 ## Vad som väntar och på vad
@@ -30,8 +35,8 @@ https://airport.8bitcat.io (servertestet godkänt). Koncept: `KONCEPT.md`.
 - **Carl:** att trycka View in TestFlight i inbjudningsmejlet (kolla skräpposten).
 
 ## Nästa steg
-1. **Carl ACCEPTED eller INSTALLED** (`node asc/asc-testflight.mjs --bundle io.eightbitcat.airporttycoonidleplanes`):
-   beställ 1.0-rapporten i tornet (rules/appstore.md). Rapporten finns inte än.
+1. **1.0-rapporten är beställd** (22 dec). Beställ ingen ny. Förslagen från den byggs som nya TestFlight-byggen
+   medan 1.0 granskas (rules/appstore.md: bygg till TestFlight, koppla inte om, dra inte tillbaka inskicket).
    `curl -s -X POST http://127.0.0.1:7377/api/rapport -H "x-tornet: 1" -H "Content-Type: application/json" -d '{"app":"Airport Tycoon: Idle Planes","extra":"Första rapporten efter 1.0 i TestFlight"}'`
 2. **Ljudet (inte bråttom, bygge 1 har syntljud):** byt strategi, kör inte samma kedja en fjärde gång.
    - Rätta minnesvakten i det ai-ljud-skript som gen_ht_sfx.py kör (texten «minnesvakten får inga värden»; samma kod
