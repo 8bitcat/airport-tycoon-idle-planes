@@ -7,7 +7,7 @@ https://airport.8bitcat.io (servertestet godkänt). Koncept: `KONCEPT.md`.
 ## Läget nu
 - **1.0 (bygge 1) granskas:** reviewSubmission `8066df75-96f6-4df0-90f1-b28f5fd3bd33`, WAITING_FOR_REVIEW, AFTER_APPROVAL,
   med de 6 första köpen. **Koppla inte om bygget och dra inte tillbaka inskicket.**
-- **Master ligger lokalt före origin och är inte pushad.** Inget går ut som självuppdatering förrän 1.0 är godkänd.
+- **Master är pushad till origin (22 dec kväll).** Ingen `version.json` finns på Pages, så inget går ut som självuppdatering. Skapa den inte förrän 1.0 är godkänd.
 - **TestFlight:** bygge 1–3 VALID, Carl INSTALLED. Bygge 3 (job-000395) = u1–u5, m1–m8, a1–a11, p1, p2, p4 och AI-ljudet.
   **Bygge 4 (job-000401, VALID 22 dec 13:39 svensk tid, inskickskoll 0 fel/0 varningar, IN_BETA_TESTING, Carl INSTALLED)** = allt till och med `fc55a15`: s1 röntgen, s2 nästa flygplats,
   s3 väskan som trillar, s4 natt och väder, s5 VIP, s6 Veckans resmål, s7 hangaren, s8 dela min flygplats,
@@ -30,7 +30,7 @@ https://airport.8bitcat.io (servertestet godkänt). Koncept: `KONCEPT.md`.
 - **Ingen session arbetar i mappen efter detta.**
 
 ## Nästa steg
-1. **När 1.0 är godkänd:** `bash tools/push.sh` (master till origin). Eftersom Färgpaketet är ett nytt köp och
+1. **När 1.0 är godkänd:** Eftersom Färgpaketet är ett nytt köp och
    bygge 5 har kod som 1.0 saknar: gör **1.0.1** av bygge 5:s kod (omritningen) (`node asc/asc-ny-version.mjs 1.0.1`, bygg via byggkön
    med `bygg.sh airport 1.0.1`), ladda upp de nya produktbilderna (`asc-app.mjs bilder`) och skicka in med Färgpaketet.
    Kör likhetskollen, startprovet och guiden på alla språk först (APPLE-FEL.md + grundreglerna).
