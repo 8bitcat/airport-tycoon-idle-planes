@@ -1,5 +1,17 @@
 // Nederlands (nl). Vertaald uit tools/texter.json.
 export default {
+  "Locked": "Vergrendeld",
+  "Unlocked": "Ontgrendeld",
+  "Your colours": "Je kleuren",
+  "At level {0} you can display your planes as models in the lounge.": "Op niveau {0} kun je je vliegtuigen als modellen in de lounge zetten.",
+  "Display a plane as a model in the lounge: it raises every ticket price.": "Zet een vliegtuig als model in de lounge: elk ticket wordt duurder.",
+  "The model in the lounge is now a {0}.": "Het model in de lounge is nu een {0}.",
+  "Display": "Tentoonstellen",
+  "In the lounge": "In de lounge",
+  "Upgrade a gate to get it.": "Verbeter een gate om het te krijgen.",
+  "{0} at your gates · {1} seats": "{0} bij je gates · {1} plaatsen",
+  "Your planes": "Je vliegtuigen",
+  "Hangar": "Hangar",
   "Event: Destination of the week! Send {0} flights to {1} in 3 days and win the Sunset colour.": "Evenement: bestemming van de week! Stuur {0} vluchten naar {1} in 3 dagen en win de kleur Zonsondergang.",
   "{0}/{1} flights there · prize: Sunset colour · {2} left": "{0}/{1} vluchten erheen · prijs: kleur Zonsondergang · nog {2}",
   "Done! Prize: the Sunset colour.": "Klaar! Prijs: de kleur Zonsondergang.",

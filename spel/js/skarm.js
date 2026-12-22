@@ -141,7 +141,7 @@ function ritaKarta(){
   }
   // pynten i loungen
   PYNT_PLATS.forEach(([x, y], i) => { const t = s.pynt[i];
-    if(t){ const c = R.pynt(t, fi >> 2); L(y, () => ritK(c, x - (c.width >> 1), y - c.height + 2)); }
+    if(t){ const c = R.pynt(t, fi >> 2, W.modellKlass(), s.farg); L(y, () => ritK(c, x - (c.width >> 1), y - c.height + 2)); }
     else if(s.guide.klar) L(y - 6, () => plus(sx(x), sy(y - 5))); });   // tom pyntplats: ett litet gräddvitt + (rapporten u2)
   // butikerna
   for(const [id, [x0, x1]] of Object.entries(R.BUTIK)){
@@ -441,7 +441,7 @@ function ritaModal(){
   const m = T.modal; if(!m) return;
   KN = [];
   ({ bygg: mBygg, personal: mPersonal, karta: mKarta, butik: mButik, meny: mMeny, sprak: mSprak, fler: mFler, kompisar: mKompisar, gava: mGava, uppdrag: mUppdrag,
-    mal: mMal, rontgen: mRontgen, valkommen: mValkommen, erbj: mErbj, niva: mNiva, varldKlar: mVarldKlar, belon: mBelon, notis: mNotis, gate: mGate, pynt: mPynt, station: mStation })[m]?.();
+    mal: mMal, rontgen: mRontgen, valkommen: mValkommen, erbj: mErbj, niva: mNiva, varldKlar: mVarldKlar, belon: mBelon, notis: mNotis, gate: mGate, pynt: mPynt, station: mStation, hangar: mHangar })[m]?.();
 }
 // en rad för en sak som byggs med mynt
 function byggRad(ikon, titel, text, pris, niva, fn, id, markera){
@@ -648,15 +648,48 @@ function mButik(){
   }
   lista(rader, 82);
 }
+// ---------- hangaren (s7): alla plan och färger, och vilket plan modellen i loungen visar ----------
+function mHangar(){
+  ruta(tr(['Hangar', 'Hangaren']), Hd);
+  const s = S(), rader = [], egna = s.klass.slice(0, s.gater), harModell = s.pynt.includes('modell'), mk = W.modellKlass();
+  rader.push(rubrik(tr(['Your planes', 'Dina plan'])));
+  D.PLAN.forEach((p, k) => { const f = (x, y, w) => {
+    const n = egna.filter(q => q === k).length, oppen = s.niva >= p.niva || n > 0, c = R.plan(k, 3, s.farg, 0);
+    rit(R.lapp(w >> 1, 42, harModell && mk === k), x, y);
+    rit(c, x + 6 + ((96 - c.width * 2) >> 1), y + 42 - c.height, oppen ? 1 : 0.3);
+    const tx = x + 108, tw = w - 108 - 104;
+    txt(tr(p.namn), tx, y + 18, { size: 14, bold: true, max: tw });
+    const rad2 = !oppen ? tr(['Opens at level {0}.', 'Öppnas på nivå {0}.'], p.niva) : n ? tr(['{0} at your gates · {1} seats', '{0} vid dina gater · {1} platser'], n, p.pax) : tr(['Upgrade a gate to get it.', 'Uppgradera en gate för att få det.']);
+    txtBryt(rad2, tx, y + 40, tw, { size: 12, farg: INK2, rad: 13 });
+    if(!n) return;
+    if(harModell && mk === k) return txt(tr(['In the lounge', 'I loungen']), x + w - 52, y + 42, { size: 12, bold: true, align: 'center', farg: GRON });
+    if(!harModell && s.niva < D.PYNTDATA.modell.niva) return;
+    knapp(x + w - 98, y + 22, 92, 40, tr(['Display', 'Ställ ut']), () => { s.modell = k; W.spara(); spela('klick');
+      if(harModell){ toast(tr(['The model in the lounge is now a {0}.', 'Modellen i loungen är nu en {0}.'], tr(p.namn)), 'modell'); stang(); }
+      else oppna('pynt', { plats: Math.max(0, s.pynt.indexOf(null)) }); }, { farg: 'bla', id: 'hm' + p.id, size: 14 });
+  }; f.h = 90; rader.push(f); });
+  if(!harModell) rader.push((x, y, w) => txtBryt(s.niva >= D.PYNTDATA.modell.niva ? tr(['Display a plane as a model in the lounge: it raises every ticket price.', 'Ställ ut ett plan som modell i loungen: det höjer varje biljettpris.']) : tr(['At level {0} you can display your planes as models in the lounge.', 'På nivå {0} kan du ställa ut dina plan som modeller i loungen.'], D.PYNTDATA.modell.niva), x + 4, y + 10, w - 8, { size: 12, farg: INK2 }));
+  rader.push(rubrik(tr(['Your colours', 'Dina färger'])));
+  for(const f of D.FARGVAL) rader.push((x, y, w) => {
+    const har = s.farger.includes(f.id), vald = s.farg === f.id;
+    rit(R.lapp(w >> 1, 35, vald), x, y); rit(R.plan(0, 3, f.id, 0), x + 6, y + 6, har ? 1 : 0.3);
+    txt(tr(f.namn), x + 64, y + 26, { size: 14, bold: true, max: w - 180 });
+    txt(vald ? tr(['Your colour', 'Din färg']) : har ? tr(['Unlocked', 'Upplåst']) : f.handelse ? tr(['Event prize', 'Händelsepris']) : tr(['Locked', 'Låst']), x + 64, y + 46, { size: 12, farg: vald || har ? GRON : INK2 });
+    if(har && !vald) knapp(x + w - 98, y + 14, 92, 40, tr(['Choose', 'Välj']), () => { s.farg = f.id; W.spara(); }, { farg: 'gron', id: 'hf' + f.id, size: 14 });
+    else if(!har && !f.handelse) knapp(x + w - 98, y + 14, 92, 40, tr(['Shop', 'Butik']), () => oppna('butik', null, 'farger'), { farg: 'bla', id: 'hb' + f.id, size: 14 });
+  });
+  lista(rader, 76);
+}
 // ---------- menyn ----------
 function mMeny(){
-  ruta(tr(['Menu', 'Meny']), 660);
+  ruta(tr(['Menu', 'Meny']), 716);
   const lv = ljudVal(), rader = [];
   const vxl = (ikon, t, pa, fn, id) => (x, y, w) => rad(x, y, w, ikon, t, '', pa ? tr(['On', 'På']) : tr(['Off', 'Av']), fn, { farg: pa ? 'gron' : 'gra', id, h: 52, kbw: 80 });
   rader.push(vxl('musik', tr(['Music', 'Musik']), lv.musik, () => { sattLjud('musik', !lv.musik); if(!lv.musik) spelaMusik('terminal', true); }, 'mmusik'));
   rader.push(vxl('ljud', tr(['Sounds', 'Ljud']), lv.effekter, () => sattLjud('effekter', !lv.effekter), 'mljud'));
   rader.push(vxl('notis', tr(['Notifications', 'Notiser']), notis.notiserPa(), () => notis.sattNotiser(!notis.notiserPa()), 'mnotis'));
   const pil = (ikon, t, fn, id, hoger = '›', kbw = 60) => (x, y, w) => rad(x, y, w, ikon, t, '', hoger, fn, { farg: 'natt', h: 52, kbw, id });
+  rader.push(pil('plan', tr(['Hangar', 'Hangaren']), () => oppna('hangar'), 'mhangar'));
   rader.push(pil('sprak', tr(['Language', 'Språk']), () => oppna('sprak'), 'msprak', sprakNamn(), 128));
   rader.push(pil('kompis', tr(['Friends', 'Kompisar']), () => { oppna('kompisar'); notis.vanner?.lista?.(); }, 'mkomp'));
   rader.push(pil('spel', tr(['More games from 8bitcat', 'Fler spel från 8bitcat']), () => oppna('fler'), 'mfler'));

@@ -1,5 +1,17 @@
 // Dansk (da). Oversat fra tools/texter.json.
 export default {
+  "Locked": "Låst",
+  "Unlocked": "Låst op",
+  "Your colours": "Dine farver",
+  "At level {0} you can display your planes as models in the lounge.": "På niveau {0} kan du udstille dine fly som modeller i loungen.",
+  "Display a plane as a model in the lounge: it raises every ticket price.": "Udstil et fly som model i loungen: det hæver alle billetpriser.",
+  "The model in the lounge is now a {0}.": "Modellen i loungen er nu en {0}.",
+  "Display": "Udstil",
+  "In the lounge": "I loungen",
+  "Upgrade a gate to get it.": "Opgrader en gate for at få det.",
+  "{0} at your gates · {1} seats": "{0} ved dine gates · {1} pladser",
+  "Your planes": "Dine fly",
+  "Hangar": "Hangar",
   "Event: Destination of the week! Send {0} flights to {1} in 3 days and win the Sunset colour.": "Begivenhed: Ugens rejsemål! Send {0} flyvninger til {1} på 3 dage og vind farven Solnedgang.",
   "{0}/{1} flights there · prize: Sunset colour · {2} left": "{0}/{1} flyvninger dertil · præmie: farven Solnedgang · {2} tilbage",
   "Done! Prize: the Sunset colour.": "Klaret! Præmie: farven Solnedgang.",

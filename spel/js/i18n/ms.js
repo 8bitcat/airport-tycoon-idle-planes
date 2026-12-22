@@ -1,5 +1,17 @@
 // Bahasa Melayu (ms) – terjemahan daripada tools/texter.json
 export default {
+  "Locked": "Dikunci",
+  "Unlocked": "Dibuka",
+  "Your colours": "Warna anda",
+  "At level {0} you can display your planes as models in the lounge.": "Pada tahap {0} anda boleh memamerkan pesawat sebagai model di lounge.",
+  "Display a plane as a model in the lounge: it raises every ticket price.": "Pamer pesawat sebagai model di lounge: harga setiap tiket naik.",
+  "The model in the lounge is now a {0}.": "Model di lounge kini {0}.",
+  "Display": "Pamer",
+  "In the lounge": "Di lounge",
+  "Upgrade a gate to get it.": "Naik taraf pintu untuk mendapatkannya.",
+  "{0} at your gates · {1} seats": "{0} di pintu anda · {1} tempat duduk",
+  "Your planes": "Pesawat anda",
+  "Hangar": "Hangar",
   "Event: Destination of the week! Send {0} flights to {1} in 3 days and win the Sunset colour.": "Acara: Destinasi minggu ini! Hantar {0} penerbangan ke {1} dalam 3 hari dan menangi warna Senja.",
   "{0}/{1} flights there · prize: Sunset colour · {2} left": "{0}/{1} penerbangan ke sana · hadiah: warna Senja · baki {2}",
   "Done! Prize: the Sunset colour.": "Selesai! Hadiah: warna Senja.",

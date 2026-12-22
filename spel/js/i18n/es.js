@@ -1,5 +1,17 @@
 // Español – traducción de tools/texter.json (clave = texto en inglés).
 export default {
+  "Locked": "Bloqueado",
+  "Unlocked": "Desbloqueado",
+  "Your colours": "Tus colores",
+  "At level {0} you can display your planes as models in the lounge.": "En el nivel {0} puedes exponer tus aviones como maquetas en la sala VIP.",
+  "Display a plane as a model in the lounge: it raises every ticket price.": "Expón un avión como maqueta en la sala VIP: sube el precio de cada billete.",
+  "The model in the lounge is now a {0}.": "La maqueta de la sala VIP es ahora un {0}.",
+  "Display": "Exponer",
+  "In the lounge": "En la sala VIP",
+  "Upgrade a gate to get it.": "Mejora una puerta para conseguirlo.",
+  "{0} at your gates · {1} seats": "{0} en tus puertas · {1} plazas",
+  "Your planes": "Tus aviones",
+  "Hangar": "Hangar",
   "Event: Destination of the week! Send {0} flights to {1} in 3 days and win the Sunset colour.": "Evento: ¡Destino de la semana! Envía {0} vuelos a {1} en 3 días y gana el color Atardecer.",
   "{0}/{1} flights there · prize: Sunset colour · {2} left": "{0}/{1} vuelos allí · premio: color Atardecer · quedan {2}",
   "Done! Prize: the Sunset colour.": "¡Hecho! Premio: el color Atardecer.",

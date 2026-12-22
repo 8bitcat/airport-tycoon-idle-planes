@@ -1,5 +1,17 @@
 // Suomi (fi). Käännetty tiedostosta tools/texter.json.
 export default {
+  "Locked": "Lukittu",
+  "Unlocked": "Avattu",
+  "Your colours": "Värisi",
+  "At level {0} you can display your planes as models in the lounge.": "Tasolla {0} voit esitellä koneitasi pienoismalleina loungessa.",
+  "Display a plane as a model in the lounge: it raises every ticket price.": "Esittele kone pienoismallina loungessa: se nostaa jokaisen lipun hintaa.",
+  "The model in the lounge is now a {0}.": "Loungen pienoismalli on nyt {0}.",
+  "Display": "Esittele",
+  "In the lounge": "Loungessa",
+  "Upgrade a gate to get it.": "Paranna porttia saadaksesi sen.",
+  "{0} at your gates · {1} seats": "{0} porteillasi · {1} paikkaa",
+  "Your planes": "Koneesi",
+  "Hangar": "Halli",
   "Event: Destination of the week! Send {0} flights to {1} in 3 days and win the Sunset colour.": "Tapahtuma: Viikon kohde! Lähetä {0} lentoa kohteeseen {1} 3 päivässä ja voita Auringonlasku-väri.",
   "{0}/{1} flights there · prize: Sunset colour · {2} left": "{0}/{1} lentoa sinne · palkinto: Auringonlasku-väri · {2} jäljellä",
   "Done! Prize: the Sunset colour.": "Valmis! Palkinto: Auringonlasku-väri.",

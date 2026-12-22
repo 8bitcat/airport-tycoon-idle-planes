@@ -60,6 +60,7 @@ let nid = 1;
 // ================= uträkningar =================
 export const plats = (k) => D.PLAN[k];
 export const harLounge = () => S.stn.lounge > 0;
+export const modellKlass = () => S.modell ?? Math.max(0, ...S.klass.slice(0, S.gater));   // planet i loungens modell (s7)
 export const pyntBonus = () => S.pynt.reduce((a, p) => a + (p ? D.PYNTDATA[p].bonus : 0), 0) / 100;
 export const forstaKlass = () => !!(S.ager.forstaklass || S.ager.helabolaget);
 export const nattflyg = () => !!(S.ager.nattflyg || S.ager.helabolaget);

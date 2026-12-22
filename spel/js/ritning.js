@@ -185,7 +185,7 @@ export const gatedisk = (bokstav, aktiv) => bild('gd' + bokstav + aktiv, 18, 18,
 });
 // pynten som spelaren ställer ut
 export const PYNT = ['bank', 'vaxt', 'tavla', 'fontan', 'modell'];
-export function pynt(typ, fi = 0){
+export function pynt(typ, fi = 0, mk = 0, farg = 'bla'){
   if(typ === 'bank') return bild('p_bank', 26, 12, (P) => {
     P.skugga(13, 10, 12, 2);
     for(let i = 0; i < 4; i++){ const x = 1 + i * 6; P.rect(x, 2, 5, 5, F.bla[2]); P.rect(x, 2, 5, 1, F.bla[1]); P.rect(x, 6, 5, 1, F.bla[3]); }
@@ -210,11 +210,18 @@ export function pynt(typ, fi = 0){
     P.rect(12, 4, 3, 7, STEN[0]); P.rect(14, 4, 1, 7, STEN[2]);
     const s = fi % 3; P.px(11 - s, 2 + s, PAL.vatten[0]); P.px(16 + s, 2 + s, PAL.vatten[0]); P.px(13, 1, VIT[0]); P.px(10 - s, 6, PAL.vatten[1]); P.px(17 + s, 6, PAL.vatten[1]);
   });
-  return bild('p_modell', 22, 20, (P) => {
+  // flygplansmodellen: det plan spelaren valt i hangaren, från sidan, i flygbolagets färg (s7)
+  return bild('p_modell' + mk + farg, 22, 20, (P) => {
+    const kr = FARGER[farg] || FARGER.bla, L = 10 + 2 * mk, x0 = 11 - (L >> 1), x1 = x0 + L - 1;
     P.skugga(11, 18, 8, 2);
     P.rect(5, 11, 12, 7, STEN[1]); P.rect(5, 11, 12, 1, STEN[0]); P.rect(16, 11, 1, 7, STEN[3]); P.rect(7, 14, 8, 2, GUL[2]);
-    P.rect(10, 6, 2, 5, STEN[2]);
-    P.rect(3, 3, 16, 3, VIT[0]); P.rect(9, 1, 4, 7, F.bla[2]); P.px(18, 4, F.bla[3]); P.rect(3, 2, 2, 5, ROD[1]);
+    P.rect(10, 8, 2, 3, STEN[2]);
+    P.rect(x0, 1, 2 + (mk >= 2 ? 1 : 0), 4, kr[1]); P.rect(x0, 1, 1, 4, kr[0]);           // fenan
+    P.rect(x0, 5, L, 3, VIT[0]); P.rect(x0, 7, L, 1, VIT[1]); P.rect(x0 + 1, 6, L - 2, 1, kr[1]);   // kroppen med rand
+    P.px(x1, 5, VIT[1]); P.px(x1, 7, VIT[2]); P.rect(x1 - 2, 5, 2, 1, F.glas[2]);              // nosen och cockpit
+    for(let x = x0 + 3; x < x1 - 3; x += 2) P.px(x, 5, F.glas[1]);                            // fönster
+    const vx = x0 + (L >> 1) - 2; P.rect(vx, 7, 5, 1, VIT[2]); P.rect(vx + 1, 8, 3, 1, VIT[2]);   // vingen
+    if(mk >= 2) P.rect(vx + 1, 9, 2, 1, STEN[2]);                                              // motorn
   });
 }
 // butikerna längst ner i loungen (sedda ovanifrån, disken mot gången)

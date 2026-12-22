@@ -1,5 +1,17 @@
 // Türkçe (tr) – tools/texter.json'dan çeviri
 export default {
+  "Locked": "Kilitli",
+  "Unlocked": "Açıldı",
+  "Your colours": "Renklerin",
+  "At level {0} you can display your planes as models in the lounge.": "{0}. seviyede uçaklarını salonda model olarak sergileyebilirsin.",
+  "Display a plane as a model in the lounge: it raises every ticket price.": "Bir uçağı salonda model olarak sergile: her bilet fiyatını artırır.",
+  "The model in the lounge is now a {0}.": "Salondaki model artık bir {0}.",
+  "Display": "Sergile",
+  "In the lounge": "Salonda",
+  "Upgrade a gate to get it.": "Almak için bir kapıyı yükselt.",
+  "{0} at your gates · {1} seats": "Kapılarında {0} · {1} koltuk",
+  "Your planes": "Uçakların",
+  "Hangar": "Hangar",
   "Event: Destination of the week! Send {0} flights to {1} in 3 days and win the Sunset colour.": "Etkinlik: Haftanın rotası! 3 günde {1} yerine {0} uçuş gönder ve Gün batımı rengini kazan.",
   "{0}/{1} flights there · prize: Sunset colour · {2} left": "Oraya {0}/{1} uçuş · ödül: Gün batımı rengi · {2} kaldı",
   "Done! Prize: the Sunset colour.": "Tamam! Ödül: Gün batımı rengi.",
