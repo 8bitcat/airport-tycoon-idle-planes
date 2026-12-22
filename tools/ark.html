@@ -1,0 +1,17 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body style="margin:0;background:#8a8278">
+<script src="../spel/js/kit.js"></script>
+<script type="module">
+// Provark för grafiken: ?vy=plan|folk|ikoner|saker|ui|karta. Skala 4 (2 för kartan).
+import * as R from '../spel/js/ritning.js';
+import * as FO from '../spel/js/folk.js';
+const vy = new URLSearchParams(location.search).get('vy') || 'plan', c = document.createElement('canvas'); c.width = 1500; c.height = 1000; document.body.append(c);
+const g = c.getContext('2d'); g.imageSmoothingEnabled = false; let x = 10, y = 10, h = 0;
+const ut = (b, s = 4) => { if(x + b.width * s > 1490){ x = 10; y += h + 10; h = 0; } g.drawImage(b, x, y, b.width * s, b.height * s); x += b.width * s + 10; h = Math.max(h, b.height * s); }, rad = () => { x = 10; y += h + 10; h = 0; };
+if(vy === 'plan'){ for(let k = 0; k < 5; k++) ut(R.plan(k, 0)); for(let k = 0; k < 5; k++) ut(R.plan(k, 3, 'rod')); rad(); for(let k = 0; k < 5; k++) ut(R.plan(k, 2, 'guld', 1, 45), 3); rad(); for(let k = 0; k < 5; k++) ut(R.planSida(k, Object.keys(R.FARGER)[k])); }
+if(vy === 'folk'){ for(const typ of ['incheck', 'vakt', 'mark', 'vard', 'pilot', 'cafe']) for(let d = 0; d < 4; d++) ut(FO.liten(FO.personal(typ, d % 5, d), d, 'sta', 0)); rad(); for(let i = 0; i < 24; i++) ut(FO.liten({ hud: i % 5, har: i % 6, frisyr: i % 4, k: i % 10, b: i % 5, vaska: i % 8, hatt: i % 7 === 0 ? 1 : i % 9 === 0 ? 3 : 0, hc: i % 10 }, i % 4, i % 3 ? 'ga' : 'sta', i)); rad(); for(const a of ['idle', 'wave', 'jubel']) for(const f of [0, 1]) ut(FO.siv(a, f), 6); rad(); for(let i = 0; i < 9; i++) ut(FO.vaska(i)); }
+if(vy === 'ikoner'){ for(const n of R.ikonNamn()) ut(R.ikon(n)); rad(); for(const n of R.miniNamn()) ut(R.mini(n), 6); rad(); for(const n of Object.keys(R.XRAY)) ut(R.xray(n), 4); }
+if(vy === 'saker'){ for(let i = 0; i < 1; i++){ ut(R.torn(1)); ut(R.torn(5)); ut(R.vindstrut(0)); ut(R.vindstrut(1)); for(let d = 1; d < 5; d++) ut(R.disk(d)); ut(R.kontroll(0)); ut(R.kontroll(1)); ut(R.gatedisk('A', true)); ut(R.gatedisk('B', false)); ut(R.brygga(24)); ut(R.utlopp(0)); rad(); for(const p of R.PYNT) ut(R.pynt(p, 0, 3)); ut(R.pynt('fontan', 1)); for(const b of Object.keys(R.BUTIK)) ut(R.butik(b)); rad(); ut(R.buss(2, 0)); ut(R.taxi(2, 0)); ut(R.tankbil()); ut(R.traktor(2)); ut(R.traktor(3)); ut(R.slap()); ut(R.incheckBand(0)); rad(); for(let i = 0; i < 2; i++) ut(R.moln(i)); ut(R.koGolv([[7, 0], [7, 1], [6, 1], [5, 1], [5, 2], [6, 2]])); ut(R.byggplats(20, 12)); } }
+if(vy === 'ui'){ ut(R.varldskarta(170, 110), 4); for(let i = 0; i < 3; i++) ut(R.stadPrick(i === 0, i === 1)); rad(); ut(R.kort(120, 60)); for(const f of ['bla', 'gul', 'gron', 'orange', 'gra', 'natt', 'rod']) ut(R.platta(40, 24, f)); ut(R.platta(40, 24, 'gron', true)); ut(R.bricka(50, 22)); ut(R.lapp(90, 34)); ut(R.lapp(90, 34, true)); }
+if(vy === 'ikon'){ ut(R.appikon(), 0.8); }
+document.title = 'klar';
+</script></body></html>

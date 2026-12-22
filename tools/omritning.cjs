@@ -54,9 +54,9 @@ const srv = http.createServer((q, s) => { const f = path.join(SPEL, decodeURICom
     await pg.waitForTimeout(sc.meny ? 350 : 500);
     await pg.evaluate(() => { SPEL.T.toast = null; });
     await pg.waitForTimeout(80);
-    tid('vanta'); await pg.screenshot({ path: path.join(UT, `${sc.namn}-${lage}.png`) });
+    tid('vanta'); const fil = { path: path.join(UT, `${sc.namn}-${lage}.png`) }; await pg.screenshot(fil).catch(() => pg.waitForTimeout(300).then(() => pg.screenshot(fil)));
     tid('bild'); await pg.close(); tid('stang'); if (process.env.TID) console.log(T.join(' · ')); process.stdout.write(sc.namn + ' ');
   } };
-  await Promise.all(Array.from({ length: 5 }, arbetare));   // fem sidor samtidigt
+  await Promise.all(Array.from({ length: +process.env.N || 5 }, arbetare));   // fem sidor samtidigt (N=3 när två skript körs på en gång)
   await br.close(); srv.close(); console.log(fel.length ? '\nFEL:\n' + [...new Set(fel)].join('\n') : '\ninga fel'); process.exit(fel.length ? 1 : 0);
 });
