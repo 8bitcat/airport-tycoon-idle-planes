@@ -4,6 +4,10 @@ Rekommenderade val som togs utan att fråga (appstore.md: «gå på rekommendera
 
 ## 2026-12-22
 
+- **1.0-rapporten klar (tornet 10:33):** https://kingensdator.taildec823.ts.net/rapport/airport-tycoon-idle-planes/ med fem
+  flikar och 39 förslag. Största fynden: siffrorna 2, 3 och 5 i Pixelify Sans går inte att läsa (u1/a1), första planet
+  väntar 18 s på bagagevagnen i guiden (m3) och disken som Siv «bjuder på» kostar 30 mynt (m5). Ingen kod ändrad.
+  Arbetsfilerna (skript, bildrutor) ligger i `C:\GamesProjects\airport-rapport`.
 - **1.0 bygge 2 till TestFlight (Carl 22 dec: «ja, bygg till TestFlight»):** byggt från master `fc2f4fd` (kö, bagage,
   personal vid gaten) via byggkön (jobb 385), inskickskoll 0 fel/0 varningar, VALID 10:31, IN_BETA_TESTING, Carl
   INSTALLED. Inskicket 8066df75 har kvar bygge 1 och är orört (WAITING_FOR_REVIEW). Inget pushat till Pages.

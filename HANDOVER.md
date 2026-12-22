@@ -1,4 +1,4 @@
-# Airport Tycoon: Idle Planes – överlämning (22 dec 2026 kl. 11:25, bygge 2 i TestFlight, AI-ljudet blockerat av D:)
+# Airport Tycoon: Idle Planes – överlämning (22 dec 2026 kl. 13:30, bygge 2 i TestFlight, rapporten klar, AI-ljudet blockerat av D:)
 
 Bundle `io.eightbitcat.airporttycoonidleplanes`, Apple ID 6850307586, repo `8bitcat/airport-tycoon-idle-planes` (publikt,
 Pages = startsida, integritet, support och senare version.json). Server: Cloudflare Worker `airport` på
@@ -13,7 +13,10 @@ https://airport.8bitcat.io (servertestet godkänt). Koncept: `KONCEPT.md`.
   incheckning av sig själv, väskorna på bandet bakom diskarna, bagagevagnen ut till planen, personal vid boardingdisken
   och säkerhetskön som man drar (2 rutor från start). **Bara för Carl i TestFlight**: det är INTE kopplat till
   versionen som granskas (8066df75 har kvar bygge 1), och inget är pushat till Pages (ingen självuppdatering).
-- **1.0-rapporten är beställd i tornet** 22 dec 10:42: https://kingensdator.taildec823.ts.net/rapport/airport-tycoon-idle-planes/
+- **1.0-rapporten är klar** (22 dec 13:30): https://kingensdator.taildec823.ts.net/rapport/airport-tycoon-idle-planes/
+  Fem flikar, 39 förslag med rutan «Börja med detta». Carl väljer där, och tornet skickar valet hit. Största fynden:
+  siffrorna 2, 3 och 5 (u1/a1), 18 s väntan på bagagevagnen i guiden (m3), disken som «bjuds» kostar 30 mynt (m5).
+  Arbetsfilerna (bilder.cjs, film.cjs, klipp.py, bildrutor) ligger i `C:\GamesProjects\airport-rapport`.
 - **Bygge 1 har inget AI-ljud.** Spelet använder syntljuden i `spel/js/ljud.js`. Det var App Store-lägets beslut, som
   står i BESLUT.md.
 - **AI-ljudet är BLOCKERAT av hårddisken D: (22 dec 11:25). GPU-jobb 354 är PAUSAT.**
@@ -50,9 +53,9 @@ https://airport.8bitcat.io (servertestet godkänt). Koncept: `KONCEPT.md`.
    Står 1.0 fortfarande i granskning: **bygg 1.0 bygge 3 till TestFlight** (byggkön, `bygg.sh airport 1.0`), kör
    `asc-testflight.mjs`, och säg till Carl vad som är nytt (ljudet). Koppla inte om och dra inte tillbaka 8066df75.
    Misslyckas ljudet: läs `sfx-*.log`. Kör inte samma sak en fjärde gång (autonom-korning.md, tre varv).
-1. **1.0-rapporten är beställd** (22 dec). Beställ ingen ny. Förslagen från den byggs som nya TestFlight-byggen
-   medan 1.0 granskas (rules/appstore.md: bygg till TestFlight, koppla inte om, dra inte tillbaka inskicket).
-   `curl -s -X POST http://127.0.0.1:7377/api/rapport -H "x-tornet: 1" -H "Content-Type: application/json" -d '{"app":"Airport Tycoon: Idle Planes","extra":"Första rapporten efter 1.0 i TestFlight"}'`
+1. **1.0-rapporten är klar** (22 dec). Beställ ingen ny. När Carl kryssar förslag skickar tornet dem hit: bygg dem i
+   `spel/js` (aldrig app/www), kör texter/i18n-koll/guideprov, och bygg ett nytt TestFlight-bygge medan 1.0 granskas
+   (rules/appstore.md: koppla inte om, dra inte tillbaka inskicket).
 2. **(Gjort 22 dec, se Läget nu) Ljudet:** minnesvakten är förbigången i `ht_kedja.sh`. Gamla anteckningar:
    - Rätta minnesvakten i det ai-ljud-skript som gen_ht_sfx.py kör (texten «minnesvakten får inga värden»; samma kod
      finns i `D:/GamesProjects/ai-ljud/burger_kor.py` rad ~150). Den ska fortsätta utan vakt i stället för att döda
