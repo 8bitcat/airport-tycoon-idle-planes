@@ -7,3 +7,5 @@ build/
 tools/foto/
 tools/ljud/ut/
 .secrets/
+tools/out/
+*.log
