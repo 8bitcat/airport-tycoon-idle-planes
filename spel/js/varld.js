@@ -396,7 +396,9 @@ function uppdateraPlan(p, dt){
   // rörelse längs vägen
   if(p.vag.length){
     const m = p.vag[0], dx = m.x - p.x, dy = m.y - p.y, dz = (m.z ?? p.z) - p.z, d = Math.hypot(dx, dy), steg = m.f * dt * (turbo() ? 1.3 : 1);
+    const od = p.dir;
     if(m.dir != null) p.dir = m.dir; else if(Math.abs(dx) > Math.abs(dy)) p.dir = dx < 0 ? 2 : 3; else if(Math.abs(dy) > 0.5) p.dir = dy < 0 ? 1 : 0;
+    if(p.dir !== od) p.svang = { t: V.t, fran: od };   // en sned bildruta i svängen (a6)
     if(d <= steg){ p.x = m.x; p.y = m.y; p.z = m.z ?? p.z; p.vag.shift(); if(m.slapp && p.bana){ V.bana[p.bana] = null; p.bana = null; } }
     else { const k = steg / d; p.x += dx * k; p.y += dy * k; p.z += dz * k; }
     if(p.vag.length) return;

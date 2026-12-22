@@ -1,5 +1,7 @@
 // Nederlands (nl). Vertaald uit tools/texter.json.
 export default {
+  "New: {0}": "Nieuw: {0}",
+  "{0} more coins needed.": "Je mist nog {0} munten.",
   "Free": "Gratis",
   "{0}/{1} coins, about {2} more flights.": "{0}/{1} munten, nog ongeveer {2} vluchten.",
   "+{0} coins! Tickets are paid when the plane takes off. Every flight brings more.": "+{0} munten! Tickets worden betaald bij het opstijgen. Elke vlucht levert meer op.",

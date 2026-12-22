@@ -1,5 +1,7 @@
 // Norsk bokmål (nb). Oversatt fra tools/texter.json.
 export default {
+  "New: {0}": "Ny: {0}",
+  "{0} more coins needed.": "Det mangler {0} mynter.",
   "Free": "Gratis",
   "{0}/{1} coins, about {2} more flights.": "{0}/{1} mynter, omtrent {2} flyturer til.",
   "+{0} coins! Tickets are paid when the plane takes off. Every flight brings more.": "+{0} mynter! Billettene betales når flyet letter. Hver flytur gir mer.",

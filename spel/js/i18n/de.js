@@ -1,5 +1,7 @@
 // Deutsch – Übersetzung von tools/texter.json (Schlüssel = englischer Text).
 export default {
+  "New: {0}": "Neu: {0}",
+  "{0} more coins needed.": "Es fehlen {0} Münzen.",
   "Free": "Gratis",
   "{0}/{1} coins, about {2} more flights.": "{0}/{1} Münzen, etwa {2} Flüge noch.",
   "+{0} coins! Tickets are paid when the plane takes off. Every flight brings more.": "+{0} Münzen! Die Tickets werden beim Abheben bezahlt. Jeder Flug bringt mehr.",

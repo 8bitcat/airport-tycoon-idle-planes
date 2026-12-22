@@ -1,5 +1,7 @@
 // Türkçe (tr) – tools/texter.json'dan çeviri
 export default {
+  "New: {0}": "Yeni: {0}",
+  "{0} more coins needed.": "{0} altın eksik.",
   "Free": "Ücretsiz",
   "{0}/{1} coins, about {2} more flights.": "{0}/{1} altın, yaklaşık {2} uçuş daha.",
   "+{0} coins! Tickets are paid when the plane takes off. Every flight brings more.": "+{0} altın! Biletler uçak kalkınca ödenir. Her uçuş daha fazlasını getirir.",

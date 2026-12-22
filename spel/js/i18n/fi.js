@@ -1,5 +1,7 @@
 // Suomi (fi). Käännetty tiedostosta tools/texter.json.
 export default {
+  "New: {0}": "Uusi: {0}",
+  "{0} more coins needed.": "Puuttuu {0} kolikkoa.",
   "Free": "Ilmainen",
   "{0}/{1} coins, about {2} more flights.": "{0}/{1} kolikkoa, noin {2} lentoa lisää.",
   "+{0} coins! Tickets are paid when the plane takes off. Every flight brings more.": "+{0} kolikkoa! Liput maksetaan, kun kone nousee. Jokainen lento tuo lisää.",
