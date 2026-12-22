@@ -17,6 +17,8 @@ export const PRODUKTER = {
     text: ['Flights keep earning for 24 hours while you are away, instead of 8.', 'Flygen tjänar i 24 timmar medan du är borta, i stället för 8.'] },
   startpaket: { usd: '$1.99', kr: 19, once: true, ikon: 'plan', namn: ['Starter Pack', 'Startpaketet'],
     text: ['An extra propeller plane, 500 tickets and the red airline colour.', 'Ett extra propellerplan, 500 biljetter och den röda flygbolagsfärgen.'], marke: ['72 h', '72 h'] },
+  fargpaket: { usd: '$1.99', kr: 19, once: true, ikon: 'plan', namn: ['Livery Pack', 'Färgpaketet'],
+    text: ['Three new airline colours: Midnight, Cherry pink and Copper.', 'Tre nya flygbolagsfärger: Midnatt, Körsbärsrosa och Koppar.'] },
   biljettbunt: { usd: '$9.99', kr: 99, ikon: 'bunt', namn: ['Ticket Bundle', 'Biljettbunt'],
     text: ['5,000 tickets to finish buildings and open routes faster.', '5 000 biljetter för att bygga klart och öppna rutter fortare.'], marke: ['Best value', 'Bäst värde'] },
   biljettficka: { usd: '$0.99', kr: 10, ikon: 'biljett', namn: ['Ticket Pocket', 'Biljettficka'],

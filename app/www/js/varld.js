@@ -7,7 +7,7 @@ import { T as tr } from './i18n.js';
 import * as D from './data.js';
 import { KARTA as K, gateX, diskX, kontrollX, BUTIK, PLANMATT, BAND, UTLOPP, VAGN, KO, koMitt } from './ritning.js';
 import { NYCKEL } from './config.js';
-import { nyResenar, personal } from './folk.js';
+import { nyResenar, personal, GULDVASKA } from './folk.js';
 
 export const NU = () => Date.now();
 export const dagId = (t = NU()) => { const d = new Date(t); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
@@ -26,7 +26,7 @@ function ny(){
     klass: [0], pynt: [null, null, null, null, null], rutter: [], farg: 'bla', farger: ['bla'], ager: {},
     avg: 0, res: 0, handla: 0, guide: { steg: 0, klar: false }, dag: { tagen: '', index: 0, svit: 0 },
     uppdrag: { dag: '', lista: [], bonus: false }, charter: '', sist: NU(), takt: 0, sessioner: 0, erbj: {}, turbo: 0,
-    dagar: [], forsta: {}, tx: [], notisFragad: false, idag: { d: '', res: 0 }, skapad: NU(), varldKlar: false, ko: [] };
+    dagar: [], forsta: {}, tx: [], notisFragad: false, idag: { d: '', res: 0 }, skapad: NU(), varldKlar: false, ko: [], fp: 0 };
 }
 export let S = ny();
 export function ladda(){
@@ -38,7 +38,17 @@ export function ladda(){
   while(S.klass.length < S.gater) S.klass.push(0);
   if(!Array.isArray(S.ko)) S.ko = [];
   if(S.kontroller > 0 && S.ko.length < 2) S.ko = KO_START.map(x => x.slice());
+  if(S.ager.helabolaget){ S.ager.fargpaket = true; for(const f of D.FARGVAL) if(f.kop && !S.farger.includes(f.id)) S.farger.push(f.id); }   // Hela flygbolaget = alla köpfärger, även nya (p7)
   return forsta;
+}
+// Flytta till nästa flygplats (s2): framstegen nollas, köp, färger, biljetter och dagliga saker följer med
+export const nastaFlygplats = () => D.FLYGPLATSER[(S.fp || 0) + 1] || null;
+export function flyttaFlygplats(){
+  if(!S.varldKlar || !nastaFlygplats()) return false;
+  const behall = ['biljetter', 'ager', 'farger', 'farg', 'guide', 'dag', 'uppdrag', 'sessioner', 'dagar', 'forsta', 'tx', 'notisFragad', 'skapad', 'erbj', 'turbo', 'charter', 'ev', 'vk', 'modell'];
+  const n = ny(); for(const k of behall) n[k] = S[k]; n.fp = (S.fp || 0) + 1; n.mynt = 200;
+  if(n.ager.startpaket) n.klass = [0];
+  S = n; spara(); pa('stat', 'ny_flygplats'); return true;
 }
 export function spara(){ S.sist = NU(); try { localStorage.setItem(LAGER, JSON.stringify(S)); } catch { /* fullt */ } }
 export function nollstall(){ S = ny(); spara(); }
@@ -51,19 +61,41 @@ let nid = 1;
 // ================= uträkningar =================
 export const plats = (k) => D.PLAN[k];
 export const harLounge = () => S.stn.lounge > 0;
+export const modellKlass = () => S.modell ?? Math.max(0, ...S.klass.slice(0, S.gater));   // planet i loungens modell (s7)
 export const pyntBonus = () => S.pynt.reduce((a, p) => a + (p ? D.PYNTDATA[p].bonus : 0), 0) / 100;
 export const forstaKlass = () => !!(S.ager.forstaklass || S.ager.helabolaget);
 export const nattflyg = () => !!(S.ager.nattflyg || S.ager.helabolaget);
 export const turbo = () => S.turbo > NU();
+// Händelsen Veckans resmål (s6): måndag–onsdag, skicka HANDELSE_MAL flyg till veckans resmål och vinn färgen Solnedgång
+export function handelse(){
+  if(!S.guide.klar || !S.rutter.length) return null;
+  const dag = Math.floor(NU() / 864e5 + 3) % 7; if(dag > 2) return null;
+  const v = veckaNr(); if(!S.ev || S.ev.v !== v) S.ev = { v, n: 0, klar: false, sagt: false };
+  const slut = (Math.floor(NU() / 864e5 + 3) - dag + 3 - 3) * 864e5;
+  return { rutt: veckansRutt(), n: S.ev.n, mal: D.HANDELSE_MAL, klar: S.ev.klar, kvar: (slut - NU()) / 1000 };
+}
 export const veckansRutt = () => { const o = S.rutter; return o.length ? o[veckaNr() % o.length] : null; };
 export function biljettMult(rutt){
   let m = 1 + D.RUTT_BONUS * S.rutter.length + pyntBonus() + 0.08 * S.pers.vardinnor + (harLounge() ? D.STATIONER.lounge.per * S.stn.lounge / 100 : 0);
   if(rutt && rutt === veckansRutt()) m *= 1.5;
   if(forstaKlass()) m *= 2;
   if(turbo()) m *= 2;
+  m *= 1 + D.FP_BONUS * (S.fp || 0);   // bonus från flygplatserna man klarat (s2)
   return m;
 }
-export const flygTid = (k) => D.PLAN[k].flyg * (1 - 0.15 * S.pers.piloter);
+// Natt och väder (rapporten s4): natten följer klockan, vädret byts varannan timme. Regn och snö gör flygen 10 % långsammare.
+const VQ = new URLSearchParams(typeof location !== 'undefined' ? location.search : '');
+export function natt(){ if(VQ.has('natt')) return +VQ.get('natt') || 1; const h = new Date().getHours(); return h >= 21 || h < 6 ? 1 : h >= 19 || h < 7 ? 0.5 : 0; }
+export function vader(){
+  if(VQ.has('vader')) return VQ.get('vader');
+  const k = Math.floor(NU() / 7200e3), r = Math.abs(Math.sin(k * 12.9898 + 4.1) * 43758.5453) % 1, m = new Date().getMonth();
+  const fp = D.FLYGPLATSER[S.fp || 0]?.mark, vinter = m >= 10 || m <= 2 || fp === 'sno';
+  if(fp === 'sand') return 'klart';
+  if(r < 0.12) return vinter ? 'sno' : 'regn';
+  if(r < 0.22) return fp === 'sno' ? 'sno' : 'regn';
+  return 'klart';
+}
+export const flygTid = (k) => D.PLAN[k].flyg * (1 - 0.15 * S.pers.piloter) * (vader() === 'klart' ? 1 : 1.1);
 export const maxKlass = () => { let m = 0; D.PLAN.forEach((p, i) => { if(S.niva >= p.niva && S.bana >= p.bana) m = i; }); return m; };
 export const antalPlan = (k, a) => S.klass.slice(0, S.gater).filter(x => x >= k).length;
 export function nastaRutt(){ return D.RUTTER.find(r => !S.rutter.includes(r.id)) || null; }
@@ -81,6 +113,21 @@ export function malVarde(m){
     case 'plan': return [Math.min(antalPlan(m.k), m.a), m.a];
   }
   return [0, 1];
+}
+// vad nivåns byggmål kostar tillsammans (p3): det som fattas, i mynt
+export function malKostnad(){
+  let sum = 0;
+  for(const m of aktuellaMal()){ const [v, n] = malVarde(m); if(v >= n) continue;
+    if(m.t === 'disk') for(let i = S.diskar; i < m.n; i++) sum += D.DISKAR[i]?.pris || 0;
+    else if(m.t === 'kontroll') for(let i = S.kontroller; i < m.n; i++) sum += D.KONTROLLER[i]?.pris || 0;
+    else if(m.t === 'gate') for(let i = S.gater; i < m.n; i++) sum += D.GATER[i]?.pris || 0;
+    else if(m.t === 'station') for(let i = S.stn[m.id] | 0; i < m.n; i++) sum += D.STATIONER[m.id].pris[i] || 0;
+    else if(m.t === 'bana') for(let i = S.bana + 1; i <= m.n; i++) sum += D.BANA[i]?.pris || 0;
+    else if(m.t === 'banaB') sum += D.BANA_B.pris;
+    else if(m.t === 'rutt') sum += D.RUTTER.find(r => r.id === m.id)?.pris || 0;
+    else if(m.t === 'plan') sum += (n - v) * (D.PLAN[m.k]?.pris || 0);
+  }
+  return sum;
 }
 export const malKlart = (m) => { const [v, n] = malVarde(m); return v >= n; };
 export const aktuellaMal = () => (D.NIVAER[S.niva] || {}).mal || [];
@@ -109,8 +156,10 @@ export function fmt(n){
 }
 export const tidText = (s) => { s = Math.max(0, Math.ceil(s)); if(s < 60) return s + ' s'; const m = Math.ceil(s / 60); return m < 60 ? m + ' min' : Math.floor(m / 60) + ' h ' + (m % 60) + ' min'; };
 export const speldagar = () => S.dagar.length;
+// veckans siffror till delningsbilden (s8); veckan börjar på måndag
+export function vecka(){ const id = Math.floor((Math.floor(NU() / 864e5) + 3) / 7); if(!S.vk || S.vk.id !== id) S.vk = { id, avg: 0, res: 0, mynt: 0 }; return S.vk; }
 function tjana(m, x, y){
-  m = Math.round(m); S.mynt += m; V.tjanatMin.push([NU(), m]);
+  m = Math.round(m); S.mynt += m; if(m > 0) vecka().mynt += m; V.tjanatMin.push([NU(), m]);
   if(S.uppdrag.dag === dagId()) uppdragSteg('tjana', m);
   if(x != null) V.flyt.push({ x, y, text: '+' + fmt(m), ikon: 'mynt', t: V.t });
 }
@@ -180,6 +229,8 @@ function stigAv(bil){
     const g = valjGate(); if(g < 0) break;
     const p = V.plan[g], vikt = D.PLAN[p.klass].pax / D.PLAN[p.klass].figurer;
     const f = ny_fig(bil.x - 4 + i * 3, K.GATA + 10, { gate: g, vikt, look: utseende(p.charter), charter: !!p.charter, vant: i * 0.35 });
+    // VIP med guldväska (s5): ×5 om den checkas in inom 25 s från bussen
+    if(S.guide.klar && !p.charter && S.niva >= 2 && Math.random() < 0.05 && !V.folk.some(x => x.vip && !x.vipKlar)){ f.vip = true; f.look = { ...f.look, vaska: GULDVASKA, hatt: 2 }; pa('vip', f); }
     f.mal = [[96, K.V3 + 6], [96, K.V3 - 4]];
     f.lage = 'tillKo';
     if(!S.guide.klar) V.guideFolk++;
@@ -221,6 +272,7 @@ function incheckad(f, i){
     f.look = { ...f.look, vaska: -1 };
   }
   uppdragSteg('incheck');
+  if(f.vip && !f.vipKlar){ f.vipKlar = true; if(V.t - f.t0 <= 25){ const pd = D.PLAN[S.klass[f.gate] || 0]; tjana(pd.biljett * biljettMult(null) * 5, f.x, f.y - 20); pa('ljud', 'kassa'); pa('stat', 'vip_ratt'); } }
   if(!S.forsta.incheck){ S.forsta.incheck = 1; pa('stat', 'forsta_incheckning'); }
   if(S.kontroller <= 0){ V.disk[i] = null; f.disk = null; f.lage = 'tillLounge'; f.mal = [[96, 214], [96, 186]]; return; }
   if(kanKo()){ V.disk[i] = null; tillKoKon(f); }
@@ -259,6 +311,11 @@ function hopp(b, x1, y1, dur, next){ b.h = { x0: b.x, y0: b.y, x1, y1, t: 0, dur
 const agareOmbord = (b, g) => { const f = fig(b.agare); return !f || (f.gate === g && (f.lage === 'vantar' || f.lage === 'ombordGar')); };
 const vidGate = (g) => { const p = V.plan[g]; return !!p && ['avstig', 'service', 'ombord'].includes(p.lage) && !p.vag.length; };
 // väskans plats på släpet (tre i bredd, två lager); släpet hänger efter traktorn
+export function plockaVaska(id){
+  const b = vaska(id); if(!b || b.lage !== 'tappad') return false;
+  S.biljetter += 3; V.flyt.push({ x: b.x, y: b.y - 8, text: '+3', ikon: 'biljett', t: V.t }); hopp(b, UTLOPP.x, UTLOPP.y1, 0.4, 'ute');
+  pa('ljud', 'kassa'); pa('stat', 'vaska_plockad'); spara(); return true;
+}
 export function vagnPlats(v, k){
   const sl = v.x + (v.dir === 3 ? -14 : 14);
   return [sl + ((k % 3) - 1) * 4, VAGN.y - 3 - (k >= 3 ? 3 : 0)];
@@ -271,6 +328,7 @@ function uppdateraVaskor(dt){
       b.x = h.x0 + (h.x1 - h.x0) * a; b.y = h.y0 + (h.y1 - h.y0) * a; b.z = Math.sin(Math.PI * a) * 8;
       if(a >= 1){ b.lage = h.next; b.h = null; b.z = 0;
         if(b.lage === 'ombord'){ b.bort = true; pa('ljud', 'vaska'); } }
+    } else if(b.lage === 'tappad'){ b.t -= dt; if(b.t <= 0) hopp(b, UTLOPP.x, UTLOPP.y1, 0.5, 'ute');
     } else if(b.lage === 'tunnel'){ b.t -= dt; if(b.t <= 0){ b.lage = 'ute'; b.x = UTLOPP.x; b.y = UTLOPP.y1 + 4; } }
   }
   // bandet: den främsta går först, de andra stannar bakom
@@ -302,14 +360,17 @@ function uppdateraVagn(dt){
       else if(!S.guide.klar && v.last.length < VAGN_MAX && (v.vant = (v.vant || 0) + 0.2) < 12 && V.vaskor.some(x => x.lage === 'band' || x.lage === 'tunnel' || (x.lage === 'hopp' && x.h.next !== 'vagn'))){ v.t = 0.2; }   // guiden: alla väskor på en vända (m3)
       else if(!V.vaskor.some(x => x.lage === 'hopp' && x.h.next === 'vagn')){
         v.gater = [...new Set(v.last.map(id => vaska(id)?.gate).filter(g => g != null))].sort((a, c) => c - a);
-        v.lage = 'kor'; v.vant = 0;
+        v.lage = 'kor'; v.vant = 0; v.tappat = false;
       }
       break; }
     case 'kor': {
       if(!v.gater.length){ v.lage = 'tillbaka'; break; }
       const mx = gateX(v.gater[0]) + 4;
       if(Math.abs(v.x - mx) < 0.5){ v.x = mx; v.lage = 'lossar'; v.t = 0.3; }
-      else { v.dir = mx < v.x ? 2 : 3; v.x += Math.sign(mx - v.x) * Math.min(Math.abs(mx - v.x), fart * dt); }
+      else { v.dir = mx < v.x ? 2 : 3; v.x += Math.sign(mx - v.x) * Math.min(Math.abs(mx - v.x), fart * dt);
+        // ibland trillar en väska av (s3): spelaren trycker på den för biljetter, annars går den tillbaka till utloppet
+        if(!v.tappat && S.guide.klar && v.last.length >= 2 && Math.random() < dt * 0.1){ v.tappat = true; const b = vaska(v.last.pop());
+          if(b){ b.lage = 'hopp'; b.h = { x0: b.x, y0: b.y, x1: v.x + (v.dir === 3 ? -18 : 18), y1: VAGN.y + 2, t: 0, dur: 0.4, next: 'tappad' }; b.t = 10; pa('tappad', b); } } }
       break; }
     case 'lossar': {
       if(v.t > 0) break;
@@ -379,7 +440,9 @@ function startaStart(p, bana){
   if(p.charter) m *= 4;
   tjana(m, p.x, p.y - 10); pa('intakt', { x: p.x, y: p.y - 10, m: Math.round(m) });
   if(p.charter){ S.biljetter += 15; V.flyt.push({ x: p.x + 10, y: p.y - 24, text: '+15', ikon: 'biljett', t: V.t }); }
-  S.avg++; S.res += Math.round(fyllt); uppdragSteg('avg'); uppdragSteg('res', Math.round(fyllt));
+  const ev = handelse(); if(ev && !ev.klar && r === ev.rutt){ S.ev.n++; if(S.ev.n >= D.HANDELSE_MAL){ S.ev.klar = true;
+    if(!S.farger.includes('sol')){ S.farger.push('sol'); S.farg = 'sol'; } else S.biljetter += 50; pa('handelseKlar'); pa('stat', 'handelse_klar'); } }
+  S.avg++; S.res += Math.round(fyllt); { const vk = vecka(); vk.avg++; vk.res += Math.round(fyllt); } uppdragSteg('avg'); uppdragSteg('res', Math.round(fyllt));
   if(S.idag.d !== dagId()) S.idag = { d: dagId(), res: 0 }; S.idag.res += Math.round(fyllt);
   p.last = p.ombord; p.ombord = 0; p.vikter = 0; p.charter = false;
   pa('ljud', 'lyft'); pa('avgang', { p, m, rutt: r });
@@ -569,9 +632,10 @@ export function geKop(k){
   if(k === 'startpaket'){ S.ager.startpaket = true; S.biljetter += 500; if(!S.farger.includes('rod')) S.farger.push('rod'); S.farg = 'rod'; }
   else if(k === 'forstaklass') S.ager.forstaklass = true;
   else if(k === 'nattflyg') S.ager.nattflyg = true;
+  else if(k === 'fargpaket'){ S.ager.fargpaket = true; for(const f of D.FARGVAL) if(f.kop === 'fargpaket' && !S.farger.includes(f.id)) S.farger.push(f.id); S.farg = 'midnatt'; }
   else if(k === 'biljettbunt') S.biljetter += 5000;
   else if(k === 'biljettficka') S.biljetter += 300;
-  else if(k === 'helabolaget'){ S.ager.helabolaget = S.ager.forstaklass = S.ager.nattflyg = true; S.biljetter += 8000; for(const f of D.FARGVAL) if(!S.farger.includes(f.id)) S.farger.push(f.id); }
+  else if(k === 'helabolaget'){ S.ager.helabolaget = S.ager.forstaklass = S.ager.nattflyg = S.ager.fargpaket = true; S.biljetter += 8000; for(const f of D.FARGVAL) if(!S.farger.includes(f.id)) S.farger.push(f.id); }
   else return false;
   spara(); return true;
 }

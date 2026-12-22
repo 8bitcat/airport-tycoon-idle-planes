@@ -8,7 +8,9 @@ const KLADER = [[0xec6a58, 0xc0403c, 0x8a2838], [0x78a8ec, 0x4a78c8, 0x2e4e94], 
   [0xf6a04a, 0xd07428, 0x9a4e1e], [0xf592b8, 0xd0648e, 0x9a3e66], [0x40c8c0, 0x24948e, 0x16625e], [0xf6eee0, 0xd6cabc, 0xa2929c], [0x8a9ad8, 0x4e5ca8, 0x343e7c]];
 const BYXOR = [[0x5a90dc, 0x3d6cb8, 0x284a88], [0x74829c, 0x4e5a74, 0x343c54], [0xb48658, 0x8a603a, 0x5e3e26], [0x4e4252, 0x342a3a, 0x221a26], [0xecd4ac, 0xc8a87c, 0x94785a]];
 const VASKOR = [[0xf08a3c, 0xc8642a], [0x4f7fa8, 0x36587c], [0x8cc96b, 0x67a63e], [0xe8584a, 0xb83a38], [0xf6d050, 0xc8962c],
-  [0xb884d8, 0x8a58b0], [0x40c8c0, 0x24948e], [0xf592b8, 0xd0648e]];
+  [0xb884d8, 0x8a58b0], [0x40c8c0, 0x24948e], [0xf592b8, 0xd0648e],
+  [0xffe27a, 0xd8a020]];   // 8 = VIP-resenärens guldväska (s5), väljs aldrig slumpvis
+export const GULDVASKA = 8;
 const SKO = 0x443e3c, OGA = 0x2b2238;
 
 // uniformer: [klader, byxor, hatt (0 ingen, 1 keps, 2 pilotmössa), hattfärg]
@@ -22,7 +24,7 @@ export const UNIFORM = {
 };
 const R = Math.random, v = (a) => (R() * a.length) | 0;
 export function nyResenar(charter = false){
-  const l = { hud: v(HUD), har: v(HAR), frisyr: v([0, 1, 2, 3]), k: v(KLADER), b: v(BYXOR), vaska: v(VASKOR), hatt: R() < 0.18 ? 1 : 0, hc: v(KLADER) };
+  const l = { hud: v(HUD), har: v(HAR), frisyr: v([0, 1, 2, 3]), k: v(KLADER), b: v(BYXOR), vaska: v(VASKOR.slice(0, 8)), hatt: R() < 0.18 ? 1 : 0, hc: v(KLADER) };
   if(charter){ l.hatt = 3; l.k = [3, 6, 7][v([0, 1, 2])]; l.vaska = 0; }
   return l;
 }
@@ -33,6 +35,7 @@ export function vaska(i){
   const vc = VASKOR[i] || VASKOR[0], P = A.Pix(7, 6);
   P.rect(1, 2, 5, 3, vc[0]); P.rect(1, 4, 5, 1, vc[1]); P.px(1, 2, vc[0]); P.rect(5, 2, 1, 3, vc[1]);
   P.px(2, 1, SKO); P.px(3, 1, SKO); P.px(4, 1, SKO); P.px(3, 3, 0xfff8ec);
+  if(i === 8){ P.px(2, 2, 0xfff8ec); P.px(5, 4, 0xfff8ec); }   // guldglans
   P.kontur(); c = P.canvas(); VCACHE.set(i, c); return c;
 }
 export const personal = (typ, hud = 1, har = 0) => ({ typ, hud, har, frisyr: typ === 'vard' ? 2 : 0 });

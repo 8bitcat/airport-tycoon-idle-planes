@@ -29,6 +29,13 @@ export const NIVAER = [
   { namn: ['World Airport', 'Världsflygplatsen'], mal: [{ t: 'gate', n: 6 }, { t: 'rutt', id: 'fjarranstad' }, { t: 'plan', k: 4, a: 3 }] },
 ];
 export const MAXNIVA = 10;
+// Flygplatserna efter nivå 10 (rapporten s2): man börjar om och alla biljetter ger +50 % per flygplats man klarat
+export const FLYGPLATSER = [
+  { id: 'masholmen', namn: ['Gull Island Airport', 'Måsholmens flygplats'], mark: 'gras' },
+  { id: 'snofjall', namn: ['Snowpeak Airport', 'Snöfjällets flygplats'], mark: 'sno' },
+  { id: 'okenvik', namn: ['Dune Bay Airport', 'Ökenvikens flygplats'], mark: 'sand' },
+  { id: 'palmon', namn: ['Palm Isle Airport', 'Palmöns flygplats'], mark: 'o' }];
+export const FP_BONUS = 0.5;
 
 // ---------- byggen ----------
 // gater: nivå som krävs och pris (gate A finns från början, med ett Mås-plan)
@@ -100,7 +107,12 @@ export const FARGVAL = [
   { id: 'gron', namn: ['Meadow green', 'Ängsgrön'], biljetter: 300 },
   { id: 'lila', namn: ['Dusk violet', 'Skymningslila'], biljetter: 300 },
   { id: 'guld', namn: ['Gold', 'Guld'], biljetter: 900 },
+  { id: 'sol', namn: ['Sunset', 'Solnedgång'], biljetter: 0, handelse: true },   // pris i händelsen Veckans resmål (s6)
+  { id: 'midnatt', namn: ['Midnight', 'Midnatt'], biljetter: 0, kop: 'fargpaket' },   // färgpaketet (p7)
+  { id: 'rosa', namn: ['Cherry pink', 'Körsbärsrosa'], biljetter: 0, kop: 'fargpaket' },
+  { id: 'koppar', namn: ['Copper', 'Koppar'], biljetter: 0, kop: 'fargpaket' },
 ];
+export const HANDELSE_MAL = 15;
 
 // ---------- dagliga saker ----------
 export const DAGKORT = [{ m: 100 }, { b: 10 }, { m: 200 }, { b: 15 }, { m: 300, b: 30, sallsynt: 1 }, { m: 500 }, { m: 1000, b: 60, stor: 1 }];

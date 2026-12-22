@@ -13,7 +13,8 @@ export const F = {
   vagg: [0xfff4e4, 0xeedcc4, 0xd2bc9c, 0xa88e6c],
 };
 const VIT = PAL.vitt, GUL = PAL.gul, ROD = PAL.rod, TRA = PAL.tra, STEN = PAL.sten, GRAS = PAL.gras, LILA = PAL.lila;
-export const FARGER = { bla: F.bla.slice(1, 4), rod: [ROD[0], ROD[1], ROD[2]], gron: [F.gron[0], F.gron[1], F.gron[3]], lila: [LILA[0], LILA[1], LILA[2]], guld: [GUL[0], GUL[1], GUL[2]] };
+export const FARGER = { bla: F.bla.slice(1, 4), rod: [ROD[0], ROD[1], ROD[2]], gron: [F.gron[0], F.gron[1], F.gron[3]], lila: [LILA[0], LILA[1], LILA[2]], guld: [GUL[0], GUL[1], GUL[2]], sol: [0xffb070, 0xf07850, 0xc8503e],
+  midnatt: [0x6a78b0, 0x44508a, 0x2c3462], rosa: [0xf8b4c8, 0xe0709a, 0xb04872], koppar: [0xeaa474, 0xc4743e, 0x8c4c28] };
 
 const CACHE = new Map();
 function bild(nyckel, w, h, fn, kontur = true){
@@ -42,7 +43,11 @@ export const BUTIK = { cafe: [4, 44], restaurang: [46, 84], taxfree: [108, 148],
 // =====================================================================================
 // marken: en bild för hela kartan
 // =====================================================================================
+const MARK = { gras: PAL.gras, sno: [0xf4f8fc, 0xe2ebf4, 0xc8d6e4, 0xa8bccf, 0x8aa0b8], sand: [0xf2dca0, 0xe2c27e, 0xc8a062, 0xa07c48, 0x7c5c34],
+  o: [0xb4e070, 0x8ccc52, 0x62b048, 0x469038, 0x32702c] };
+let GRAS_T = PAL.gras;
 function gras(P, x0, y0, w, h, s){
+  const GRAS = GRAS_T;
   P.rect(x0, y0, w, h, GRAS[1]);
   for(let y = y0; y < y0 + h; y++) for(let x = x0; x < x0 + w; x++){
     const r = H(x, y, s);
@@ -99,6 +104,7 @@ export function mark(lay){
   const nyckel = 'mark' + JSON.stringify(lay);
   return bild(nyckel, 192, KARTA.H, (P) => {
     const K = KARTA;
+    GRAS_T = MARK[lay.mark] || PAL.gras;
     gras(P, 0, 0, 192, K.A0, 1);
     if(lay.banaB >= 0) bana(P, K.B0, K.BH, lay.banaB, 9);
     else { for(let x = 2; x < 190; x += 6){ P.rect(x, K.B0 + 4, 1, 3, TRA[2]); P.px(x, K.B0 + 3, TRA[1]); } P.rect(0, K.B0 + 5, 192, 1, TRA[3]); }
@@ -180,7 +186,7 @@ export const gatedisk = (bokstav, aktiv) => bild('gd' + bokstav + aktiv, 18, 18,
 });
 // pynten som spelaren ställer ut
 export const PYNT = ['bank', 'vaxt', 'tavla', 'fontan', 'modell'];
-export function pynt(typ, fi = 0){
+export function pynt(typ, fi = 0, mk = 0, farg = 'bla'){
   if(typ === 'bank') return bild('p_bank', 26, 12, (P) => {
     P.skugga(13, 10, 12, 2);
     for(let i = 0; i < 4; i++){ const x = 1 + i * 6; P.rect(x, 2, 5, 5, F.bla[2]); P.rect(x, 2, 5, 1, F.bla[1]); P.rect(x, 6, 5, 1, F.bla[3]); }
@@ -205,11 +211,18 @@ export function pynt(typ, fi = 0){
     P.rect(12, 4, 3, 7, STEN[0]); P.rect(14, 4, 1, 7, STEN[2]);
     const s = fi % 3; P.px(11 - s, 2 + s, PAL.vatten[0]); P.px(16 + s, 2 + s, PAL.vatten[0]); P.px(13, 1, VIT[0]); P.px(10 - s, 6, PAL.vatten[1]); P.px(17 + s, 6, PAL.vatten[1]);
   });
-  return bild('p_modell', 22, 20, (P) => {
+  // flygplansmodellen: det plan spelaren valt i hangaren, från sidan, i flygbolagets färg (s7)
+  return bild('p_modell' + mk + farg, 22, 20, (P) => {
+    const kr = FARGER[farg] || FARGER.bla, L = 10 + 2 * mk, x0 = 11 - (L >> 1), x1 = x0 + L - 1;
     P.skugga(11, 18, 8, 2);
     P.rect(5, 11, 12, 7, STEN[1]); P.rect(5, 11, 12, 1, STEN[0]); P.rect(16, 11, 1, 7, STEN[3]); P.rect(7, 14, 8, 2, GUL[2]);
-    P.rect(10, 6, 2, 5, STEN[2]);
-    P.rect(3, 3, 16, 3, VIT[0]); P.rect(9, 1, 4, 7, F.bla[2]); P.px(18, 4, F.bla[3]); P.rect(3, 2, 2, 5, ROD[1]);
+    P.rect(10, 8, 2, 3, STEN[2]);
+    P.rect(x0, 1, 2 + (mk >= 2 ? 1 : 0), 4, kr[1]); P.rect(x0, 1, 1, 4, kr[0]);           // fenan
+    P.rect(x0, 5, L, 3, VIT[0]); P.rect(x0, 7, L, 1, VIT[1]); P.rect(x0 + 1, 6, L - 2, 1, kr[1]);   // kroppen med rand
+    P.px(x1, 5, VIT[1]); P.px(x1, 7, VIT[2]); P.rect(x1 - 2, 5, 2, 1, F.glas[2]);              // nosen och cockpit
+    for(let x = x0 + 3; x < x1 - 3; x += 2) P.px(x, 5, F.glas[1]);                            // fönster
+    const vx = x0 + (L >> 1) - 2; P.rect(vx, 7, 5, 1, VIT[2]); P.rect(vx + 1, 8, 3, 1, VIT[2]);   // vingen
+    if(mk >= 2) P.rect(vx + 1, 9, 2, 1, STEN[2]);                                              // motorn
   });
 }
 // butikerna längst ner i loungen (sedda ovanifrån, disken mot gången)
