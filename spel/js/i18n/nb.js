@@ -1,5 +1,11 @@
 // Norsk bokmål (nb). Oversatt fra tools/texter.json.
 export default {
+  "Coming at levels {0}–{1} ({2})": "Kommer på nivå {0}–{1} ({2})",
+  "Coming at level {0} ({1})": "Kommer på nivå {0} ({1})",
+  "{0} more coins": "Mangler {0} mynter",
+  "{0} more coins · about {1}": "Mangler {0} mynter · omtrent {1}",
+  "Save up for": "Spar til",
+  "You can build now": "Kan bygges nå",
   "Charter ×4": "Charter ×4",
   "Drag out the queue · {0}": "Dra ut køen · {0}",
   "Missions": "Oppdrag",

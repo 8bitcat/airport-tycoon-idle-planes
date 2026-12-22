@@ -1,5 +1,11 @@
 // Français – traduction de tools/texter.json (clé = texte anglais).
 export default {
+  "Coming at levels {0}–{1} ({2})": "Arrive aux niveaux {0}–{1} ({2})",
+  "Coming at level {0} ({1})": "Arrive au niveau {0} ({1})",
+  "{0} more coins": "Encore {0} pièces",
+  "{0} more coins · about {1}": "Encore {0} pièces · environ {1}",
+  "Save up for": "Économise pour",
+  "You can build now": "À construire maintenant",
   "Charter ×4": "Charter ×4",
   "Drag out the queue · {0}": "Allonge la file · {0}",
   "Missions": "Missions",

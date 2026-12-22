@@ -1,5 +1,11 @@
 // Türkçe (tr) – tools/texter.json'dan çeviri
 export default {
+  "Coming at levels {0}–{1} ({2})": "Seviye {0}–{1} arası geliyor ({2})",
+  "Coming at level {0} ({1})": "Seviye {0}'da geliyor ({1})",
+  "{0} more coins": "{0} altın eksik",
+  "{0} more coins · about {1}": "{0} altın eksik · yaklaşık {1}",
+  "Save up for": "Biriktir",
+  "You can build now": "Şimdi inşa edilebilir",
   "Charter ×4": "Çarter ×4",
   "Drag out the queue · {0}": "Kuyruğu uzat · {0}",
   "Missions": "Görevler",

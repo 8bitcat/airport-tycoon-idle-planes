@@ -1,5 +1,11 @@
 // Suomi (fi). Käännetty tiedostosta tools/texter.json.
 export default {
+  "Coming at levels {0}–{1} ({2})": "Tulossa tasoilla {0}–{1} ({2})",
+  "Coming at level {0} ({1})": "Tulossa tasolla {0} ({1})",
+  "{0} more coins": "Puuttuu {0} kolikkoa",
+  "{0} more coins · about {1}": "Puuttuu {0} kolikkoa · noin {1}",
+  "Save up for": "Säästä tähän",
+  "You can build now": "Voit rakentaa nyt",
   "Charter ×4": "Tilaus ×4",
   "Drag out the queue · {0}": "Venytä jonoa · {0}",
   "Missions": "Tehtävät",

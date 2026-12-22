@@ -1,5 +1,11 @@
 // Deutsch – Übersetzung von tools/texter.json (Schlüssel = englischer Text).
 export default {
+  "Coming at levels {0}–{1} ({2})": "Kommt auf Stufe {0}–{1} ({2})",
+  "Coming at level {0} ({1})": "Kommt auf Stufe {0} ({1})",
+  "{0} more coins": "Noch {0} Münzen",
+  "{0} more coins · about {1}": "Noch {0} Münzen · etwa {1}",
+  "Save up for": "Spare für",
+  "You can build now": "Jetzt baubar",
   "Charter ×4": "Charter ×4",
   "Drag out the queue · {0}": "Schlange ziehen · {0}",
   "Missions": "Aufträge",

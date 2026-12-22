@@ -384,11 +384,12 @@ function rad(x, y, w, ikon, titel, text, knTxt, fn, o = {}){
   return null;
 }
 function lista(rader, radH = 70){
-  const Ri = MR.inre, tot = rader.length * radH;
+  const Ri = MR.inre, hs = rader.map(r => r.h || radH), tot = hs.reduce((a, h) => a + h, 0);
   T.mmax = Math.max(0, tot - Ri.h); T.mscroll = Math.max(0, Math.min(T.mmax, T.mscroll));
   g.save(); g.beginPath(); g.rect(Ri.x - 4, Ri.y, Ri.w + 8, Ri.h); g.clip();
   const klipp = KN.length;
-  rader.forEach((r, i) => { const y = Ri.y + i * radH - T.mscroll; if(y + radH < Ri.y || y > Ri.y + Ri.h) return; r(Ri.x, y, Ri.w); });
+  let yy = Ri.y - T.mscroll;
+  rader.forEach((r, i) => { const y = yy; yy += hs[i]; if(y + hs[i] < Ri.y || y > Ri.y + Ri.h) return; r(Ri.x, y, Ri.w); });
   KN = KN.slice(0, klipp).concat(KN.slice(klipp).filter(k => k.y + k.h / 2 > Ri.y && k.y + k.h / 2 < Ri.y + Ri.h));
   g.restore();
   if(T.mmax > 0){ const sh = Ri.h * Ri.h / tot; g.fillStyle = '#b09878'; g.fillRect(Ri.x + Ri.w + 4, Ri.y + (Ri.h - sh) * T.mscroll / T.mmax, 4, sh); }
@@ -414,23 +415,44 @@ function byggRad(ikon, titel, text, pris, niva, fn, id, markera){
 const arMal = (t, id) => W.aktuellaMal().some(m => m.t === t && (!id || m.id === id) && !W.malKlart(m));
 function mBygg(){
   ruta(tr(['Build', 'Bygg']), Hd);
-  const s = S(), rader = [];
+  const s = S(), poster = [];
+  const P = (ikon, titel, text, pris, niva, fn, id, mal) => poster.push({ ikon, titel, text, pris, niva, fn, id, mal });
   const d = D.DISKAR[s.diskar], kn = D.KONTROLLER[s.kontroller], ga = D.GATER[s.gater];
-  rader.push(byggRad('disk', tr(['Check-in desk {0}', 'Incheckningsdisk {0}'], Math.min(4, s.diskar + 1)), tr(['More travellers checked in at the same time.', 'Fler resenärer checkas in samtidigt.']), d ? d.pris : null, d ? d.niva : 0, () => { if(W.byggDisk() && !s.guide.klar && s.guide.steg === 5){ guideNasta(); stang(); } }, 'bdisk', arMal('disk')));
-  rader.push(byggRad('skanner', s.kontroller ? tr(['Security lane {0}', 'Säkerhetskontroll {0}'], s.kontroller + 1) : tr(['Security check', 'Säkerhetskontroll']), tr(['Bigger planes need a security check. More lanes, shorter queues.', 'Större plan kräver säkerhetskontroll. Fler kontroller, kortare köer.']), kn ? kn.pris : null, kn ? kn.niva : 0, () => W.byggKontroll(), 'bkon', arMal('kontroll')));
-  if(s.kontroller > 0){ const pk = W.prisKo(); rader.push(byggRad('skanner', tr(['Security queue', 'Säkerhetskö']), tr(['Room for {0}. Drag the queue longer: more travellers can wait.', 'Plats för {0}. Dra ut kön: fler resenärer kan vänta.'], W.koPlatser()), pk, 0, () => startaKoLage(), 'bko')); }
-  rader.push(byggRad('gate', tr(['Gate {0}', 'Gate {0}'], bokstav(Math.min(5, s.gater))), tr(['One more plane flying at the same time.', 'Ett plan till som flyger samtidigt.']), ga ? ga.pris : null, ga ? ga.niva : 0, () => W.byggGate(), 'bgate', arMal('gate')));
+  P('disk', tr(['Check-in desk {0}', 'Incheckningsdisk {0}'], Math.min(4, s.diskar + 1)), tr(['More travellers checked in at the same time.', 'Fler resenärer checkas in samtidigt.']), d ? d.pris : null, d ? d.niva : 0, () => { if(W.byggDisk() && !s.guide.klar && s.guide.steg === 5){ guideNasta(); stang(); } }, 'bdisk', arMal('disk'));
+  P('skanner', s.kontroller ? tr(['Security lane {0}', 'Säkerhetskontroll {0}'], s.kontroller + 1) : tr(['Security check', 'Säkerhetskontroll']), tr(['Bigger planes need a security check. More lanes, shorter queues.', 'Större plan kräver säkerhetskontroll. Fler kontroller, kortare köer.']), kn ? kn.pris : null, kn ? kn.niva : 0, () => W.byggKontroll(), 'bkon', arMal('kontroll'));
+  if(s.kontroller > 0){ const pk = W.prisKo(); P('skanner', tr(['Security queue', 'Säkerhetskö']), tr(['Room for {0}. Drag the queue longer: more travellers can wait.', 'Plats för {0}. Dra ut kön: fler resenärer kan vänta.'], W.koPlatser()), pk, 0, () => startaKoLage(), 'bko'); }
+  P('gate', tr(['Gate {0}', 'Gate {0}'], bokstav(Math.min(5, s.gater))), tr(['One more plane flying at the same time.', 'Ett plan till som flyger samtidigt.']), ga ? ga.pris : null, ga ? ga.niva : 0, () => W.byggGate(), 'bgate', arMal('gate'));
   for(const [id, st] of Object.entries(D.STATIONER)){
     const lv = s.stn[id], p = W.prisStation(id);
-    rader.push(byggRad(st.ikon, lv ? tr(['{0}, level {1}', '{0}, nivå {1}'], tr(st.namn), lv + 1) : tr(st.namn), tr(st.text, st.per * Math.max(1, lv + 1)), p, st.niva, () => W.byggStation(id), 'bst' + id, arMal('station', id)));
+    P(st.ikon, lv ? tr(['{0}, level {1}', '{0}, nivå {1}'], tr(st.namn), lv + 1) : tr(st.namn), tr(st.text, st.per * Math.max(1, lv + 1)), p, st.niva, () => W.byggStation(id), 'bst' + id, arMal('station', id));
   }
   const nb = D.BANA[s.bana + 1];
-  rader.push(byggRad('bana', nb ? tr(nb.namn) : tr(D.BANA[s.bana].namn), tr(['Bigger planes need a longer runway.', 'Större plan kräver en längre bana.']), nb ? nb.pris : null, nb ? nb.niva : 0, () => W.byggBana(), 'bbana', arMal('bana')));
-  rader.push(byggRad('bana', tr(D.BANA_B.namn), tr(['Two planes can land and take off at the same time.', 'Två plan kan landa och lyfta samtidigt.']), s.banaB ? null : D.BANA_B.pris, D.BANA_B.niva, () => W.byggBanaB(), 'bbanab', arMal('banaB')));
-  rader.push((x, y, w) => rad(x, y, w, 'bank', tr(['Decorate the lounge', 'Ställ ut i loungen']), tr(['Benches, plants and more: every item raises ticket prices.', 'Bänkar, växter och mer: varje sak höjer biljettpriset.']), '›', () => oppna('pynt', { plats: Math.max(0, s.pynt.indexOf(null)) }), { farg: 'bla', kbw: 60, id: 'bpynt' }));
-  for(let i = 0; i < s.gater; i++) rader.push(planRad(i));
+  P('bana', nb ? tr(nb.namn) : tr(D.BANA[s.bana].namn), tr(['Bigger planes need a longer runway.', 'Större plan kräver en längre bana.']), nb ? nb.pris : null, nb ? nb.niva : 0, () => W.byggBana(), 'bbana', arMal('bana'));
+  P('bana', tr(D.BANA_B.namn), tr(['Two planes can land and take off at the same time.', 'Två plan kan landa och lyfta samtidigt.']), s.banaB ? null : D.BANA_B.pris, D.BANA_B.niva, () => W.byggBanaB(), 'bbanab', arMal('banaB'));
+  const pyntRad = ((x, y, w) => rad(x, y, w, 'bank', tr(['Decorate the lounge', 'Ställ ut i loungen']), tr(['Benches, plants and more: every item raises ticket prices.', 'Bänkar, växter och mer: varje sak höjer biljettpriset.']), '›', () => oppna('pynt', { plats: Math.max(0, s.pynt.indexOf(null)) }), { farg: 'bla', kbw: 60, id: 'bpynt' }));
+  pyntRad.h = 76;
+  for(let i = 0; i < s.gater; i++){ const k = s.klass[i] || 0, pd = D.PLAN[k + 1];
+    poster.push({ rad: planRad(i), titel: tr((pd || D.PLAN[k]).namn), pris: pd ? pd.pris : null, niva: pd ? pd.niva : 0, krav: !!pd && s.bana < pd.bana, mal: arMal('plan') }); }
+  // Grupperna (rapporten u3): det som går att köpa överst med nivåns mål först, sedan det man sparar till, de låsta ihopfällda
+  const nu = [], spara = [], last = [], klar = [], ord = (a, b) => (b.mal - a.mal) || (a.pris - b.pris);
+  for(const p of poster){ if(p.pris == null) klar.push(p); else if(p.krav || s.niva < p.niva) last.push(p); else if(s.mynt >= p.pris) nu.push(p); else spara.push(p); }
+  nu.sort(ord); spara.sort(ord); last.sort((a, b) => a.niva - b.niva);
+  const radAv = (p, text) => p.rad || byggRad(p.ikon, p.titel, text || p.text, p.pris, p.niva, p.fn, p.id, p.mal);
+  const rader = [];
+  if(nu.length){ rader.push(rubrik(tr(['You can build now', 'Kan byggas nu']))); for(const p of nu) rader.push(radAv(p)); }
+  if(spara.length){ rader.push(rubrik(tr(['Save up for', 'Spara till'])));
+    for(const p of spara){ const fattas = p.pris - s.mynt, tid = s.takt > 0 ? W.tidText(fattas / s.takt * 60) : null;
+      rader.push(radAv(p, tid ? tr(['{0} more coins · about {1}', 'Fattas {0} mynt · ungefär {1}'], fmt(fattas), tid) : tr(['{0} more coins', 'Fattas {0} mynt'], fmt(fattas)))); } }
+  rader.push(pyntRad);
+  if(last.length){ const n0 = Math.min(...last.map(p => p.niva)), n1 = Math.max(...last.map(p => p.niva)), oppen = T.byggLas;
+    const lr = (x, y, w) => rad(x, y, w, 'las', n0 === n1 ? tr(['Coming at level {0} ({1})', 'Kommer på nivå {0} ({1})'], n0, last.length) : tr(['Coming at levels {0}–{1} ({2})', 'Kommer på nivå {0}–{1} ({2})'], n0, n1, last.length),
+      last.map(p => p.titel).join(', '), oppen ? '–' : '+', () => { T.byggLas = !T.byggLas; }, { farg: 'natt', kbw: 52, id: 'blast' });
+    lr.h = 76; rader.push(lr); if(oppen) for(const p of last) rader.push(radAv(p)); }
+  for(const p of klar) rader.push(radAv(p));
   lista(rader, 76);
 }
+const rubrik = (t) => { const f = (x, y) => txt(t, x + 4, y + 16, { size: 13, bold: true, farg: INK2 }); f.h = 30; return f; };
+
 function planRad(i){
   return (x, y, w) => {
     const s = S(), k = s.klass[i] || 0, n = k + 1, pd = D.PLAN[n];

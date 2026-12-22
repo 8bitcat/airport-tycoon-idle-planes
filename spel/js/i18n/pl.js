@@ -1,5 +1,11 @@
 // Polski (pl) – tłumaczenie z tools/texter.json
 export default {
+  "Coming at levels {0}–{1} ({2})": "Od poziomów {0}–{1} ({2})",
+  "Coming at level {0} ({1})": "Od poziomu {0} ({1})",
+  "{0} more coins": "Brakuje {0} monet",
+  "{0} more coins · about {1}": "Brakuje {0} monet · około {1}",
+  "Save up for": "Odkładaj na",
+  "You can build now": "Możesz zbudować teraz",
   "Charter ×4": "Czarter ×4",
   "Drag out the queue · {0}": "Wydłuż kolejkę · {0}",
   "Missions": "Misje",

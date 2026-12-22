@@ -1,5 +1,11 @@
 // Bahasa Melayu (ms) – terjemahan daripada tools/texter.json
 export default {
+  "Coming at levels {0}–{1} ({2})": "Datang pada tahap {0}–{1} ({2})",
+  "Coming at level {0} ({1})": "Datang pada tahap {0} ({1})",
+  "{0} more coins": "Kurang {0} syiling",
+  "{0} more coins · about {1}": "Kurang {0} syiling · kira-kira {1}",
+  "Save up for": "Simpan untuk",
+  "You can build now": "Boleh dibina sekarang",
   "Charter ×4": "Carter ×4",
   "Drag out the queue · {0}": "Tarik barisan · {0}",
   "Missions": "Misi",

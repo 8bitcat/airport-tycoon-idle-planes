@@ -1,5 +1,11 @@
 // Nederlands (nl). Vertaald uit tools/texter.json.
 export default {
+  "Coming at levels {0}–{1} ({2})": "Komt op level {0}–{1} ({2})",
+  "Coming at level {0} ({1})": "Komt op level {0} ({1})",
+  "{0} more coins": "Nog {0} munten",
+  "{0} more coins · about {1}": "Nog {0} munten · ongeveer {1}",
+  "Save up for": "Spaar voor",
+  "You can build now": "Nu te bouwen",
   "Charter ×4": "Charter ×4",
   "Drag out the queue · {0}": "Trek de rij uit · {0}",
   "Missions": "Missies",

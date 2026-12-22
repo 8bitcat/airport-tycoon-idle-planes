@@ -1,5 +1,11 @@
 // Bahasa Indonesia (id) – terjemahan dari tools/texter.json
 export default {
+  "Coming at levels {0}–{1} ({2})": "Hadir di level {0}–{1} ({2})",
+  "Coming at level {0} ({1})": "Hadir di level {0} ({1})",
+  "{0} more coins": "Kurang {0} koin",
+  "{0} more coins · about {1}": "Kurang {0} koin · sekitar {1}",
+  "Save up for": "Menabung untuk",
+  "You can build now": "Bisa dibangun sekarang",
   "Charter ×4": "Carter ×4",
   "Drag out the queue · {0}": "Tarik antrean · {0}",
   "Missions": "Misi",
