@@ -1,0 +1,16 @@
+{
+  "music": {
+    "terminal": "music/terminal.m4a"
+  },
+  "sfx": {
+    "hjarta": "sfx/hjarta.m4a",
+    "oj": "sfx/oj.m4a",
+    "bygg": "sfx/bygg.m4a",
+    "mynt": "sfx/mynt.m4a",
+    "kassa": "sfx/kassa.m4a",
+    "kop": "sfx/kop.m4a",
+    "gava": "sfx/gava.m4a",
+    "klick": "sfx/klick.m4a",
+    "fanfar": "sfx/fanfar.m4a"
+  }
+}
