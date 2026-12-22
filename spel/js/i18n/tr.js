@@ -1,5 +1,6 @@
 // Türkçe (tr) – tools/texter.json'dan çeviri
 export default {
+  "About +{0} coins/min for you.": "Senin için yaklaşık +{0} altın/dk.",
   "Coming at levels {0}–{1} ({2})": "Seviye {0}–{1} arası geliyor ({2})",
   "Coming at level {0} ({1})": "Seviye {0}'da geliyor ({1})",
   "{0} more coins": "{0} altın eksik",

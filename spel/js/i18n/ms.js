@@ -1,5 +1,6 @@
 // Bahasa Melayu (ms) – terjemahan daripada tools/texter.json
 export default {
+  "About +{0} coins/min for you.": "Kira-kira +{0} syiling/min untuk anda.",
   "Coming at levels {0}–{1} ({2})": "Datang pada tahap {0}–{1} ({2})",
   "Coming at level {0} ({1})": "Datang pada tahap {0} ({1})",
   "{0} more coins": "Kurang {0} syiling",

@@ -1,5 +1,6 @@
 // Suomi (fi). Käännetty tiedostosta tools/texter.json.
 export default {
+  "About +{0} coins/min for you.": "Noin +{0} kolikkoa/min sinulle.",
   "Coming at levels {0}–{1} ({2})": "Tulossa tasoilla {0}–{1} ({2})",
   "Coming at level {0} ({1})": "Tulossa tasolla {0} ({1})",
   "{0} more coins": "Puuttuu {0} kolikkoa",

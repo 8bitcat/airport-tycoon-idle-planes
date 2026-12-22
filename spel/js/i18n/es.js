@@ -1,5 +1,6 @@
 // Español – traducción de tools/texter.json (clave = texto en inglés).
 export default {
+  "About +{0} coins/min for you.": "Unas +{0} monedas/min para ti.",
   "Coming at levels {0}–{1} ({2})": "Llega en los niveles {0}–{1} ({2})",
   "Coming at level {0} ({1})": "Llega en el nivel {0} ({1})",
   "{0} more coins": "Faltan {0} monedas",

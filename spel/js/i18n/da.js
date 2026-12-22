@@ -1,5 +1,6 @@
 // Dansk (da). Oversat fra tools/texter.json.
 export default {
+  "About +{0} coins/min for you.": "Cirka +{0} mønter/min til dig.",
   "Coming at levels {0}–{1} ({2})": "Kommer på niveau {0}–{1} ({2})",
   "Coming at level {0} ({1})": "Kommer på niveau {0} ({1})",
   "{0} more coins": "Mangler {0} mønter",

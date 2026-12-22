@@ -1,5 +1,6 @@
 // Polski (pl) – tłumaczenie z tools/texter.json
 export default {
+  "About +{0} coins/min for you.": "Około +{0} monet/min dla ciebie.",
   "Coming at levels {0}–{1} ({2})": "Od poziomów {0}–{1} ({2})",
   "Coming at level {0} ({1})": "Od poziomu {0} ({1})",
   "{0} more coins": "Brakuje {0} monet",

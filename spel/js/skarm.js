@@ -465,7 +465,7 @@ function planRad(i){
 }
 function mGate(){
   const i = T.mdata.g, s = S(), p = V.plan[i], k = s.klass[i] || 0;
-  ruta(tr(['Gate {0}', 'Gate {0}'], bokstav(i)), 380);
+  ruta(tr(['Gate {0}', 'Gate {0}'], bokstav(i)), forstaKlassVinst() ? 452 : 380);
   const Ri = MR.inre;
   const c = R.plan(k, 3, s.farg, 0); rit(c, jamn(Ri.x + Ri.w / 2 - c.width), Ri.y + 6);
   txt(tr(D.PLAN[k].namn) + ' · ' + tr(D.PLAN[k].typ), Ri.x + Ri.w / 2, Ri.y + 92, { size: 15, bold: true, align: 'center', max: Ri.w });
@@ -473,6 +473,7 @@ function mGate(){
   const lage = !p ? '' : { borta: tr(['In the air: back in {0}', 'I luften: tillbaka om {0}'], W.tidText(p.t)), landar: tr(['Landing', 'Landar']), avstig: tr(['Travellers getting off', 'Resenärerna stiger av']), service: tr(['Refuelling and loading bags', 'Tankas och lastas']), ombord: tr(['Boarding', 'Ombordstigning']), taxiUt: tr(['Taxiing out', 'Taxar ut']), startar: tr(['Taking off', 'Lyfter']) }[p.lage] || '';
   txt(lage, Ri.x + Ri.w / 2, Ri.y + 136, { size: 13, align: 'center', farg: GRON, max: Ri.w });
   planRad(i)(Ri.x, Ri.y + 156, Ri.w);
+  if(forstaKlassVinst()) rad(Ri.x, Ri.y + 228, Ri.w, 'stol', tr(shop.PRODUKTER.forstaklass.namn), forstaKlassVinst(), shop.pris('forstaklass'), () => kopIAP('forstaklass', 'gate'), { farg: 'gul', id: 'gatefk', h: 64, kbw: 92 });
 }
 function mStation(){
   const id = T.mdata.id, st = D.STATIONER[id], s = S();
@@ -559,12 +560,14 @@ async function aterstallKop(){ const n = await shop.aterstall(); toast(n === 'we
 function iapRad(k){
   return (x, y, w) => {
     const s = S(), p = shop.PRODUKTER[k], ag = p.once && s.ager[k];
-    rad(x, y, w, p.ikon, tr(p.namn), tr(p.text), ag ? '' : shop.pris(k), () => kopIAP(k, 'butik'), { kIkon: ag ? 'bock' : null, farg: ag ? 'gra' : 'gul', av: ag, id: 'iap' + k, h: 76, kbw: 92 });
+    rad(x, y, w, p.ikon, tr(p.namn), k === 'forstaklass' && !ag && forstaKlassVinst() ? tr(p.text) + ' ' + forstaKlassVinst() : tr(p.text), ag ? '' : shop.pris(k), () => kopIAP(k, 'butik'), { kIkon: ag ? 'bock' : null, farg: ag ? 'gra' : 'gul', av: ag, id: 'iap' + k, h: 76, kbw: 92 });
     if(p.marke && !ag){ const mt = k === 'startpaket' && s.erbj.startpaket ? W.tidText((s.erbj.startpaket + 72 * 3600e3 - NU()) / 1000) : tr(p.marke), mw = jamn(Math.min(100, textBredd(mt, 11, true) + 14)), mx = x + w - 8 - mw;
       g.fillStyle = INK; g.fillRect(mx - 2, y + 2, mw + 4, 18); g.fillStyle = k === 'forstaklass' ? '#e8584a' : k === 'helabolaget' ? '#4f7fa8' : '#f08a3c'; g.fillRect(mx, y + 4, mw, 14);
       txt(mt, mx + mw / 2, y + 11, { size: 11, bold: true, farg: '#fff8ec', align: 'center', max: mw - 4 }); }
   };
 }
+// Vad Första klass ger just den här spelaren (rapporten u4/p2): dubbla biljettintäkter ≈ det spelaren tjänar per minut nu
+const forstaKlassVinst = () => { const t = S().takt || 0; return !W.forstaKlass() && t >= 5 ? tr(['About +{0} coins/min for you.', 'Ungefär +{0} mynt/min för dig.'], fmt(Math.round(t))) : ''; };
 function biljettVara(ikon, titel, text, pris, fn, id){
   return (x, y, w) => rad(x, y, w, ikon, titel, text, String(pris), () => { if(S().biljetter < pris){ spela('oj'); toast(tr(['Not enough tickets.', 'Inte tillräckligt med biljetter.']), 'biljett'); T.mflik = 'biljetter'; return; } S().biljetter -= pris; fn(); W.spara(); }, { farg: 'bla', kIkon: 'biljett', id, h: 76, kbw: 92 });
 }
@@ -577,7 +580,9 @@ function mButik(){
   MR.inre = { x: Ri.x, y: Ri.y + 44, w: Ri.w, h: Ri.h - 44 };
   const rader = [];
   if(T.mflik === 'kop'){
-    for(const k of ['helabolaget', 'forstaklass', 'nattflyg', 'startpaket']) if(k !== 'startpaket' || startpaketAktivt() || s.ager.startpaket || Q.has('allakop')) rader.push(iapRad(k));
+    // Startpaketet överst medan det gäller (rapporten u4/p1)
+    const ordning = startpaketAktivt() && !s.ager.startpaket ? ['startpaket', 'helabolaget', 'forstaklass', 'nattflyg'] : ['helabolaget', 'forstaklass', 'nattflyg', 'startpaket'];
+    for(const k of ordning) if(k !== 'startpaket' || startpaketAktivt() || s.ager.startpaket || Q.has('allakop')) rader.push(iapRad(k));
     rader.push((x, y, w) => { knapp(x, y + 14, w, 42, tr(['Restore purchases', 'Återställ köp']), aterstallKop, { farg: 'natt', ikon: 'aterstall', id: 'aterstall', size: 14 }); });
     rader.push((x, y, w) => txtBryt(tr(['One-time purchases, no subscriptions and no ads. Purchases follow your Apple account.', 'Engångsköp, inga prenumerationer och ingen reklam. Köpen följer ditt Apple-konto.']), x + 4, y + 10, w - 8, { size: 12, farg: INK2 }));
   } else if(T.mflik === 'biljetter'){

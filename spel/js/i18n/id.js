@@ -1,5 +1,6 @@
 // Bahasa Indonesia (id) – terjemahan dari tools/texter.json
 export default {
+  "About +{0} coins/min for you.": "Sekitar +{0} koin/menit untukmu.",
   "Coming at levels {0}–{1} ({2})": "Hadir di level {0}–{1} ({2})",
   "Coming at level {0} ({1})": "Hadir di level {0} ({1})",
   "{0} more coins": "Kurang {0} koin",
