@@ -96,6 +96,7 @@ W.nar((n, d) => {
   else if(n === 'tom'){ if(T.t - sistToast > 2.5){ sistToast = T.t; toast(d === 'incheck' ? tr(['Nobody is waiting at check-in right now.', 'Ingen står i incheckningskön just nu.']) : tr(['Nobody is in the security check right now.', 'Ingen är i säkerhetskontrollen just nu.']), d === 'incheck' ? 'disk' : 'skanner'); } }
   else if(n === 'fullt'){ if(T.t - sistToast > 3){ sistToast = T.t; toast(tr(['All desks are busy. Build another check-in desk!', 'Alla diskar är upptagna. Bygg en disk till!']), 'disk'); } }
   else if(n === 'stat') h(d);
+  else if(n === 'vip'){ if(!S().forsta.vip){ S().forsta.vip = 1; toast(tr(['A VIP with a golden suitcase! Check them in within 25 s (tap the desk) for 5× the ticket.', 'En VIP med guldväska! Checka in inom 25 s (tryck på disken) så betalar hen 5 gånger biljetten.']), 'stjarna'); } }
   else if(n === 'tappad'){ if(!S().forsta.tappad){ S().forsta.tappad = 1; toast(tr(['A bag fell off the baggage cart! Tap it for tickets.', 'En väska trillade av bagagevagnen! Tryck på den för biljetter.']), 'vaska'); } }
   else if(n === 'intakt'){ if(!S().guide.klar && !T.forstaIntakt) T.forstaIntakt = d.m;
     const k = Math.max(3, Math.min(5, Math.round(Math.log10(Math.max(10, d.m)) + 1))); for(let i = 0; i < k; i++) T.myntFlyg.push({ x: sx(d.x), y: sy(d.y), t: T.t + i * 0.08, m: i === k - 1 ? d.m : 0 }); }
@@ -187,6 +188,9 @@ function ritaKarta(){
     if(f.y < K.LO - 2 && (f.lage === 'ombordGar' || f.lage === 'ankomst')) continue;
     const anim = f.gar ? 'ga' : 'sta';
     L(f.y, () => ritK(figur(f.look, f.dir, anim, (fi >> 1) + f.id), f.x - 5, f.y - 14));
+    if(f.vip && !f.vipKlar){ const kvar = 25 - (V.t - f.t0); if(kvar > 0) L(f.y + 0.5, () => {   // VIP: stjärna och tid kvar (s5)
+      const x = sx(f.x), y = sy(f.y - 22); g.save(); g.translate(x - 8, y - 18); g.scale(0.5, 0.5); rit(R.ikon('stjarna'), 0, 0); g.restore();
+      R.matare(g, x - 14, y, 14, 2, kvar / 25, 'gul'); }); }
   }
   // planen på marken
   const iLuften = [];

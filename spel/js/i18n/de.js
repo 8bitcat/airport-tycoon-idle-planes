@@ -1,5 +1,6 @@
 // Deutsch – Übersetzung von tools/texter.json (Schlüssel = englischer Text).
 export default {
+  "A VIP with a golden suitcase! Check them in within 25 s (tap the desk) for 5× the ticket.": "Ein VIP mit goldenem Koffer! Check ihn innerhalb von 25 s ein (tippe auf den Schalter) für das 5-fache Ticket.",
   "It is raining! The planes fly 10% slower for a while.": "Es regnet! Die Flugzeuge fliegen eine Weile 10 % langsamer.",
   "It is snowing! The planes fly 10% slower for a while.": "Es schneit! Die Flugzeuge fliegen eine Weile 10 % langsamer.",
   "A bag fell off the baggage cart! Tap it for tickets.": "Eine Tasche ist vom Gepäckwagen gefallen! Tippe sie an für Tickets.",

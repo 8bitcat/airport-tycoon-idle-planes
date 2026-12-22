@@ -1,5 +1,6 @@
 // Dansk (da). Oversat fra tools/texter.json.
 export default {
+  "A VIP with a golden suitcase! Check them in within 25 s (tap the desk) for 5× the ticket.": "En VIP med guldkuffert! Tjek dem ind inden for 25 s (tryk på skranken), så betaler de 5 gange billetten.",
   "It is raining! The planes fly 10% slower for a while.": "Det regner! Flyene flyver 10 % langsommere et stykke tid.",
   "It is snowing! The planes fly 10% slower for a while.": "Det sner! Flyene flyver 10 % langsommere et stykke tid.",
   "A bag fell off the baggage cart! Tap it for tickets.": "En taske faldt af bagagevognen! Tryk på den for billetter.",

@@ -1,5 +1,6 @@
 // Türkçe (tr) – tools/texter.json'dan çeviri
 export default {
+  "A VIP with a golden suitcase! Check them in within 25 s (tap the desk) for 5× the ticket.": "Altın bavullu bir VIP! 25 sn içinde check-in yap (masaya dokun), bilete 5 kat ödesin.",
   "It is raining! The planes fly 10% slower for a while.": "Yağmur yağıyor! Uçaklar bir süre %10 daha yavaş uçuyor.",
   "It is snowing! The planes fly 10% slower for a while.": "Kar yağıyor! Uçaklar bir süre %10 daha yavaş uçuyor.",
   "A bag fell off the baggage cart! Tap it for tickets.": "Bagaj arabasından bir çanta düştü! Bilet için ona dokun.",

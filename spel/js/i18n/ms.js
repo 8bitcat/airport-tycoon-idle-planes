@@ -1,5 +1,6 @@
 // Bahasa Melayu (ms) – terjemahan daripada tools/texter.json
 export default {
+  "A VIP with a golden suitcase! Check them in within 25 s (tap the desk) for 5× the ticket.": "VIP dengan beg emas! Daftar masuk dalam 25 s (ketik kaunter) untuk 5× harga tiket.",
   "It is raining! The planes fly 10% slower for a while.": "Hujan! Pesawat terbang 10% lebih perlahan buat seketika.",
   "It is snowing! The planes fly 10% slower for a while.": "Salji turun! Pesawat terbang 10% lebih perlahan buat seketika.",
   "A bag fell off the baggage cart! Tap it for tickets.": "Sebuah beg jatuh dari kereta bagasi! Ketik untuk tiket.",

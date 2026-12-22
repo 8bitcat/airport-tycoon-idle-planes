@@ -1,5 +1,6 @@
 // Nederlands (nl). Vertaald uit tools/texter.json.
 export default {
+  "A VIP with a golden suitcase! Check them in within 25 s (tap the desk) for 5× the ticket.": "Een VIP met een gouden koffer! Check in binnen 25 s (tik op de balie) voor 5× het ticket.",
   "It is raining! The planes fly 10% slower for a while.": "Het regent! De vliegtuigen vliegen een tijdje 10% langzamer.",
   "It is snowing! The planes fly 10% slower for a while.": "Het sneeuwt! De vliegtuigen vliegen een tijdje 10% langzamer.",
   "A bag fell off the baggage cart! Tap it for tickets.": "Er viel een tas van de bagagekar! Tik erop voor tickets.",

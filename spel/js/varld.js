@@ -7,7 +7,7 @@ import { T as tr } from './i18n.js';
 import * as D from './data.js';
 import { KARTA as K, gateX, diskX, kontrollX, BUTIK, PLANMATT, BAND, UTLOPP, VAGN, KO, koMitt } from './ritning.js';
 import { NYCKEL } from './config.js';
-import { nyResenar, personal } from './folk.js';
+import { nyResenar, personal, GULDVASKA } from './folk.js';
 
 export const NU = () => Date.now();
 export const dagId = (t = NU()) => { const d = new Date(t); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
@@ -202,6 +202,8 @@ function stigAv(bil){
     const g = valjGate(); if(g < 0) break;
     const p = V.plan[g], vikt = D.PLAN[p.klass].pax / D.PLAN[p.klass].figurer;
     const f = ny_fig(bil.x - 4 + i * 3, K.GATA + 10, { gate: g, vikt, look: utseende(p.charter), charter: !!p.charter, vant: i * 0.35 });
+    // VIP med guldväska (s5): ×5 om den checkas in inom 25 s från bussen
+    if(S.guide.klar && !p.charter && S.niva >= 2 && Math.random() < 0.05 && !V.folk.some(x => x.vip && !x.vipKlar)){ f.vip = true; f.look = { ...f.look, vaska: GULDVASKA, hatt: 2 }; pa('vip', f); }
     f.mal = [[96, K.V3 + 6], [96, K.V3 - 4]];
     f.lage = 'tillKo';
     if(!S.guide.klar) V.guideFolk++;
@@ -243,6 +245,7 @@ function incheckad(f, i){
     f.look = { ...f.look, vaska: -1 };
   }
   uppdragSteg('incheck');
+  if(f.vip && !f.vipKlar){ f.vipKlar = true; if(V.t - f.t0 <= 25){ const pd = D.PLAN[S.klass[f.gate] || 0]; tjana(pd.biljett * biljettMult(null) * 5, f.x, f.y - 20); pa('ljud', 'kassa'); pa('stat', 'vip_ratt'); } }
   if(!S.forsta.incheck){ S.forsta.incheck = 1; pa('stat', 'forsta_incheckning'); }
   if(S.kontroller <= 0){ V.disk[i] = null; f.disk = null; f.lage = 'tillLounge'; f.mal = [[96, 214], [96, 186]]; return; }
   if(kanKo()){ V.disk[i] = null; tillKoKon(f); }

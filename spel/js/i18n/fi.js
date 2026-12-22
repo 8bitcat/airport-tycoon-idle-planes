@@ -1,5 +1,6 @@
 // Suomi (fi). Käännetty tiedostosta tools/texter.json.
 export default {
+  "A VIP with a golden suitcase! Check them in within 25 s (tap the desk) for 5× the ticket.": "VIP kultaisella matkalaukulla! Tee lähtöselvitys 25 s:ssa (napauta tiskiä), niin hän maksaa lipusta 5-kertaisesti.",
   "It is raining! The planes fly 10% slower for a while.": "Sataa vettä! Koneet lentävät hetken 10 % hitaammin.",
   "It is snowing! The planes fly 10% slower for a while.": "Sataa lunta! Koneet lentävät hetken 10 % hitaammin.",
   "A bag fell off the baggage cart! Tap it for tickets.": "Laukku putosi matkatavaravaunusta! Napauta sitä saadaksesi lippuja.",
