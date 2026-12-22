@@ -19,7 +19,7 @@ const srv = http.createServer((q, s) => { const f = path.join(ROT, decodeURIComp
     const s = await steg(); if(s === 99) break;
     if(s !== sista){ await p.waitForTimeout(400); await bild('g' + s); console.log('steg', s, Math.round((Date.now() - t0) / 1000) + ' s'); sista = s; }
     varv++;
-    if(s === 0 || s === 7 || s === 8) await tryck('gnasta');
+    if(s === 0 || s === 3 || s === 7 || s === 8) await tryck('gnasta');
     else if(s === 1) await tryck('incheck');
     else if(s === 2) await tryck('plan0');
     else if(s === 4) await tryck('navbygg');
@@ -28,6 +28,7 @@ const srv = http.createServer((q, s) => { const f = path.join(ROT, decodeURIComp
     await p.waitForTimeout(s === 1 || s === 2 ? 350 : 500);
   }
   await p.waitForTimeout(2200); await bild('g_klar');
+  console.log('mynt', await p.evaluate(() => SPEL.S().mynt), 'diskar', await p.evaluate(() => SPEL.S().diskar));
   console.log('klar efter', Math.round((Date.now() - t0) / 1000), 's, steg', await steg(), 'modal', await p.evaluate(() => SPEL.T.modal));
   console.log(fel.length ? 'FEL:\n' + fel.join('\n') : 'inga fel'); await b.close(); srv.close(); process.exit(0);
 });

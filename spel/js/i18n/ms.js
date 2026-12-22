@@ -1,5 +1,8 @@
 // Bahasa Melayu (ms) – terjemahan daripada tools/texter.json
 export default {
+  "Free": "Percuma",
+  "{0}/{1} coins, about {2} more flights.": "{0}/{1} syiling, kira-kira {2} penerbangan lagi.",
+  "+{0} coins! Tickets are paid when the plane takes off. Every flight brings more.": "+{0} syiling! Tiket dibayar apabila pesawat berlepas. Setiap penerbangan memberi lebih.",
   "Rush hour! Double income for 10 minutes.": "Waktu puncak! Pendapatan berganda selama 10 minit.",
   "Queue full! Drag it out · {0}": "Barisan penuh! Tarik lebih panjang · {0}",
   "Rush hour · {0}": "Waktu puncak · {0}",

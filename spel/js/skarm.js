@@ -25,7 +25,7 @@ const flygplats = () => tr(['Gull Island Airport', 'Måsholmens flygplats']);
 
 // ================= skärmens mått =================
 let Wd = 390, Hd = 844, DPR = 2, ST = 47, SB = 34, OX = 0, VY0 = 100, VY1 = 700, NAVY = 760, MALY = 720, Y0 = 100;
-const T = { koLage: false, t: 0, cam: 0, maxCam: 0, modal: null, mdata: null, mscroll: 0, mmax: 0, mflik: 'kop', toast: null, konf: [], tryck: null, guideKop: null, fi: 0, sessionStart: NU(), moln: [[20, 12], [120, 30]] };
+const T = { koLage: false, t: 0, cam: 0, maxCam: 0, modal: null, mdata: null, mscroll: 0, mmax: 0, mflik: 'kop', toast: null, konf: [], myntFlyg: [], visMynt: null, studs: -9, tryck: null, guideKop: null, fi: 0, sessionStart: NU(), moln: [[20, 12], [120, 30]] };
 const saDiv = document.createElement('div');
 saDiv.style.cssText = 'position:fixed;left:0;top:0;width:0;height:0;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);pointer-events:none;visibility:hidden';
 document.body.appendChild(saDiv);
@@ -74,6 +74,12 @@ function knapp(x, y, w, h, text, fn, o = {}){
   else yta(x, y, w, h, () => { spela('oj'); if(o.varfor) toast(o.varfor); }, id);
   return { x, y, w, h };
 }
+function ritaMyntFlyg(){
+  const mal = T.hudMynt; if(!mal) return;
+  T.myntFlyg = T.myntFlyg.filter(c => { const a = (T.t - c.t) / 0.7; if(a < 0) return true; if(a >= 1){ T.studs = T.t; if(c.m) spela('mynt'); return false; }
+    const e = a * a * (3 - 2 * a), x = c.x + (mal.x - c.x) * e, y = c.y + (mal.y - c.y) * e - Math.sin(a * Math.PI) * 60;
+    g.save(); g.translate(jamn(x) - 8, jamn(y) - 8); g.scale(0.5, 0.5); rit(R.ikon('mynt'), 0, 0); g.restore(); return true; });
+}
 function toast(text, ikon){ T.toast = { text, t: T.t, ikon }; }
 function konfetti(n = 60){ for(let i = 0; i < n; i++) T.konf.push({ x: Wd / 2 + (Math.random() - 0.5) * 120, y: Hd * 0.35, vx: (Math.random() - 0.5) * 320, vy: -Math.random() * 380 - 120, i, t: T.t }); }
 const ingaMynt = () => tr(['Not enough coins yet.', 'Inte tillräckligt med mynt än.']);
@@ -87,6 +93,8 @@ W.nar((n, d) => {
   else if(n === 'tom'){ if(T.t - sistToast > 2.5){ sistToast = T.t; toast(d === 'incheck' ? tr(['Nobody is waiting at check-in right now.', 'Ingen står i incheckningskön just nu.']) : tr(['Nobody is in the security check right now.', 'Ingen är i säkerhetskontrollen just nu.']), d === 'incheck' ? 'disk' : 'skanner'); } }
   else if(n === 'fullt'){ if(T.t - sistToast > 3){ sistToast = T.t; toast(tr(['All desks are busy. Build another check-in desk!', 'Alla diskar är upptagna. Bygg en disk till!']), 'disk'); } }
   else if(n === 'stat') h(d);
+  else if(n === 'intakt'){ if(!S().guide.klar && !T.forstaIntakt) T.forstaIntakt = d.m;
+    const k = Math.max(3, Math.min(5, Math.round(Math.log10(Math.max(10, d.m)) + 1))); for(let i = 0; i < k; i++) T.myntFlyg.push({ x: sx(d.x), y: sy(d.y), t: T.t + i * 0.08, m: i === k - 1 ? d.m : 0 }); }
   else if(n === 'charter'){ toast(tr(['Today\'s charter plane is landing! Its tickets pay four times as much.', 'Dagens charterplan landar! Biljetterna ger fyra gånger så mycket.']), 'charter'); }
   else if(n === 'avgang'){ spela('kassa'); }
   else if(n === 'uppdragKlart'){ toast(tr(['Mission complete! Collect the tickets at the control tower.', 'Uppdraget är klart! Hämta biljetterna i flygledartornet.']), 'uppdrag'); }
@@ -199,7 +207,7 @@ function ritaKarta(){
   // planen i luften, molnen och flytande siffror
   for(const p of iLuften) ritaPlan(p);
   for(const [i, m] of T.moln.entries()){ m[0] -= 0.12 * (i + 1); if(m[0] < -40) m[0] = 200; ritK(R.moln(i), m[0], m[1], 0.85); }
-  for(const f of V.flyt){ const a = 1 - (V.t - f.t) / 1.5, x = sx(f.x), y = sy(f.y) - (V.t - f.t) * 30;
+  for(const f of V.flyt){ const a = 1 - (V.t - f.t) / 1.5, x = sx(f.x), y = Math.max(VY0 + 18, sy(f.y) - (V.t - f.t) * 30);   // stiger inte in i toppraden (a2)
     g.globalAlpha = Math.max(0, a); if(f.ikon) rit(R.ikon(f.ikon), x - 34, y - 16); txt(f.text, x, y, { size: 15, bold: true, farg: '#fff0a0', kant: INK }); g.globalAlpha = 1; }
 }
 function startaTurbo(plats){ const s = S(); s.turbo = Math.max(NU(), s.turbo) + 600000; spela('kop'); h('turbo', { plats }); }
@@ -302,7 +310,10 @@ function ritaHUD(){
   // mynt och biljetter
   const rest = Wd - 16 - 16 - 96 - nw, mw = jamn(rest * 0.56), bw = jamn(rest - mw - 4);
   const mx = 8 + nw + 4; rit(R.bricka(mw >> 1, hh >> 1), mx, y); rit(R.ikon('mynt'), mx + 4, y + 6);
-  txt(fmt(s.mynt), mx + 40, y + 22, { size: 16, bold: true, farg: '#fff8ec', max: mw - 44 });
+  T.hudMynt = { x: mx + 20, y: y + 22 };
+  if(T.visMynt == null || T.visMynt > s.mynt || s.mynt - T.visMynt > 1e7) T.visMynt = s.mynt; else T.visMynt += Math.max(1, (s.mynt - T.visMynt) * 0.12); if(T.visMynt > s.mynt) T.visMynt = s.mynt;
+  const st = T.t - T.studs, dy = st < 0.3 ? -Math.round(Math.sin(st / 0.3 * Math.PI) * 4) : 0;
+  txt(fmt(Math.round(T.myntFlyg.length ? T.visMynt : (T.visMynt = s.mynt))), mx + 40, y + 22 + dy, { size: 16, bold: true, farg: '#fff8ec', max: mw - 44 });
   yta(mx, y, mw, hh, () => { spela('klick'); oppna('butik', null, 'biljetter'); h('butik_oppnad', { plats: 'hud_mynt' }); }, 'hudmynt');
   const bx = mx + mw + 4; rit(R.bricka(bw >> 1, hh >> 1), bx, y); rit(R.ikon('biljett'), bx + 2, y + 6);
   txt(fmt(s.biljetter), bx + 36, y + 22, { size: 16, bold: true, farg: '#fff8ec', max: bw - 40 });
@@ -417,7 +428,7 @@ function byggRad(ikon, titel, text, pris, niva, fn, id, markera){
     const s = S();
     if(pris == null) return rad(x, y, w, 'bock', titel, tr(['Fully built.', 'Färdigbyggt.']), null, null, { h: 64 });
     if(s.niva < niva) return rad(x, y, w, 'las', titel, tr(['Opens at level {0}.', 'Öppnas på nivå {0}.'], niva), null, null, { h: 64 });
-    const k = rad(x, y, w, ikon, titel, text, fmt(pris), fn, { av: s.mynt < pris, varfor: ingaMynt(), kIkon: 'mynt', id, markera });
+    const k = pris === 0 ? rad(x, y, w, ikon, titel, text, tr(['Free', 'Gratis']), fn, { id, markera, farg: 'gul' }) : rad(x, y, w, ikon, titel, text, fmt(pris), fn, { av: s.mynt < pris, varfor: ingaMynt(), kIkon: 'mynt', id, markera });
     if(id === 'bdisk') T.guideKop = k;
     return k;
   };
@@ -428,7 +439,7 @@ function mBygg(){
   const s = S(), poster = [];
   const P = (ikon, titel, text, pris, niva, fn, id, mal) => poster.push({ ikon, titel, text, pris, niva, fn, id, mal });
   const d = D.DISKAR[s.diskar], kn = D.KONTROLLER[s.kontroller], ga = D.GATER[s.gater];
-  P('disk', tr(['Check-in desk {0}', 'Incheckningsdisk {0}'], Math.min(4, s.diskar + 1)), tr(['More travellers checked in at the same time.', 'Fler resenärer checkas in samtidigt.']), d ? d.pris : null, d ? d.niva : 0, () => { if(W.byggDisk() && !s.guide.klar && s.guide.steg === 5){ guideNasta(); stang(); } }, 'bdisk', arMal('disk'));
+  P('disk', tr(['Check-in desk {0}', 'Incheckningsdisk {0}'], Math.min(4, s.diskar + 1)), tr(['More travellers checked in at the same time.', 'Fler resenärer checkas in samtidigt.']), d ? (W.guideDiskGratis() ? 0 : d.pris) : null, d ? d.niva : 0, () => { if(W.byggDisk() && !s.guide.klar && s.guide.steg === 5){ guideNasta(); stang(); } }, 'bdisk', arMal('disk'));
   P('skanner', s.kontroller ? tr(['Security lane {0}', 'Säkerhetskontroll {0}'], s.kontroller + 1) : tr(['Security check', 'Säkerhetskontroll']), tr(['Bigger planes need a security check. More lanes, shorter queues.', 'Större plan kräver säkerhetskontroll. Fler kontroller, kortare köer.']), kn ? kn.pris : null, kn ? kn.niva : 0, () => W.byggKontroll(), 'bkon', arMal('kontroll'));
   if(s.kontroller > 0){ const pk = W.prisKo(); P('skanner', tr(['Security queue', 'Säkerhetskö']), tr(['Room for {0}. Drag the queue longer: more travellers can wait.', 'Plats för {0}. Dra ut kön: fler resenärer kan vänta.'], W.koPlatser()), pk, 0, () => startaKoLage(), 'bko'); }
   P('gate', tr(['Gate {0}', 'Gate {0}'], bokstav(Math.min(5, s.gater))), tr(['One more plane flying at the same time.', 'Ett plan till som flyger samtidigt.']), ga ? ga.pris : null, ga ? ga.niva : 0, () => W.byggGate(), 'bgate', arMal('gate'));
@@ -546,7 +557,9 @@ function mKarta(){
   if(nasta){
     rader.push((x, y, w) => {
       if(s.niva < nasta.niva) return rad(x, y, w, 'las', tr(nasta.namn), tr(['Opens at level {0}.', 'Öppnas på nivå {0}.'], nasta.niva), null, null, { h: 64 });
-      rad(x, y, w, 'karta', tr(['Route to {0}', 'Rutt till {0}'], tr(nasta.namn)), tr(['New travellers and +{0}% on every ticket.', 'Nya resenärer och +{0} % på varje biljett.'], Math.round(D.RUTT_BONUS * 100)), fmt(nasta.pris), () => { W.oppnaRutt(nasta.id); }, { av: s.mynt < nasta.pris, varfor: ingaMynt(), kIkon: 'mynt', id: 'rutt', markera: arMal('rutt', nasta.id), h: 64 });
+      const perFlyg = D.PLAN[s.klass[0] || 0].pax * D.PLAN[s.klass[0] || 0].biljett * W.biljettMult(null), flyg = Math.max(1, Math.ceil((nasta.pris - s.mynt) / Math.max(1, perFlyg)));
+      const ruttText = s.mynt < nasta.pris ? tr(['{0}/{1} coins, about {2} more flights.', '{0}/{1} mynt, ungefär {2} flyg till.'], fmt(s.mynt), fmt(nasta.pris), flyg) : tr(['New travellers and +{0}% on every ticket.', 'Nya resenärer och +{0} % på varje biljett.'], Math.round(D.RUTT_BONUS * 100));   // m6: vad som fattas
+      rad(x, y, w, 'karta', tr(['Route to {0}', 'Rutt till {0}'], tr(nasta.namn)), ruttText, fmt(nasta.pris), () => { W.oppnaRutt(nasta.id); }, { av: s.mynt < nasta.pris, varfor: ingaMynt(), kIkon: 'mynt', id: 'rutt', markera: arMal('rutt', nasta.id), h: 64 });
     });
     if(s.niva >= nasta.niva && s.mynt < nasta.pris) rader.push((x, y, w) => { const b = W.biljettRest(nasta);
       rad(x, y, w, 'biljett', tr(['Open it now with tickets', 'Öppna nu med biljetter']), tr(['Uses your coins and {0} tickets for the rest.', 'Använder dina mynt och {0} biljetter för resten.'], b), String(b), () => { W.oppnaRutt(nasta.id, true); }, { farg: 'bla', kIkon: 'biljett', id: 'ruttb', h: 64 });
@@ -627,7 +640,7 @@ function mMeny(){
   rader.push(pil('spel', tr(['More games from 8bitcat', 'Fler spel från 8bitcat']), () => oppna('fler'), 'mfler'));
   rader.push(pil('dela', tr(['Invite a friend', 'Bjud in en vän']), () => rate.dela(), 'mdela'));
   rader.push(pil('betyg', tr(['Rate the game', 'Betygsätt spelet']), () => rate.betygLank(), 'mbetyg'));
-  rader.push(pil('info', tr(['Show the guide again', 'Visa guiden igen']), () => { S().guide = { steg: 0, klar: false }; V.guideFolk = 0; stang(); W.spara(); }, 'mguide'));
+  rader.push(pil('info', tr(['Show the guide again', 'Visa guiden igen']), () => { S().guide = { steg: 0, klar: false }; V.guideFolk = 0; T.forstaIntakt = null; stang(); W.spara(); }, 'mguide'));
   rader.push(pil('aterstall', tr(['Restore purchases', 'Återställ köp']), aterstallKop, 'materst'));
   rader.push(pil('info', tr(['Privacy and support', 'Integritet och support']), () => rate.oppna(rate.integritetUrl()), 'minteg'));
   rader.push((x, y, w) => txt(APPNAMN + ' ' + VERSION + ' · 8bitcat', x + w / 2, y + 26, { size: 11, align: 'center', farg: INK2 }));
@@ -804,13 +817,14 @@ function guideRuta(){
   if(st === 1){
     const vantar = V.folk.some(f => f.lage === 'koIn' || f.lage === 'tillDisk' || f.lage === 'vidDisk');
     if(!vantar) return { text: tr(['Here comes the bus with your first travellers...', 'Här kommer bussen med dina första resenärer …']), vanta: true };
-    return { text: tr(['They check in by themselves. Watch: every bag goes onto the belt behind the desk!', 'De checkar in själva. Titta: varje väska åker upp på bandet bakom disken!']), vanta: true, nere: true };
+    return { text: tr(['They check in by themselves. Watch: every bag goes onto the belt behind the desk!', 'De checkar in själva. Titta: varje väska åker upp på bandet bakom disken!']), vanta: true };   // överst, så att disken och bandet syns (m1)
   }
   if(st === 2){ const p = V.plan[0];
     if(!p || p.lage !== 'service') return { text: tr(['The travellers walk to gate A. Here comes your plane...', 'Resenärerna går till gate A. Här kommer ditt plan …']), vanta: true, nere: true };
-    return { r: kartRuta(R.gateX(0) - 18, K.TAXI + 2, 40, K.V1 - K.TAXI), text: tr(['The plane needs fuel. Tap the plane until it is ready! The baggage cart drives out the bags.', 'Planet behöver bränsle. Tryck på planet tills det är klart! Bagagevagnen kör ut väskorna.']) };
+    return { r: kartRuta(R.gateX(0) - 18, K.TAXI + 2, 40, K.V1 - K.TAXI), r2: kartRuta(V.vagn.x - 26, R.VAGN.y - 12, 44, 18), text: tr(['The plane needs fuel. Tap the plane until it is ready! The baggage cart drives out the bags.', 'Planet behöver bränsle. Tryck på planet tills det är klart! Bagagevagnen kör ut väskorna.']) };
   }
-  if(st === 3) return { text: tr(['The travellers board and the plane takes off. Tickets are paid at take-off!', 'Resenärerna går ombord och planet lyfter. Biljetterna betalas när planet lyfter!']), vanta: true, nere: true };
+  if(st === 3){ if(s.avg > 0 && T.forstaIntakt) return { text: tr(['+{0} coins! Tickets are paid when the plane takes off. Every flight brings more.', '+{0} mynt! Biljetterna betalas när planet lyfter. Varje flyg ger mer.'], fmt(T.forstaIntakt)), nasta: true, nere: true };
+    return { text: tr(['The travellers board and the plane takes off. Tickets are paid at take-off!', 'Resenärerna går ombord och planet lyfter. Biljetterna betalas när planet lyfter!']), vanta: true, nere: true }; }
   if(st === 4) return { r: navRuta(0), text: tr(['More desks, more travellers. Tap Build.', 'Fler diskar, fler resenärer. Tryck på Bygg.']) };
   if(st === 5) return { r: T.guideKop || null, text: tr(['Build a second check-in desk. I will pay for this one!', 'Bygg en andra incheckningsdisk. Den här bjuder jag på!']) };
   if(st === 6) return { r: navRuta(2), text: tr(['Your planes can fly to new cities. Tap Map.', 'Dina plan kan flyga till nya städer. Tryck på Karta.']) };
@@ -821,9 +835,9 @@ function guideRuta(){
 function guideKoll(){
   const s = S(); if(s.guide.klar) return;
   const st = s.guide.steg;
-  if(st === 1 && V.guideFolk >= 3 && !V.folk.some(f => f.gate != null && ['tillKo', 'koIn', 'tillDisk', 'vidDisk'].includes(f.lage))) guideNasta();
+  if(st === 1 && ((V.plan[0] && V.plan[0].lage === 'service') || (V.guideFolk >= 3 && !V.folk.some(f => f.gate != null && ['tillKo', 'koIn', 'tillDisk', 'vidDisk'].includes(f.lage))))) guideNasta();   // m2: till «Tryck på planet» så fort det tankas
   else if(st === 2){ const p = V.plan[0]; if(p && (p.lage === 'ombord' || p.lage === 'taxiUt' || p.lage === 'startar')) guideNasta(); else if(s.avg > 0) guideNasta(); }
-  else if(st === 3 && s.avg > 0) guideNasta();
+  else if(st === 3 && s.avg > 0 && !T.forstaIntakt) guideNasta();
   else if(st === 5 && s.diskar >= 2){ guideNasta(); if(T.modal === 'bygg') stang(); }
   else if(st === 7 && T.modal !== 'karta') oppna('karta');
 }
@@ -837,6 +851,7 @@ function ritaGuide(){
     if(gr.r){ const r = gr.r; g.fillRect(0, 0, Wd, r.y); g.fillRect(0, r.y + r.h, Wd, Hd - r.y - r.h); g.fillRect(0, r.y, r.x, r.h); g.fillRect(r.x + r.w, r.y, Wd - r.x - r.w, r.h);
       const p = Math.abs(Math.sin(T.t * 4)); g.strokeStyle = `rgba(255,240,160,${0.6 + p * 0.4})`; g.lineWidth = 4; g.strokeRect(r.x - 2, r.y - 2, r.w + 4, r.h + 4);
       const px = r.x + r.w / 2 - 16;
+      if(gr.r2){ const q = gr.r2; g.strokeStyle = `rgba(255,240,160,${0.5 + p * 0.5})`; g.lineWidth = 3; g.setLineDash([6, 4]); g.strokeRect(q.x, q.y, q.w, q.h); g.setLineDash([]); }
       if(r.y > 150) rit(R.ikon('pil'), px, r.y - 40 - p * 8); else { g.save(); g.translate(px + 16, r.y + r.h + 40 + p * 8); g.scale(1, -1); rit(R.ikon('pil'), -16, -16); g.restore(); }
     } else if(!gr.nere) g.fillRect(0, 0, Wd, Hd);
   }
@@ -902,6 +917,7 @@ function loop(){
   if(T.koLage){ if(T.modal || !S().kontroller) T.koLage = false; else ritaKoPanel(); }
   else { kartYtor(); ritaBotten(); }
   ritaHUD();
+  ritaMyntFlyg();
   if(T.modal) ritaModal();
   ritaGuide();
   // konfetti

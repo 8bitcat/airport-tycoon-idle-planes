@@ -1,5 +1,8 @@
 // Português (Brasil) – tradução de tools/texter.json (chave = texto em inglês).
 export default {
+  "Free": "Grátis",
+  "{0}/{1} coins, about {2} more flights.": "{0}/{1} moedas, mais cerca de {2} voos.",
+  "+{0} coins! Tickets are paid when the plane takes off. Every flight brings more.": "+{0} moedas! Os bilhetes são pagos na descolagem. Cada voo rende mais.",
   "Rush hour! Double income for 10 minutes.": "Hora do rush! Receita a dobrar durante 10 minutos.",
   "Queue full! Drag it out · {0}": "Fila cheia! Estica-a · {0}",
   "Rush hour · {0}": "Hora do rush · {0}",

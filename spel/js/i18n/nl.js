@@ -1,5 +1,8 @@
 // Nederlands (nl). Vertaald uit tools/texter.json.
 export default {
+  "Free": "Gratis",
+  "{0}/{1} coins, about {2} more flights.": "{0}/{1} munten, nog ongeveer {2} vluchten.",
+  "+{0} coins! Tickets are paid when the plane takes off. Every flight brings more.": "+{0} munten! Tickets worden betaald bij het opstijgen. Elke vlucht levert meer op.",
   "Rush hour! Double income for 10 minutes.": "Spitsuur! Dubbele inkomsten voor 10 minuten.",
   "Queue full! Drag it out · {0}": "Rij vol! Trek hem langer · {0}",
   "Rush hour · {0}": "Spitsuur · {0}",

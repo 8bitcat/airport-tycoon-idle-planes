@@ -1,5 +1,8 @@
 // Türkçe (tr) – tools/texter.json'dan çeviri
 export default {
+  "Free": "Ücretsiz",
+  "{0}/{1} coins, about {2} more flights.": "{0}/{1} altın, yaklaşık {2} uçuş daha.",
+  "+{0} coins! Tickets are paid when the plane takes off. Every flight brings more.": "+{0} altın! Biletler uçak kalkınca ödenir. Her uçuş daha fazlasını getirir.",
   "Rush hour! Double income for 10 minutes.": "Yoğun saat! 10 dakika boyunca çift gelir.",
   "Queue full! Drag it out · {0}": "Kuyruk dolu! Uzat · {0}",
   "Rush hour · {0}": "Yoğun saat · {0}",

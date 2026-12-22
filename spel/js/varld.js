@@ -299,9 +299,10 @@ function uppdateraVagn(dt){
       if(v.t > 0) break;
       const b = V.vaskor.find(x => x.lage === 'ute' && vidGate(x.gate));
       if(b && v.last.length < VAGN_MAX){ const [x, y] = vagnPlats(v, v.last.length); hopp(b, x, y, 0.3, 'vagn'); v.last.push(b.id); v.t = 0.22 / bagFart(); }
+      else if(!S.guide.klar && v.last.length < VAGN_MAX && (v.vant = (v.vant || 0) + 0.2) < 12 && V.vaskor.some(x => x.lage === 'band' || x.lage === 'tunnel' || (x.lage === 'hopp' && x.h.next !== 'vagn'))){ v.t = 0.2; }   // guiden: alla väskor på en vända (m3)
       else if(!V.vaskor.some(x => x.lage === 'hopp' && x.h.next === 'vagn')){
         v.gater = [...new Set(v.last.map(id => vaska(id)?.gate).filter(g => g != null))].sort((a, c) => c - a);
-        v.lage = 'kor';
+        v.lage = 'kor'; v.vant = 0;
       }
       break; }
     case 'kor': {
@@ -376,7 +377,7 @@ function startaStart(p, bana){
   const pd = D.PLAN[p.klass], fyllt = p.vikter || 0;
   let m = fyllt * pd.biljett * biljettMult(r);
   if(p.charter) m *= 4;
-  tjana(m, p.x, p.y - 10);
+  tjana(m, p.x, p.y - 10); pa('intakt', { x: p.x, y: p.y - 10, m: Math.round(m) });
   if(p.charter){ S.biljetter += 15; V.flyt.push({ x: p.x + 10, y: p.y - 24, text: '+15', ikon: 'biljett', t: V.t }); }
   S.avg++; S.res += Math.round(fyllt); uppdragSteg('avg'); uppdragSteg('res', Math.round(fyllt));
   if(S.idag.d !== dagId()) S.idag = { d: dagId(), res: 0 }; S.idag.res += Math.round(fyllt);
@@ -536,7 +537,8 @@ export const prisGate = () => D.GATER[S.gater]?.pris ?? null;
 export const prisBana = () => D.BANA[S.bana + 1]?.pris ?? null;
 export const prisStation = (id) => D.STATIONER[id].pris[S.stn[id]] ?? null;
 export const prisPersonal = (id) => D.PERSONAL[id].pris[S.pers[id] + 1] ?? null;
-export function byggDisk(){ const d = D.DISKAR[S.diskar]; if(!d || S.niva < d.niva || !betala(d.pris)) return false; S.diskar++; pa('byggt', 'disk'); spara(); return true; }
+export const guideDiskGratis = () => !S.guide.klar && S.guide.steg === 5 && S.diskar === 1;   // Siv bjuder på den andra disken (rapporten m5)
+export function byggDisk(){ const d = D.DISKAR[S.diskar]; if(!d || S.niva < d.niva || !(guideDiskGratis() || betala(d.pris))) return false; S.diskar++; pa('byggt', 'disk'); spara(); return true; }
 export function byggKontroll(){ const d = D.KONTROLLER[S.kontroller]; if(!d || S.niva < d.niva || !betala(d.pris)) return false; S.kontroller++; if(S.ko.length < 2) S.ko = KO_START.map(x => x.slice()); pa('byggt', 'kontroll'); spara(); return true; }
 export function byggGate(){ const d = D.GATER[S.gater]; if(!d || S.niva < d.niva || !betala(d.pris)) return false; S.klass[S.gater] = 0; S.gater++; pa('byggt', 'gate'); spara(); return true; }
 export function byggBana(){ const d = D.BANA[S.bana + 1]; if(!d || S.niva < d.niva || !betala(d.pris)) return false; S.bana++; pa('byggt', 'bana'); spara(); return true; }

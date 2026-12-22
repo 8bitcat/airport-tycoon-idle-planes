@@ -1,5 +1,8 @@
 // Bahasa Indonesia (id) – terjemahan dari tools/texter.json
 export default {
+  "Free": "Gratis",
+  "{0}/{1} coins, about {2} more flights.": "{0}/{1} koin, sekitar {2} penerbangan lagi.",
+  "+{0} coins! Tickets are paid when the plane takes off. Every flight brings more.": "+{0} koin! Tiket dibayar saat pesawat lepas landas. Setiap penerbangan memberi lebih.",
   "Rush hour! Double income for 10 minutes.": "Jam sibuk! Pendapatan ganda selama 10 menit.",
   "Queue full! Drag it out · {0}": "Antrean penuh! Tarik lebih panjang · {0}",
   "Rush hour · {0}": "Jam sibuk · {0}",

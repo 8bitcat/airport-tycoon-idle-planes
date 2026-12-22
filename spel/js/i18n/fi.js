@@ -1,5 +1,8 @@
 // Suomi (fi). Käännetty tiedostosta tools/texter.json.
 export default {
+  "Free": "Ilmainen",
+  "{0}/{1} coins, about {2} more flights.": "{0}/{1} kolikkoa, noin {2} lentoa lisää.",
+  "+{0} coins! Tickets are paid when the plane takes off. Every flight brings more.": "+{0} kolikkoa! Liput maksetaan, kun kone nousee. Jokainen lento tuo lisää.",
   "Rush hour! Double income for 10 minutes.": "Ruuhka! Tuplatulot 10 minuutin ajan.",
   "Queue full! Drag it out · {0}": "Jono on täynnä! Venytä sitä · {0}",
   "Rush hour · {0}": "Ruuhka · {0}",

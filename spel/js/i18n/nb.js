@@ -1,5 +1,8 @@
 // Norsk bokmål (nb). Oversatt fra tools/texter.json.
 export default {
+  "Free": "Gratis",
+  "{0}/{1} coins, about {2} more flights.": "{0}/{1} mynter, omtrent {2} flyturer til.",
+  "+{0} coins! Tickets are paid when the plane takes off. Every flight brings more.": "+{0} mynter! Billettene betales når flyet letter. Hver flytur gir mer.",
   "Rush hour! Double income for 10 minutes.": "Rushtid! Dobbel inntekt i 10 minutter.",
   "Queue full! Drag it out · {0}": "Køen er full! Dra den ut · {0}",
   "Rush hour · {0}": "Rushtid · {0}",
