@@ -278,6 +278,76 @@ export const bagagevagn = (fi) => bild('bvagn' + (fi & 1), 30, 10, (P) => {
     P.rect(x + 1, 1, 3, 3, [ROD[1], F.bla[2]][i]); P.rect(x + 5, 2, 3, 2, [GUL[1], F.gron[1]][(i + fi) & 1]); }
   P.rect(11, 5, 1, 1, STEN[3]); P.rect(21, 5, 1, 1, STEN[3]);
 });
+// ---------- bagaget: bandet bakom incheckningen, utloppet på plattan och bagagevagnen ----------
+export const BAND = { x0: 104, x1: 184, y: 236 };        // väskornas mittlinje på bandet; x1 = luckan i väggen
+export const UTLOPP = { x: 186, y0: 110, y1: 121 };      // bandstumpen ute på plattan, väskorna kommer upp underifrån
+export const VAGN = { y: 117, hem: 158 };                 // bagagevagnens körväg längs terminalen och parkeringen
+// incheckningens band: gummibandet går åt höger in i luckan i högerväggen
+export const incheckBand = (fi) => bild('iband' + (fi & 3), 92, 12, (P) => {
+  P.rect(0, 3, 84, 7, STEN[2]); P.rect(0, 3, 84, 1, STEN[1]); P.rect(0, 9, 84, 1, STEN[3]);
+  P.rect(1, 4, 82, 4, F.asf[3]);
+  for(let x = (fi & 3); x < 82; x += 4) P.rect(1 + x, 4, 1, 4, F.asf[2]);
+  P.rect(82, 0, 10, 12, F.vagg[2]); P.rect(82, 0, 10, 1, F.vagg[1]); P.rect(83, 2, 8, 9, F.natt);   // luckan
+  for(let i = 0; i < 4; i++) P.rect(83 + i * 2, 2, 1, 8, F.asf[3]);                                  // gummiremsorna
+});
+// utloppet: en kort bandstump ut genom väggen, bandet går uppåt
+export const utlopp = (fi) => bild('utl' + (fi & 3), 10, 20, (P) => {
+  P.rect(1, 2, 8, 17, STEN[2]); P.rect(1, 2, 1, 17, STEN[1]); P.rect(8, 2, 1, 17, STEN[3]);
+  P.rect(2, 3, 6, 15, F.asf[3]);
+  for(let y = 3 + (3 - (fi & 3)); y < 18; y += 4) P.rect(2, y, 6, 1, F.asf[2]);
+  P.rect(1, 1, 8, 2, GUL[1]); P.rect(1, 1, 8, 1, GUL[0]);                                             // stoppet längst upp
+  P.rect(1, 17, 8, 3, F.natt); for(let i = 0; i < 4; i++) P.rect(2 + i * 2, 17, 1, 3, F.asf[3]);      // luckan i väggen
+});
+// traktorn som drar bagagesläpet, med föraren i orange väst. dir 2 vänster, 3 höger
+export const traktor = (dir) => bild('trak' + dir, 14, 12, (P) => {
+  const X = (x) => dir === 3 ? 13 - x : x, r = (x, y, w, h, c) => { for(let j = 0; j < h; j++) for(let i = 0; i < w; i++) P.px(X(x + i), y + j, c); };
+  P.skugga(7, 10, 6, 1);
+  r(1, 5, 12, 4, F.orange[1]); r(1, 5, 12, 1, F.orange[0]); r(1, 8, 12, 1, F.orange[2]);
+  r(1, 6, 3, 2, F.asf[3]);                                                    // kylaren fram
+  r(7, 3, 4, 3, STEN[3]);                                                     // sätet
+  r(7, 1, 3, 3, PAL.hud[1][1]); r(7, 0, 3, 1, F.orange[2]); r(6, 1, 1, 1, F.orange[2]);   // föraren med keps
+  r(7, 4, 3, 2, GUL[1]);                                                      // västen
+  r(2, 8, 3, 3, F.asf[4]); r(9, 8, 3, 3, F.asf[4]); r(3, 9, 1, 1, F.asf[2]); r(10, 9, 1, 1, F.asf[2]);
+});
+export const slap = () => bild('slap', 16, 9, (P) => {
+  P.skugga(8, 7, 7, 1);
+  P.rect(1, 2, 14, 4, STEN[1]); P.rect(1, 2, 14, 1, STEN[0]); P.rect(1, 5, 14, 1, STEN[3]);
+  P.rect(1, 1, 1, 2, STEN[2]); P.rect(14, 1, 1, 2, STEN[2]);
+  P.rect(3, 6, 2, 2, F.asf[4]); P.rect(11, 6, 2, 2, F.asf[4]);
+});
+// säkerhetskön: rutnätet i hallen framför kontrollerna. Rutan [kol, rad], 12×12 bildpunkter, rymmer två resenärer.
+export const KO = { x0: 6, y0: 224, r: 12, kol: 8, rad: 4 };
+export const koMitt = ([c, r]) => [KO.x0 + c * KO.r + 6, KO.y0 + r * KO.r + 6];
+// golvet och repen för en dragen kö (ritas en gång per form). Bilden börjar i (KO.x0 - 1, KO.y0 - 4).
+export function koGolv(ko){
+  return bild('ko' + ko.join(';'), KO.kol * KO.r + 2, KO.rad * KO.r + 6, (P) => {
+    const idx = new Map(ko.map(([c, r], i) => [c + ',' + r, i])), n = ko.length;
+    const pos = (c, r) => [1 + c * KO.r, 4 + r * KO.r];
+    const stolpar = new Set();
+    ko.forEach(([c, r], t) => {
+      const [x, y] = pos(c, r);
+      P.rect(x, y, 12, 12, F.matta[1]); P.rect(x, y, 12, 1, F.matta[0]);
+      for(let i = 0; i < 12; i += 4) P.px(x + i + 2, y + 6, F.matta[2]);
+    });
+    ko.forEach(([c, r], t) => {
+      const [x, y] = pos(c, r);
+      const oppen = (dc, dr) => {
+        const j = idx.get((c + dc) + ',' + (r + dr));
+        if(j != null && Math.abs(j - t) === 1) return true;
+        if(t === 0 && dc === 0 && dr === -1) return true;                                   // huvudet: öppet mot kontrollerna
+        if(t === n - 1 && t > 0){ const [pc, pr] = ko[t - 1]; if(c - pc === dc && r - pr === dr) return true; }   // slutet: ingången
+        return false;
+      };
+      const rep = (x0, y0, x1, y1) => { if(y0 === y1){ P.rect(x0, y0, x1 - x0 + 1, 1, ROD[2]); P.rect(x0, y0 - 1, x1 - x0 + 1, 1, ROD[1]); } else { P.rect(x0, y0, 1, y1 - y0 + 1, ROD[1]); P.rect(x0 + (x0 % KO.r === 1 ? 1 : -1), y0, 1, y1 - y0 + 1, ROD[2]); }
+        stolpar.add(x0 + ',' + y0); stolpar.add(x1 + ',' + y1); };
+      if(!oppen(0, -1)) rep(x, y, x + 11, y);
+      if(!oppen(0, 1)) rep(x, y + 11, x + 11, y + 11);
+      if(!oppen(-1, 0)) rep(x, y, x, y + 11);
+      if(!oppen(1, 0)) rep(x + 11, y, x + 11, y + 11);
+    });
+    for(const s of stolpar){ const [x, y] = s.split(',').map(Number); P.rect(x, y - 4, 1, 5, STEN[0]); P.rect(x, y - 5, 1, 1, GUL[1]); P.px(x, y + 1, STEN[3]); }
+  }, false);
+}
 export const brygga = (len) => bild('brygga' + len, 10, len + 2, (P) => {
   P.rect(1, 1, 8, len, STEN[1]); P.rect(1, 1, 1, len, STEN[0]); P.rect(8, 1, 1, len, STEN[3]);
   for(let y = 3; y < len; y += 4) P.rect(2, y, 6, 1, STEN[2]);
