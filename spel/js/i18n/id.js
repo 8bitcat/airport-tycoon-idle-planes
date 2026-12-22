@@ -1,5 +1,7 @@
 // Bahasa Indonesia (id) – terjemahan dari tools/texter.json
 export default {
+  "It is raining! The planes fly 10% slower for a while.": "Hujan! Pesawat terbang 10% lebih lambat untuk sementara.",
+  "It is snowing! The planes fly 10% slower for a while.": "Turun salju! Pesawat terbang 10% lebih lambat untuk sementara.",
   "A bag fell off the baggage cart! Tap it for tickets.": "Sebuah tas jatuh dari kereta bagasi! Ketuk untuk tiket.",
   "Stay a little longer": "Tinggal sebentar lagi",
   "Move to {0}": "Pindah ke {0}",

@@ -1,5 +1,7 @@
 // Nederlands (nl). Vertaald uit tools/texter.json.
 export default {
+  "It is raining! The planes fly 10% slower for a while.": "Het regent! De vliegtuigen vliegen een tijdje 10% langzamer.",
+  "It is snowing! The planes fly 10% slower for a while.": "Het sneeuwt! De vliegtuigen vliegen een tijdje 10% langzamer.",
   "A bag fell off the baggage cart! Tap it for tickets.": "Er viel een tas van de bagagekar! Tik erop voor tickets.",
   "Stay a little longer": "Nog even blijven",
   "Move to {0}": "Verhuis naar {0}",

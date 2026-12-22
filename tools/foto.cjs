@@ -10,7 +10,7 @@ const srv = http.createServer((q, s) => { const f = path.join(ROT, decodeURIComp
   fs.mkdirSync(UT, { recursive: true });
   const b = process.env.WEBKIT ? await PW.webkit.launch() : await PW.chromium.launch({ channel: 'msedge' }), p = await b.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 3 });
   const fel = []; p.on('pageerror', e => fel.push(String(e.stack || e))); p.on('console', m => { if(m.type() === 'error') fel.push(m.text()); });
-  await p.goto(`http://127.0.0.1:${srv.address().port}/index.html?notch=1&lang=${process.env.LANGX || 'sv'}&testkop=1`);
+  await p.goto(`http://127.0.0.1:${srv.address().port}/index.html?notch=1&lang=${process.env.LANGX || 'sv'}&testkop=1${process.env.Q ? "&" + process.env.Q : ""}`);
   if(!process.env.BEHALL) { await p.evaluate(() => localStorage.clear()); await p.reload(); }
   await p.waitForFunction(() => window.SPEL, null, { timeout: 20000 }).catch(() => fel.push('SPEL startade inte'));
   if(js) await p.evaluate(js).catch(e => fel.push('js: ' + e.message));

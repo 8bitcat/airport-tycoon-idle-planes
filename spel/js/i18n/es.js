@@ -1,5 +1,7 @@
 // Español – traducción de tools/texter.json (clave = texto en inglés).
 export default {
+  "It is raining! The planes fly 10% slower for a while.": "¡Está lloviendo! Los aviones vuelan un 10 % más lento un rato.",
+  "It is snowing! The planes fly 10% slower for a while.": "¡Está nevando! Los aviones vuelan un 10 % más lento un rato.",
   "A bag fell off the baggage cart! Tap it for tickets.": "¡Una maleta se cayó del carro! Tócala para ganar billetes.",
   "Stay a little longer": "Quedarme un poco más",
   "Move to {0}": "Múdate a {0}",

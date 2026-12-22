@@ -73,7 +73,19 @@ export function biljettMult(rutt){
   m *= 1 + D.FP_BONUS * (S.fp || 0);   // bonus från flygplatserna man klarat (s2)
   return m;
 }
-export const flygTid = (k) => D.PLAN[k].flyg * (1 - 0.15 * S.pers.piloter);
+// Natt och väder (rapporten s4): natten följer klockan, vädret byts varannan timme. Regn och snö gör flygen 10 % långsammare.
+const VQ = new URLSearchParams(typeof location !== 'undefined' ? location.search : '');
+export function natt(){ if(VQ.has('natt')) return +VQ.get('natt') || 1; const h = new Date().getHours(); return h >= 21 || h < 6 ? 1 : h >= 19 || h < 7 ? 0.5 : 0; }
+export function vader(){
+  if(VQ.has('vader')) return VQ.get('vader');
+  const k = Math.floor(NU() / 7200e3), r = Math.abs(Math.sin(k * 12.9898 + 4.1) * 43758.5453) % 1, m = new Date().getMonth();
+  const fp = D.FLYGPLATSER[S.fp || 0]?.mark, vinter = m >= 10 || m <= 2 || fp === 'sno';
+  if(fp === 'sand') return 'klart';
+  if(r < 0.12) return vinter ? 'sno' : 'regn';
+  if(r < 0.22) return fp === 'sno' ? 'sno' : 'regn';
+  return 'klart';
+}
+export const flygTid = (k) => D.PLAN[k].flyg * (1 - 0.15 * S.pers.piloter) * (vader() === 'klart' ? 1 : 1.1);
 export const maxKlass = () => { let m = 0; D.PLAN.forEach((p, i) => { if(S.niva >= p.niva && S.bana >= p.bana) m = i; }); return m; };
 export const antalPlan = (k, a) => S.klass.slice(0, S.gater).filter(x => x >= k).length;
 export function nastaRutt(){ return D.RUTTER.find(r => !S.rutter.includes(r.id)) || null; }

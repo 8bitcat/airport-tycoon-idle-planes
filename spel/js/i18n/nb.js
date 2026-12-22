@@ -1,5 +1,7 @@
 // Norsk bokmål (nb). Oversatt fra tools/texter.json.
 export default {
+  "It is raining! The planes fly 10% slower for a while.": "Det regner! Flyene flyr 10 % saktere en stund.",
+  "It is snowing! The planes fly 10% slower for a while.": "Det snør! Flyene flyr 10 % saktere en stund.",
   "A bag fell off the baggage cart! Tap it for tickets.": "En veske falt av bagasjevogna! Trykk på den for billetter.",
   "Stay a little longer": "Bli litt til",
   "Move to {0}": "Flytt til {0}",

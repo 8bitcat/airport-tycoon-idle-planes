@@ -212,6 +212,7 @@ function ritaKarta(){
   }
   // planen i luften, molnen och flytande siffror
   for(const p of iLuften) ritaPlan(p);
+  ritaNattVader();
   ritaNyPil();
   for(const [i, m] of T.moln.entries()){ m[0] -= 7.2 * (i + 1) * T.dt; if(m[0] < -40) m[0] = 200; ritK(R.moln(i), m[0], m[1], 0.85); }
   for(const f of V.flyt){ const a = 1 - (V.t - f.t) / 1.5, x = sx(f.x), y = Math.max(VY0 + 18, sy(f.y) - (V.t - f.t) * 30);   // stiger inte in i toppraden (a2)
@@ -756,6 +757,23 @@ function mNiva(){
   let y = Ri.y + 92 + th;
   for(const [ik, t] of [...nyttPaNiva(n).slice(0, 4), ['biljett', '+20 ' + tr(['tickets', 'biljetter'])]]){ rad(Ri.x, y, Ri.w, ik, t, '', null, null, { h: 44 }); y += 50; }
   knapp(Ri.x, Ri.y + Ri.h - 50, Ri.w, 46, tr(['Great!', 'Härligt!']), () => { stang(); visaNytt(n); }, { farg: 'gul', id: 'nivok' });
+}
+// ---------- natt och väder (s4) ----------
+function ritaNattVader(){
+  const n = W.natt(), v = W.vader();
+  if(n > 0){
+    g.fillStyle = `rgba(28,22,96,${0.45 * n})`; g.fillRect(0, 0, Wd, Hd);
+    const bl = (T.t * 2) % 1 < 0.5;
+    for(const y0 of [K.A0 + 1, K.A0 + K.AH - 2]) for(let x = 4; x < 192; x += 12){ g.fillStyle = (x / 12 | 0) % 2 === (bl ? 1 : 0) ? '#fff0a0' : '#f8c050'; g.fillRect(jamn(sx(x)), jamn(sy(y0)), 4, 4); }   // landningsljus
+    for(let i = 0; i < S().gater; i++){ const p = V.plan[i]; if(!p || p.lage === 'borta') continue; if(bl){ g.fillStyle = '#ff6a5a'; g.fillRect(jamn(sx(p.x)) - 2, jamn(sy(p.y - (p.z || 0))) - 2, 4, 4); } }
+  }
+  if(v === 'regn' || v === 'sno'){
+    const N = v === 'regn' ? 70 : 55;
+    for(let i = 0; i < N; i++){ const sx0 = (i * 97.3) % Wd, fart = v === 'regn' ? 520 : 60 + (i % 5) * 12, y = (i * 53.7 + T.t * fart) % Hd;
+      if(v === 'regn'){ const x = (sx0 - (T.t * 140 + i * 13) % 60 + Wd) % Wd; g.fillStyle = 'rgba(190,220,255,.55)'; g.fillRect(jamn(x), jamn(y), 2, 8); }
+      else { const x = (sx0 + Math.sin(T.t + i) * 12 + Wd) % Wd; g.fillStyle = 'rgba(255,248,236,.85)'; g.fillRect(jamn(x), jamn(y), 4, 4); } }
+  }
+  if(v !== 'klart' && T.vaderSagt !== v && S().guide.klar){ T.vaderSagt = v; toast(v === 'sno' ? tr(['It is snowing! The planes fly 10% slower for a while.', 'Det snöar! Planen flyger 10 % långsammare en stund.']) : tr(['It is raining! The planes fly 10% slower for a while.', 'Det regnar! Planen flyger 10 % långsammare en stund.']), 'plan'); }
 }
 // Efter ny nivå: kameran glider till det som öppnats och en pil säger «Ny: X» (a10)
 function visaNytt(n){

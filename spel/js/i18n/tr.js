@@ -1,5 +1,7 @@
 // Türkçe (tr) – tools/texter.json'dan çeviri
 export default {
+  "It is raining! The planes fly 10% slower for a while.": "Yağmur yağıyor! Uçaklar bir süre %10 daha yavaş uçuyor.",
+  "It is snowing! The planes fly 10% slower for a while.": "Kar yağıyor! Uçaklar bir süre %10 daha yavaş uçuyor.",
   "A bag fell off the baggage cart! Tap it for tickets.": "Bagaj arabasından bir çanta düştü! Bilet için ona dokun.",
   "Stay a little longer": "Biraz daha kal",
   "Move to {0}": "{0} yerine geç",
