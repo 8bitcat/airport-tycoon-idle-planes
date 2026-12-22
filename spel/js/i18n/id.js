@@ -1,5 +1,7 @@
 // Bahasa Indonesia (id) – terjemahan dari tools/texter.json
 export default {
+  "Level {0} costs about {1} coins. With First Class you get there in about {2} min instead of {3} min.": "Level {0} butuh sekitar {1} koin. Dengan Kelas Satu kamu sampai dalam sekitar {2} menit, bukan {3} menit.",
+  "Every flight pays twice as much: you reach the next level much sooner.": "Setiap penerbangan menghasilkan dua kali lipat: kamu mencapai level berikutnya jauh lebih cepat.",
   "travellers": "penumpang",
   "This week": "Minggu ini",
   "Share": "Bagikan",

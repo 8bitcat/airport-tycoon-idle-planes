@@ -192,6 +192,8 @@
  "Welcome back!": "Välkommen tillbaka!",
  "The planes kept flying while you were away for {0}.": "Planen fortsatte att flyga medan du var borta i {0}.",
  "The flights stopped after {0} hours and {1} coins were lost. Night Flights keeps them going for 24 hours.": "Flygen stannade efter {0} timmar och {1} mynt gick förlorade. Nattflyg håller dem igång i 24 timmar.",
+ "Every flight pays twice as much: you reach the next level much sooner.": "Varje flyg ger dubbelt så mycket: du når nästa nivå mycket fortare.",
+ "Level {0} costs about {1} coins. With First Class you get there in about {2} min instead of {3} min.": "Nivå {0} kostar ungefär {1} mynt. Med Första klass är du där på ungefär {2} min i stället för {3} min.",
  "The queue is getting long! An extra propeller plane in red flies by itself and lands every 45 seconds.": "Kön blir lång! Ett extra propellerplan i rött flyger själv och landar var 45:e sekund.",
  "Never lose income while you are away.": "Förlora aldrig intäkter medan du är borta.",
  "Open routes and colours right away.": "Öppna rutter och färger direkt.",

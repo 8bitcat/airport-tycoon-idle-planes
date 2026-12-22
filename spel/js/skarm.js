@@ -87,7 +87,7 @@ function konfetti(n = 60){ for(let i = 0; i < n; i++){ const v = i & 1; T.konf.p
 const fattasMynt = (pris) => tr(['{0} more coins needed.', 'Det fattas {0} mynt.'], fmt(Math.max(1, pris - S().mynt)));   // a11
 const ingaMynt = () => tr(['Not enough coins yet.', 'Inte tillräckligt med mynt än.']);
 function oppna(m, data, flik){ T.modal = m; T.mdata = data || null; T.mscroll = 0; if(flik) T.mflik = flik; }
-function stang(){ T.modal = null; T.mdata = null; T.mscroll = 0; }
+function stang(){ T.modal = null; T.mdata = null; T.mscroll = 0; const f = T.efterStang; T.efterStang = null; if(f) f(); }
 
 // ================= händelser från simuleringen =================
 let sistToast = 0;
@@ -827,7 +827,13 @@ function mNiva(){
   const th = txtBryt(tr(['{0} is now: {1}', '{0} är nu: {1}'], flygplats(), tr(D.NIVAER[n].namn)), Ri.x + Ri.w / 2, Ri.y + 86, Ri.w, { size: 14, bold: true, align: 'center' });
   let y = Ri.y + 92 + th;
   for(const [ik, t] of [...nyttPaNiva(n).slice(0, 4), ['biljett', '+20 ' + tr(['tickets', 'biljetter'])]]){ rad(Ri.x, y, Ri.w, ik, t, '', null, null, { h: 44 }); y += 50; }
-  knapp(Ri.x, Ri.y + Ri.h - 50, Ri.w, 46, tr(['Great!', 'Härligt!']), () => { stang(); visaNytt(n); }, { farg: 'gul', id: 'nivok' });
+  knapp(Ri.x, Ri.y + Ri.h - 50, Ri.w, 46, tr(['Great!', 'Härligt!']), () => { stang(); if(!fkVidNiva(n)) visaNytt(n); }, { farg: 'gul', id: 'nivok' });
+}
+// Första klass efter «Härligt!» på nivå 3 och 5, en gång per nivå (p3); visaNytt kommer när rutan stängs
+function fkVidNiva(n){
+  const s = S(); if((n !== 3 && n !== 5) || W.forstaKlass() || (s.erbj['fk' + n])) return false;
+  s.erbj['fk' + n] = NU(); W.spara(); h('fk_niva_visad', { niva: n });
+  T.efterStang = () => visaNytt(n); oppna('erbj', { k: 'forstaklass', niva: n }); return true;
 }
 // ---------- natt och väder (s4) ----------
 function ritaNattVader(){
@@ -931,6 +937,13 @@ function mValkommen(){
   }
   knapp(Ri.x, Ri.y + Ri.h - 50, Ri.w, 46, tr(['Collect', 'Hämta']), () => { spela('kassa'); konfetti(40); stang(); }, { farg: 'gron', ikon: 'mynt', id: 'vhamta' });
 }
+// p3: vad nästa nivå kostar och hur mycket fortare det går med dubbla biljettintäkter
+function fkText(){
+  const s = S(), kost = W.malKostnad(), takt = s.takt || 0, nasta = Math.min(D.MAXNIVA, s.niva + 1);
+  if(kost <= 0 || takt < 5) return tr(['Every flight pays twice as much: you reach the next level much sooner.', 'Varje flyg ger dubbelt så mycket: du når nästa nivå mycket fortare.']);
+  const min = Math.max(1, Math.round(kost / takt)), med = Math.max(1, Math.round(min / 2));
+  return tr(['Level {0} costs about {1} coins. With First Class you get there in about {2} min instead of {3} min.', 'Nivå {0} kostar ungefär {1} mynt. Med Första klass är du där på ungefär {2} min i stället för {3} min.'], nasta, fmt(kost), med, min);
+}
 function mErbj(){
   const k = T.mdata.k, p = shop.PRODUKTER[k], s = S();
   ruta(tr(p.namn), 420);
@@ -939,11 +952,11 @@ function mErbj(){
   else rit(R.ikon(p.ikon), jamn(Ri.x + Ri.w / 2 - 16), Ri.y + 20);
   const tx = { startpaket: tr(['The queue is getting long! An extra propeller plane in red flies by itself and lands every 45 seconds.', 'Kön blir lång! Ett extra propellerplan i rött flyger själv och landar var 45:e sekund.']),
     nattflyg: tr(['Never lose income while you are away.', 'Förlora aldrig intäkter medan du är borta.']),
-    biljettbunt: tr(['Open routes and colours right away.', 'Öppna rutter och färger direkt.']) }[k] || '';
+    biljettbunt: tr(['Open routes and colours right away.', 'Öppna rutter och färger direkt.']), forstaklass: fkText() }[k] || '';
   const hh = txtBryt(tx, Ri.x + 4, Ri.y + 80, Ri.w - 8, { size: 14, bold: true });
   txtBryt(tr(p.text), Ri.x + 4, Ri.y + 90 + hh, Ri.w - 8, { size: 13, farg: INK2 });
   if(k === 'startpaket' && s.erbj.startpaket){ const kvar = (s.erbj.startpaket + 72 * 3600e3 - NU()) / 1000; txt(tr(['Ends in {0}', 'Slutar om {0}'], W.tidText(kvar)), Ri.x + Ri.w / 2, Ri.y + Ri.h - 72, { size: 12, align: 'center', farg: ROD }); }
-  knapp(Ri.x, Ri.y + Ri.h - 52, Ri.w, 48, shop.pris(k), () => kopIAP(k, 'erbjudande'), { farg: 'gul', id: 'ekop', ikon: p.ikon });
+  knapp(Ri.x, Ri.y + Ri.h - 52, Ri.w, 48, shop.pris(k), () => kopIAP(k, T.mdata?.niva ? 'niva' : 'erbjudande'), { farg: 'gul', id: 'ekop', ikon: p.ikon });
 }
 function mBelon(){
   const d = T.mdata;

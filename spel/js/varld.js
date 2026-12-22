@@ -113,6 +113,21 @@ export function malVarde(m){
   }
   return [0, 1];
 }
+// vad nivåns byggmål kostar tillsammans (p3): det som fattas, i mynt
+export function malKostnad(){
+  let sum = 0;
+  for(const m of aktuellaMal()){ const [v, n] = malVarde(m); if(v >= n) continue;
+    if(m.t === 'disk') for(let i = S.diskar; i < m.n; i++) sum += D.DISKAR[i]?.pris || 0;
+    else if(m.t === 'kontroll') for(let i = S.kontroller; i < m.n; i++) sum += D.KONTROLLER[i]?.pris || 0;
+    else if(m.t === 'gate') for(let i = S.gater; i < m.n; i++) sum += D.GATER[i]?.pris || 0;
+    else if(m.t === 'station') for(let i = S.stn[m.id] | 0; i < m.n; i++) sum += D.STATIONER[m.id].pris[i] || 0;
+    else if(m.t === 'bana') for(let i = S.bana + 1; i <= m.n; i++) sum += D.BANA[i]?.pris || 0;
+    else if(m.t === 'banaB') sum += D.BANA_B.pris;
+    else if(m.t === 'rutt') sum += D.RUTTER.find(r => r.id === m.id)?.pris || 0;
+    else if(m.t === 'plan') sum += (n - v) * (D.PLAN[m.k]?.pris || 0);
+  }
+  return sum;
+}
 export const malKlart = (m) => { const [v, n] = malVarde(m); return v >= n; };
 export const aktuellaMal = () => (D.NIVAER[S.niva] || {}).mal || [];
 export function malText(m){

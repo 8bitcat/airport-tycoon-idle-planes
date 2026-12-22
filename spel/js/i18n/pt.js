@@ -1,5 +1,7 @@
 // Português (Brasil) – tradução de tools/texter.json (chave = texto em inglês).
 export default {
+  "Level {0} costs about {1} coins. With First Class you get there in about {2} min instead of {3} min.": "O nível {0} custa cerca de {1} moedas. Com a Primeira classe chegas lá em cerca de {2} min em vez de {3} min.",
+  "Every flight pays twice as much: you reach the next level much sooner.": "Cada voo rende o dobro: chegas ao nível seguinte muito mais depressa.",
   "travellers": "viajantes",
   "This week": "Esta semana",
   "Share": "Partilhar",
