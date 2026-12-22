@@ -12,6 +12,12 @@ https://airport.8bitcat.io (servertestet godkänt). Koncept: `KONCEPT.md`.
   **Bygge 4 (job-000401, VALID 22 dec 13:39 svensk tid, inskickskoll 0 fel/0 varningar, IN_BETA_TESTING, Carl INSTALLED)** = allt till och med `fc55a15`: s1 röntgen, s2 nästa flygplats,
   s3 väskan som trillar, s4 natt och väder, s5 VIP, s6 Veckans resmål, s7 hangaren, s8 dela min flygplats,
   p3 Första klass vid nivå 3/5 och p7 Färgpaketet.
+- **Omritningen är klar (22 dec kväll, grenen `omritning`, ihopslagen med master lokalt).** All grafik är omritad i kod i Drömgården-stilen:
+  `form.js` (ramper och former), `plan.js` (flygplan), `ikoner.js`, `folk.js`, `ritning.js`. Före och efter:
+  https://kingensdator.taildec823.ts.net/rapport/airport-tycoon-idle-planes-omritning/
+  - **Bygge 5 (job-000426)** har omritningen, ny appikon och ny startbild. Läget står sist i BESLUT.md.
+  - **Till 1.0.1:** ny appikon, nya produktbilder på 15 språk (`app/store/skarmbilder`) och granskningsbilden för köpen, allt i den nya grafiken.
+  - Efterbilder: `node tools/omritning.cjs efter '<regex>'` (LANGX, W, H, UTX, N). Provark: `node tools/ark.cjs plan folk ikoner saker ui ikon`.
 - **AI-ljudet är klart** (jobb 354, commit bc32300 + valet 7f5b17c): 1 låt + 16 effekter i `spel/audio`.
 - **Rapporten** https://kingensdator.taildec823.ts.net/rapport/airport-tycoon-idle-planes/ : 37/39 klara
   (`framsteg.mjs --rapport airport-tycoon-idle-planes`). Kvar:
@@ -25,7 +31,7 @@ https://airport.8bitcat.io (servertestet godkänt). Koncept: `KONCEPT.md`.
 
 ## Nästa steg
 1. **När 1.0 är godkänd:** `bash tools/push.sh` (master till origin). Eftersom Färgpaketet är ett nytt köp och
-   bygge 4 har kod som 1.0 saknar: gör **1.0.1** av bygge 4:s kod (`node asc/asc-ny-version.mjs 1.0.1`, bygg via byggkön
+   bygge 5 har kod som 1.0 saknar: gör **1.0.1** av bygge 5:s kod (omritningen) (`node asc/asc-ny-version.mjs 1.0.1`, bygg via byggkön
    med `bygg.sh airport 1.0.1`), ladda upp de nya produktbilderna (`asc-app.mjs bilder`) och skicka in med Färgpaketet.
    Kör likhetskollen, startprovet och guiden på alla språk först (APPLE-FEL.md + grundreglerna).
 2. **Vid avslag:** `node asc/asc-app.mjs inskick` visar skälet. Läs `D:\GamesProjects\APPLE-FEL.md`, rätta, bygg via
