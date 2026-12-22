@@ -1,4 +1,4 @@
-# Airport Tycoon: Idle Planes – överlämning (22 dec 2026 kl. 10:45, bygge 2 i TestFlight medan 1.0 granskas)
+# Airport Tycoon: Idle Planes – överlämning (22 dec 2026 kl. 11:00, bygge 2 i TestFlight, AI-ljudet körs)
 
 Bundle `io.eightbitcat.airporttycoonidleplanes`, Apple ID 6850307586, repo `8bitcat/airport-tycoon-idle-planes` (publikt,
 Pages = startsida, integritet, support och senare version.json). Server: Cloudflare Worker `airport` på
@@ -16,14 +16,15 @@ https://airport.8bitcat.io (servertestet godkänt). Koncept: `KONCEPT.md`.
 - **1.0-rapporten är beställd i tornet** 22 dec 10:42: https://kingensdator.taildec823.ts.net/rapport/airport-tycoon-idle-planes/
 - **Bygge 1 har inget AI-ljud.** Spelet använder syntljuden i `spel/js/ljud.js`. Det var App Store-lägets beslut, som
   står i BESLUT.md.
-- **AI-ljudet är INTE klart, och GPU-jobb 354 är PAUSAT (21 dec 20:55).**
-  - Musiken (terminal, 2 tagningar) och 4 av 16 ljudeffekter (landa, lyft, tanka, dingdong) är gjorda.
-  - Stable Audio stoppades tre gånger med rc 137 (19:13, ~19:40, 19:47). Loggen säger «santa_kor: minnesvakten får inga
-    värden, avbryter». Minnesvakten i ai-ljud-skriptet ger alltså upp efter 30 avläsningar utan värde och dödar jobbet.
-    Felet ligger alltså i vakten, inte i att minnet tar slut.
-  - `ht_start.cmd` gav upp 19:48 (`kedja.log`: «LJUD MISSLYCKADES»). Jobbet stod kvar som QUEUED utan någon process
-    som körde det. Jag pausade det så att det inte blockerar kön. Ingen ljudprocess körs.
-  - Inget i `spel/audio` är committat än. Loggar: `tools/ljud/ut/kedja.log`, `sfx-1..3.log`, `vakt.log`.
+- **AI-ljudet körs nu (GPU-jobb 354, startat 22 dec 10:51 via `ht_start.cmd gpu:92`, fristående och dolt).**
+  - Musiken (terminal, 2 tagningar) och 4 av 16 effekter (landa, lyft, tanka, dingdong) fanns redan och hoppas över.
+    De 12 som saknas (vaska, stampel, skanner, hjarta, oj, bygg, mynt, kassa, kop, gava, klick, fanfar) görs nu.
+  - **Rättat 22 dec:** `ht_kedja.sh` kör skripten direkt, utan `ai-ljud/santa_kor.py`. Dess minnesvakt mäter med
+    PowerShell, fick 0 när datorn var belastad och dödade Stable Audio (rc 137) tre gången 21 dec. `santa_kor.py` delas
+    med andra spel och är orörd; `HT_SANTA=1` slår på den igen. Första omstarten hängde i en `(cd …)`-subshell, nu borta.
+  - Vakterna: kedjans egen vakt skriver var 5:e min i `tools/ljud/ut/vakt.log` (stoppar steget efter 15 min stillhet),
+    och `jobb.mjs kor` har stoppvakt (3 min). Efter GPU-delen kör `ht_start.cmd` `ht_valj.py auto` och `ht_commit.sh`,
+    som committar `spel/audio` och meddelar Carl i tornet.
 - **Carls speländring (i bygge 2):** fe-sessionen gjorde incheckning av sig själv, bagageband och bagagevagn, personal vid
   gaten och en säkerhetskö som man drar. Den ligger som commit `fc2f4fd` på master, lokalt och **inte pushad**. Enligt
   fe ger i18n-koll 0 fel på 13 språk och guideprovet går igenom. Den ingår inte i bygge 1 (som granskas) men finns i bygge 2 i TestFlight, och går ut till alla efter godkännandet.
@@ -31,14 +32,19 @@ https://airport.8bitcat.io (servertestet godkänt). Koncept: `KONCEPT.md`.
 
 ## Vad som väntar och på vad
 - **Apple:** granskningen av 1.0 och köpen.
-- **Grafikkortet:** inget. Ljudjobbet 354 är pausat och väntar på att någon rättar minnesvakten (se nästa steg 2).
+- **Grafikkortet:** ljudjobbet 354 körs.
 - **Carl:** att trycka View in TestFlight i inbjudningsmejlet (kolla skräpposten).
 
 ## Nästa steg
+0. **När ljudjobbet 354 är klart** (tornet väcker sessionen): kolla `tools/ljud/ut/kedja.log` («GPU-DELEN KLAR»),
+   `valj.log` och att `spel/audio/manifest.json` har musiken och 16 effekter och är committad. Lyssna i webbläsaren.
+   Står 1.0 fortfarande i granskning: **bygg 1.0 bygge 3 till TestFlight** (byggkön, `bygg.sh airport 1.0`), kör
+   `asc-testflight.mjs`, och säg till Carl vad som är nytt (ljudet). Koppla inte om och dra inte tillbaka 8066df75.
+   Misslyckas ljudet: läs `sfx-*.log`. Kör inte samma sak en fjärde gång (autonom-korning.md, tre varv).
 1. **1.0-rapporten är beställd** (22 dec). Beställ ingen ny. Förslagen från den byggs som nya TestFlight-byggen
    medan 1.0 granskas (rules/appstore.md: bygg till TestFlight, koppla inte om, dra inte tillbaka inskicket).
    `curl -s -X POST http://127.0.0.1:7377/api/rapport -H "x-tornet: 1" -H "Content-Type: application/json" -d '{"app":"Airport Tycoon: Idle Planes","extra":"Första rapporten efter 1.0 i TestFlight"}'`
-2. **Ljudet (inte bråttom, bygge 1 har syntljud):** byt strategi, kör inte samma kedja en fjärde gång.
+2. **(Gjort 22 dec, se Läget nu) Ljudet:** minnesvakten är förbigången i `ht_kedja.sh`. Gamla anteckningar:
    - Rätta minnesvakten i det ai-ljud-skript som gen_ht_sfx.py kör (texten «minnesvakten får inga värden»; samma kod
      finns i `D:/GamesProjects/ai-ljud/burger_kor.py` rad ~150). Den ska fortsätta utan vakt i stället för att döda
      jobbet. Alternativet är att generera de 12 ljud som saknas i mindre satser.
