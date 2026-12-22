@@ -269,6 +269,11 @@ function hopp(b, x1, y1, dur, next){ b.h = { x0: b.x, y0: b.y, x1, y1, t: 0, dur
 const agareOmbord = (b, g) => { const f = fig(b.agare); return !f || (f.gate === g && (f.lage === 'vantar' || f.lage === 'ombordGar')); };
 const vidGate = (g) => { const p = V.plan[g]; return !!p && ['avstig', 'service', 'ombord'].includes(p.lage) && !p.vag.length; };
 // väskans plats på släpet (tre i bredd, två lager); släpet hänger efter traktorn
+export function plockaVaska(id){
+  const b = vaska(id); if(!b || b.lage !== 'tappad') return false;
+  S.biljetter += 3; V.flyt.push({ x: b.x, y: b.y - 8, text: '+3', ikon: 'biljett', t: V.t }); hopp(b, UTLOPP.x, UTLOPP.y1, 0.4, 'ute');
+  pa('ljud', 'kassa'); pa('stat', 'vaska_plockad'); spara(); return true;
+}
 export function vagnPlats(v, k){
   const sl = v.x + (v.dir === 3 ? -14 : 14);
   return [sl + ((k % 3) - 1) * 4, VAGN.y - 3 - (k >= 3 ? 3 : 0)];
@@ -281,6 +286,7 @@ function uppdateraVaskor(dt){
       b.x = h.x0 + (h.x1 - h.x0) * a; b.y = h.y0 + (h.y1 - h.y0) * a; b.z = Math.sin(Math.PI * a) * 8;
       if(a >= 1){ b.lage = h.next; b.h = null; b.z = 0;
         if(b.lage === 'ombord'){ b.bort = true; pa('ljud', 'vaska'); } }
+    } else if(b.lage === 'tappad'){ b.t -= dt; if(b.t <= 0) hopp(b, UTLOPP.x, UTLOPP.y1, 0.5, 'ute');
     } else if(b.lage === 'tunnel'){ b.t -= dt; if(b.t <= 0){ b.lage = 'ute'; b.x = UTLOPP.x; b.y = UTLOPP.y1 + 4; } }
   }
   // bandet: den främsta går först, de andra stannar bakom
@@ -312,14 +318,17 @@ function uppdateraVagn(dt){
       else if(!S.guide.klar && v.last.length < VAGN_MAX && (v.vant = (v.vant || 0) + 0.2) < 12 && V.vaskor.some(x => x.lage === 'band' || x.lage === 'tunnel' || (x.lage === 'hopp' && x.h.next !== 'vagn'))){ v.t = 0.2; }   // guiden: alla väskor på en vända (m3)
       else if(!V.vaskor.some(x => x.lage === 'hopp' && x.h.next === 'vagn')){
         v.gater = [...new Set(v.last.map(id => vaska(id)?.gate).filter(g => g != null))].sort((a, c) => c - a);
-        v.lage = 'kor'; v.vant = 0;
+        v.lage = 'kor'; v.vant = 0; v.tappat = false;
       }
       break; }
     case 'kor': {
       if(!v.gater.length){ v.lage = 'tillbaka'; break; }
       const mx = gateX(v.gater[0]) + 4;
       if(Math.abs(v.x - mx) < 0.5){ v.x = mx; v.lage = 'lossar'; v.t = 0.3; }
-      else { v.dir = mx < v.x ? 2 : 3; v.x += Math.sign(mx - v.x) * Math.min(Math.abs(mx - v.x), fart * dt); }
+      else { v.dir = mx < v.x ? 2 : 3; v.x += Math.sign(mx - v.x) * Math.min(Math.abs(mx - v.x), fart * dt);
+        // ibland trillar en väska av (s3): spelaren trycker på den för biljetter, annars går den tillbaka till utloppet
+        if(!v.tappat && S.guide.klar && v.last.length >= 2 && Math.random() < dt * 0.1){ v.tappat = true; const b = vaska(v.last.pop());
+          if(b){ b.lage = 'hopp'; b.h = { x0: b.x, y0: b.y, x1: v.x + (v.dir === 3 ? -18 : 18), y1: VAGN.y + 2, t: 0, dur: 0.4, next: 'tappad' }; b.t = 10; pa('tappad', b); } } }
       break; }
     case 'lossar': {
       if(v.t > 0) break;

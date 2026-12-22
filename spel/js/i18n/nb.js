@@ -1,5 +1,6 @@
 // Norsk bokmål (nb). Oversatt fra tools/texter.json.
 export default {
+  "A bag fell off the baggage cart! Tap it for tickets.": "En veske falt av bagasjevogna! Trykk på den for billetter.",
   "Stay a little longer": "Bli litt til",
   "Move to {0}": "Flytt til {0}",
   "You turned {0} into a world airport! Now {1} needs you. You start again from a grass strip, and all tickets pay +{2}% for good. Purchases, colours and tickets come with you.": "Du har gjort {0} til en verdensflyplass! Nå trenger {1} deg. Du starter på nytt fra en gressbane, og alle billetter gir +{2} % for alltid. Kjøp, farger og billetter blir med.",

@@ -1,5 +1,6 @@
 // Bahasa Indonesia (id) – terjemahan dari tools/texter.json
 export default {
+  "A bag fell off the baggage cart! Tap it for tickets.": "Sebuah tas jatuh dari kereta bagasi! Ketuk untuk tiket.",
   "Stay a little longer": "Tinggal sebentar lagi",
   "Move to {0}": "Pindah ke {0}",
   "You turned {0} into a world airport! Now {1} needs you. You start again from a grass strip, and all tickets pay +{2}% for good. Purchases, colours and tickets come with you.": "Kamu menjadikan {0} bandara dunia! Sekarang {1} membutuhkanmu. Kamu mulai lagi dari landasan rumput, dan semua tiket memberi +{2}% selamanya. Pembelian, warna, dan tiket ikut bersamamu.",

@@ -1,5 +1,6 @@
 // Nederlands (nl). Vertaald uit tools/texter.json.
 export default {
+  "A bag fell off the baggage cart! Tap it for tickets.": "Er viel een tas van de bagagekar! Tik erop voor tickets.",
   "Stay a little longer": "Nog even blijven",
   "Move to {0}": "Verhuis naar {0}",
   "You turned {0} into a world airport! Now {1} needs you. You start again from a grass strip, and all tickets pay +{2}% for good. Purchases, colours and tickets come with you.": "Je hebt van {0} een wereldluchthaven gemaakt! Nu heeft {1} je nodig. Je begint opnieuw met een grasbaan en alle tickets leveren voorgoed +{2}% op. Aankopen, kleuren en tickets gaan mee.",

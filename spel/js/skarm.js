@@ -96,6 +96,7 @@ W.nar((n, d) => {
   else if(n === 'tom'){ if(T.t - sistToast > 2.5){ sistToast = T.t; toast(d === 'incheck' ? tr(['Nobody is waiting at check-in right now.', 'Ingen står i incheckningskön just nu.']) : tr(['Nobody is in the security check right now.', 'Ingen är i säkerhetskontrollen just nu.']), d === 'incheck' ? 'disk' : 'skanner'); } }
   else if(n === 'fullt'){ if(T.t - sistToast > 3){ sistToast = T.t; toast(tr(['All desks are busy. Build another check-in desk!', 'Alla diskar är upptagna. Bygg en disk till!']), 'disk'); } }
   else if(n === 'stat') h(d);
+  else if(n === 'tappad'){ if(!S().forsta.tappad){ S().forsta.tappad = 1; toast(tr(['A bag fell off the baggage cart! Tap it for tickets.', 'En väska trillade av bagagevagnen! Tryck på den för biljetter.']), 'vaska'); } }
   else if(n === 'intakt'){ if(!S().guide.klar && !T.forstaIntakt) T.forstaIntakt = d.m;
     const k = Math.max(3, Math.min(5, Math.round(Math.log10(Math.max(10, d.m)) + 1))); for(let i = 0; i < k; i++) T.myntFlyg.push({ x: sx(d.x), y: sy(d.y), t: T.t + i * 0.08, m: i === k - 1 ? d.m : 0 }); }
   else if(n === 'charter'){ if(T.modal) T.charterVantar = true; else charterToast(); }   // väntar tills rutan är stängd (a5)
@@ -198,6 +199,7 @@ function ritaKarta(){
   }
   lista.sort((a, b) => a[0] - b[0]);
   for(const [, fn] of lista) fn();
+  for(const v of V.vaskor) if(v.lage === 'tappad'){ const bb = Math.abs(Math.sin(T.t * 6)) * 4; skylt('!', sx(v.x), sy(v.y - 6) - bb, '#ffd24a'); }   // väskan som trillade av (s3)
   if(rontgenRedo() && !T.koLage){ const bb = Math.abs(Math.sin(T.t * 3)) * 4; skylt(tr(['X-ray!', 'Röntgen!']), sx(R.kontrollX[0]), sy(204) - bb, '#9cf0ff', 'skanner'); }
   // skylten vid köns slut (rapporten u2): de första gångerna och när kön har varit full
   const pk = W.prisKo();
@@ -268,6 +270,7 @@ function kartYtor(){
     for(let i = 0; i < s.gater; i++) Z(R.gateX(i) - 9, K.LO, 18, 18, () => oppna('gate', { g: i }), 'gatedisk' + i);
   }
   for(let i = 0; i < s.gater; i++) Z(R.gateX(i) - 16, K.TAXI + 6, 32, K.V1 - K.TAXI - 6, () => { if(!W.tanka(i) && s.guide.klar) oppna('gate', { g: i }); }, 'plan' + i);
+  for(const v of V.vaskor) if(v.lage === 'tappad') Z(v.x - 10, v.y - 14, 20, 20, () => W.plockaVaska(v.id), 'tappad' + v.id);   // s3
   const kt = T.koTurbo; if(kt) yta(kt.x - 4, kt.y - 6, kt.w + 8, kt.h + 8, () => {
     if(s.biljetter < 30){ spela('oj'); toast(tr(['Not enough tickets.', 'Inte tillräckligt med biljetter.']), 'biljett'); oppna('butik', null, 'biljetter'); return; }
     s.biljetter -= 30; startaTurbo('ko'); T.koLapp = false; T.koTurbo = null; W.spara(); toast(tr(['Rush hour! Double income for 10 minutes.', 'Rusningstid! Dubbla intäkter i 10 minuter.']), 'turbo'); }, 'koturbo');

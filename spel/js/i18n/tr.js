@@ -1,5 +1,6 @@
 // Türkçe (tr) – tools/texter.json'dan çeviri
 export default {
+  "A bag fell off the baggage cart! Tap it for tickets.": "Bagaj arabasından bir çanta düştü! Bilet için ona dokun.",
   "Stay a little longer": "Biraz daha kal",
   "Move to {0}": "{0} yerine geç",
   "You turned {0} into a world airport! Now {1} needs you. You start again from a grass strip, and all tickets pay +{2}% for good. Purchases, colours and tickets come with you.": "{0} yerini dünya havalimanı yaptın! Şimdi {1} sana ihtiyaç duyuyor. Çim pistten yeniden başlıyorsun ve tüm biletler sonsuza dek +%{2} kazandırıyor. Satın alımlar, renkler ve biletler seninle geliyor.",

@@ -1,5 +1,6 @@
 // Polski (pl) – tłumaczenie z tools/texter.json
 export default {
+  "A bag fell off the baggage cart! Tap it for tickets.": "Torba spadła z wózka bagażowego! Dotknij jej, aby dostać bilety.",
   "Stay a little longer": "Zostań jeszcze chwilę",
   "Move to {0}": "Przenieś się: {0}",
   "You turned {0} into a world airport! Now {1} needs you. You start again from a grass strip, and all tickets pay +{2}% for good. Purchases, colours and tickets come with you.": "Zrobiłeś z {0} światowe lotnisko! Teraz {1} cię potrzebuje. Zaczynasz od nowa od trawiastego pasa, a wszystkie bilety dają +{2}% na zawsze. Zakupy, kolory i bilety idą z tobą.",

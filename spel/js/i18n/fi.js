@@ -1,5 +1,6 @@
 // Suomi (fi). Käännetty tiedostosta tools/texter.json.
 export default {
+  "A bag fell off the baggage cart! Tap it for tickets.": "Laukku putosi matkatavaravaunusta! Napauta sitä saadaksesi lippuja.",
   "Stay a little longer": "Jää vielä hetkeksi",
   "Move to {0}": "Muuta: {0}",
   "You turned {0} into a world airport! Now {1} needs you. You start again from a grass strip, and all tickets pay +{2}% for good. Purchases, colours and tickets come with you.": "Teit kohteesta {0} maailman lentoaseman! Nyt {1} tarvitsee sinua. Aloitat alusta nurmikentältä, ja kaikki liput tuovat +{2} % pysyvästi. Ostot, värit ja liput tulevat mukana.",
