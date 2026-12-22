@@ -54,6 +54,8 @@ N=0
 for LAT in terminal; do   # en process per låt (KO.md tips 6); ett dödat försök körs om
   framsteg $N "ACE-Step: Airport Tycoon musik $LAT"
   OK=""
+  # båda tagningarna finns redan: ladda inte ACE-Step för ingenting (tar minuter, hängde 22 dec när D: var belastad)
+  if [ "$(ls $MT/ut/musik/${LAT}_[0-9].wav 2>/dev/null | wc -l)" -ge 2 ]; then echo "$(date +%H:%M:%S) musik $LAT finns, hoppas över"; N=$((N + 1)); continue; fi
   for FORSOK in 1 2 3 4; do
     steg $MT/ut/musik-$LAT-$FORSOK.log venv-ace/Scripts/python.exe $MT/gen_ht_musik.py $LAT && { OK=1; break; }
     sleep 10

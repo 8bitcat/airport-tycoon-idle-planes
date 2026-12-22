@@ -1,4 +1,4 @@
-# Airport Tycoon: Idle Planes – överlämning (22 dec 2026 kl. 11:00, bygge 2 i TestFlight, AI-ljudet körs)
+# Airport Tycoon: Idle Planes – överlämning (22 dec 2026 kl. 11:25, bygge 2 i TestFlight, AI-ljudet blockerat av D:)
 
 Bundle `io.eightbitcat.airporttycoonidleplanes`, Apple ID 6850307586, repo `8bitcat/airport-tycoon-idle-planes` (publikt,
 Pages = startsida, integritet, support och senare version.json). Server: Cloudflare Worker `airport` på
@@ -16,15 +16,21 @@ https://airport.8bitcat.io (servertestet godkänt). Koncept: `KONCEPT.md`.
 - **1.0-rapporten är beställd i tornet** 22 dec 10:42: https://kingensdator.taildec823.ts.net/rapport/airport-tycoon-idle-planes/
 - **Bygge 1 har inget AI-ljud.** Spelet använder syntljuden i `spel/js/ljud.js`. Det var App Store-lägets beslut, som
   står i BESLUT.md.
-- **AI-ljudet körs nu (GPU-jobb 354, startat 22 dec 10:51 via `ht_start.cmd gpu:92`, fristående och dolt).**
-  - Musiken (terminal, 2 tagningar) och 4 av 16 effekter (landa, lyft, tanka, dingdong) fanns redan och hoppas över.
-    De 12 som saknas (vaska, stampel, skanner, hjarta, oj, bygg, mynt, kassa, kop, gava, klick, fanfar) görs nu.
-  - **Rättat 22 dec:** `ht_kedja.sh` kör skripten direkt, utan `ai-ljud/santa_kor.py`. Dess minnesvakt mäter med
-    PowerShell, fick 0 när datorn var belastad och dödade Stable Audio (rc 137) tre gången 21 dec. `santa_kor.py` delas
-    med andra spel och är orörd; `HT_SANTA=1` slår på den igen. Första omstarten hängde i en `(cd …)`-subshell, nu borta.
-  - Vakterna: kedjans egen vakt skriver var 5:e min i `tools/ljud/ut/vakt.log` (stoppar steget efter 15 min stillhet),
-    och `jobb.mjs kor` har stoppvakt (3 min). Efter GPU-delen kör `ht_start.cmd` `ht_valj.py auto` och `ht_commit.sh`,
-    som committar `spel/audio` och meddelar Carl i tornet.
+- **AI-ljudet är BLOCKERAT av hårddisken D: (22 dec 11:25). GPU-jobb 354 är PAUSAT.**
+  - Musiken (terminal, 2 tagningar) och 4 av 16 effekter (landa, lyft, tanka, dingdong) finns i `tools/ljud/ut/`.
+    12 effekter saknas: vaska, stampel, skanner, hjarta, oj, bygg, mynt, kassa, kop, gava, klick, fanfar.
+  - 21 dec dödade minnesvakten i `ai-ljud/santa_kor.py` Stable Audio tre gånger (PowerShell-mätningen gav 0 under last).
+    Rättat i `ht_kedja.sh`: skripten körs direkt, utan santa_kor (`HT_SANTA=1` slår på den igen). santa_kor.py är orörd.
+  - 22 dec hängde i stället själva `import torch` i över 5 min, i både `venv` och `venv-ace`, också när jag körde det för
+    hand utanför kedjan. Python startar (17 s) och numpy går (3 s), men torch laddar flera GB från `D:\GamesProjects\ai-ljud`
+    (D: = den långsamma hårddisken), och `du` på torch-mappen tog över en minut. Felet är disken, inte kedjan.
+  - Kedjan hoppar nu över musik som redan finns, så nästa körning går direkt till de 12 effekterna.
+  - **Starta om när D: är lugn:** `python -c "import torch"` i `D:\GamesProjects\ai-ljud\venv` ska ta under en minut.
+    Sedan `jobb.mjs fortsätt job-000354` och
+    `powershell Start-Process -WindowStyle Hidden cmd -ArgumentList '/c','C:\GamesProjects\airport-tycoon-idle-planes\tools\ljud\ht_start.cmd','gpu:92'`.
+    Varaktig lösning (Carls beslut, rör alla spel): flytta `D:\GamesProjects\ai-ljud` till NVMe (C:) med en junction,
+    som apparna flyttades 15 dec.
+  - Bygge 1 och 2 har syntljuden i `ljud.js`, så spelet är inte tyst.
 - **Carls speländring (i bygge 2):** fe-sessionen gjorde incheckning av sig själv, bagageband och bagagevagn, personal vid
   gaten och en säkerhetskö som man drar. Den ligger som commit `fc2f4fd` på master, lokalt och **inte pushad**. Enligt
   fe ger i18n-koll 0 fel på 13 språk och guideprovet går igenom. Den ingår inte i bygge 1 (som granskas) men finns i bygge 2 i TestFlight, och går ut till alla efter godkännandet.
@@ -32,11 +38,11 @@ https://airport.8bitcat.io (servertestet godkänt). Koncept: `KONCEPT.md`.
 
 ## Vad som väntar och på vad
 - **Apple:** granskningen av 1.0 och köpen.
-- **Grafikkortet:** ljudjobbet 354 körs.
+- **Grafikkortet:** inget. Ljudjobbet 354 är pausat tills D: är lugn (se Läget nu).
 - **Carl:** att trycka View in TestFlight i inbjudningsmejlet (kolla skräpposten).
 
 ## Nästa steg
-0. **När ljudjobbet 354 är klart** (tornet väcker sessionen): kolla `tools/ljud/ut/kedja.log` («GPU-DELEN KLAR»),
+0. **När ljudjobbet 354 har startats om och är klart** (tornet väcker sessionen): kolla `tools/ljud/ut/kedja.log` («GPU-DELEN KLAR»),
    `valj.log` och att `spel/audio/manifest.json` har musiken och 16 effekter och är committad. Lyssna i webbläsaren.
    Står 1.0 fortfarande i granskning: **bygg 1.0 bygge 3 till TestFlight** (byggkön, `bygg.sh airport 1.0`), kör
    `asc-testflight.mjs`, och säg till Carl vad som är nytt (ljudet). Koppla inte om och dra inte tillbaka 8066df75.
