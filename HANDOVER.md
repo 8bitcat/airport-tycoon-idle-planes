@@ -1,4 +1,4 @@
-# Airport Tycoon: Idle Planes – överlämning (22 dec 2026 kl. 13:40, 37 av 39 rapportförslag byggda, bygge 4 i TestFlight)
+# Airport Tycoon: Idle Planes – överlämning (22 dec 2026 kväll, 37 av 39 rapportförslag byggda, omritningen i TestFlight 1.0 bygge 5)
 
 Bundle `io.eightbitcat.airporttycoonidleplanes`, Apple ID 6850307586, repo `8bitcat/airport-tycoon-idle-planes` (publikt,
 Pages = startsida, integritet, support och senare version.json). Server: Cloudflare Worker `airport` på
