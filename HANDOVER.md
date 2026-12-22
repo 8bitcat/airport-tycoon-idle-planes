@@ -25,6 +25,9 @@ https://airport.8bitcat.io (servertestet godkänt). Koncept: `KONCEPT.md`.
     hand utanför kedjan. Python startar (17 s) och numpy går (3 s), men torch laddar flera GB från `D:\GamesProjects\ai-ljud`
     (D: = den långsamma hårddisken), och `du` på torch-mappen tog över en minut. Felet är disken, inte kedjan.
   - Kedjan hoppar nu över musik som redan finns, så nästa körning går direkt till de 12 effekterna.
+  - **STOPP (22 dec 11:35): «Miljöljud i tycoonspel» flyttar `D:\GamesProjects\ai-ljud` till NVMe
+    (`C:\GamesProjects\ai-ljud`, junction kvar i D:). Starta INGET som använder ai-ljud, venv eller modellerna förrän
+    den sessionen skriver «ai-ljud på NVMe klart».** Kör ingen vänteloop. Sedan gäller stegen nedan.
   - **Starta om när D: är lugn:** `python -c "import torch"` i `D:\GamesProjects\ai-ljud\venv` ska ta under en minut.
     Sedan `jobb.mjs fortsätt job-000354` och
     `powershell Start-Process -WindowStyle Hidden cmd -ArgumentList '/c','C:\GamesProjects\airport-tycoon-idle-planes\tools\ljud\ht_start.cmd','gpu:92'`.
