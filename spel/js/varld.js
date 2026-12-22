@@ -26,7 +26,7 @@ function ny(){
     klass: [0], pynt: [null, null, null, null, null], rutter: [], farg: 'bla', farger: ['bla'], ager: {},
     avg: 0, res: 0, handla: 0, guide: { steg: 0, klar: false }, dag: { tagen: '', index: 0, svit: 0 },
     uppdrag: { dag: '', lista: [], bonus: false }, charter: '', sist: NU(), takt: 0, sessioner: 0, erbj: {}, turbo: 0,
-    dagar: [], forsta: {}, tx: [], notisFragad: false, idag: { d: '', res: 0 }, skapad: NU(), varldKlar: false, ko: [] };
+    dagar: [], forsta: {}, tx: [], notisFragad: false, idag: { d: '', res: 0 }, skapad: NU(), varldKlar: false, ko: [], fp: 0 };
 }
 export let S = ny();
 export function ladda(){
@@ -39,6 +39,15 @@ export function ladda(){
   if(!Array.isArray(S.ko)) S.ko = [];
   if(S.kontroller > 0 && S.ko.length < 2) S.ko = KO_START.map(x => x.slice());
   return forsta;
+}
+// Flytta till nästa flygplats (s2): framstegen nollas, köp, färger, biljetter och dagliga saker följer med
+export const nastaFlygplats = () => D.FLYGPLATSER[(S.fp || 0) + 1] || null;
+export function flyttaFlygplats(){
+  if(!S.varldKlar || !nastaFlygplats()) return false;
+  const behall = ['biljetter', 'ager', 'farger', 'farg', 'guide', 'dag', 'uppdrag', 'sessioner', 'dagar', 'forsta', 'tx', 'notisFragad', 'skapad', 'erbj', 'turbo', 'charter'];
+  const n = ny(); for(const k of behall) n[k] = S[k]; n.fp = (S.fp || 0) + 1; n.mynt = 200;
+  if(n.ager.startpaket) n.klass = [0];
+  S = n; spara(); pa('stat', 'ny_flygplats'); return true;
 }
 export function spara(){ S.sist = NU(); try { localStorage.setItem(LAGER, JSON.stringify(S)); } catch { /* fullt */ } }
 export function nollstall(){ S = ny(); spara(); }
@@ -61,6 +70,7 @@ export function biljettMult(rutt){
   if(rutt && rutt === veckansRutt()) m *= 1.5;
   if(forstaKlass()) m *= 2;
   if(turbo()) m *= 2;
+  m *= 1 + D.FP_BONUS * (S.fp || 0);   // bonus från flygplatserna man klarat (s2)
   return m;
 }
 export const flygTid = (k) => D.PLAN[k].flyg * (1 - 0.15 * S.pers.piloter);

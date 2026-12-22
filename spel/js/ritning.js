@@ -42,7 +42,11 @@ export const BUTIK = { cafe: [4, 44], restaurang: [46, 84], taxfree: [108, 148],
 // =====================================================================================
 // marken: en bild för hela kartan
 // =====================================================================================
+const MARK = { gras: PAL.gras, sno: [0xf4f8fc, 0xe2ebf4, 0xc8d6e4, 0xa8bccf, 0x8aa0b8], sand: [0xf2dca0, 0xe2c27e, 0xc8a062, 0xa07c48, 0x7c5c34],
+  o: [0xb4e070, 0x8ccc52, 0x62b048, 0x469038, 0x32702c] };
+let GRAS_T = PAL.gras;
 function gras(P, x0, y0, w, h, s){
+  const GRAS = GRAS_T;
   P.rect(x0, y0, w, h, GRAS[1]);
   for(let y = y0; y < y0 + h; y++) for(let x = x0; x < x0 + w; x++){
     const r = H(x, y, s);
@@ -99,6 +103,7 @@ export function mark(lay){
   const nyckel = 'mark' + JSON.stringify(lay);
   return bild(nyckel, 192, KARTA.H, (P) => {
     const K = KARTA;
+    GRAS_T = MARK[lay.mark] || PAL.gras;
     gras(P, 0, 0, 192, K.A0, 1);
     if(lay.banaB >= 0) bana(P, K.B0, K.BH, lay.banaB, 9);
     else { for(let x = 2; x < 190; x += 6){ P.rect(x, K.B0 + 4, 1, 3, TRA[2]); P.px(x, K.B0 + 3, TRA[1]); } P.rect(0, K.B0 + 5, 192, 1, TRA[3]); }

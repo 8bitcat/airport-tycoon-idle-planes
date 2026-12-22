@@ -29,6 +29,13 @@ export const NIVAER = [
   { namn: ['World Airport', 'Världsflygplatsen'], mal: [{ t: 'gate', n: 6 }, { t: 'rutt', id: 'fjarranstad' }, { t: 'plan', k: 4, a: 3 }] },
 ];
 export const MAXNIVA = 10;
+// Flygplatserna efter nivå 10 (rapporten s2): man börjar om och alla biljetter ger +50 % per flygplats man klarat
+export const FLYGPLATSER = [
+  { id: 'masholmen', namn: ['Gull Island Airport', 'Måsholmens flygplats'], mark: 'gras' },
+  { id: 'snofjall', namn: ['Snowpeak Airport', 'Snöfjällets flygplats'], mark: 'sno' },
+  { id: 'okenvik', namn: ['Dune Bay Airport', 'Ökenvikens flygplats'], mark: 'sand' },
+  { id: 'palmon', namn: ['Palm Isle Airport', 'Palmöns flygplats'], mark: 'o' }];
+export const FP_BONUS = 0.5;
 
 // ---------- byggen ----------
 // gater: nivå som krävs och pris (gate A finns från början, med ett Mås-plan)

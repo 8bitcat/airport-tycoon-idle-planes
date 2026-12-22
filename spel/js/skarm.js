@@ -21,7 +21,7 @@ const h = (n, f) => { try { st8()?.h(n, f); } catch { /* inget */ } };
 const fmt = W.fmt;
 const INK = '#2b2238', INK2 = '#5a4c6e', ROD = '#c23e3a', GRON = '#4c8a36';
 const sivRita = (anim, fi, x, y) => rit(siv(anim, fi), x - 22, y - 54); // Siv med fötterna i (x, y)
-const flygplats = () => tr(['Gull Island Airport', 'Måsholmens flygplats']);
+const flygplats = () => tr((D.FLYGPLATSER[S().fp || 0] || D.FLYGPLATSER[0]).namn);
 
 // ================= skärmens mått =================
 let Wd = 390, Hd = 844, DPR = 2, ST = 47, SB = 34, OX = 0, VY0 = 100, VY1 = 700, NAVY = 760, MALY = 720, Y0 = 100;
@@ -116,7 +116,7 @@ W.nar((n, d) => {
 const PYNT_PLATS = [[32, 152], [64, 152], [96, 152], [128, 152], [160, 152]];
 const DISK_Y = 252;
 const bokstav = (i) => 'ABCDEF'[i];
-function lay(){ const s = S(); return { banaA: s.bana, banaB: s.banaB ? 2 : -1, gater: s.gater, kontroller: s.kontroller }; }
+function lay(){ const s = S(); return { banaA: s.bana, banaB: s.banaB ? 2 : -1, gater: s.gater, kontroller: s.kontroller, mark: (D.FLYGPLATSER[s.fp || 0] || D.FLYGPLATSER[0]).mark }; }
 function ritaKarta(){
   const s = S(), fi = T.fi;
   g.fillStyle = '#8cc96b'; g.fillRect(0, 0, Wd, Hd);
@@ -352,7 +352,7 @@ function ritaBotten(){
   // målet
   const m = W.aktuellaMal(), ej = m.find(x => !W.malKlart(x)), mw = Wd - 16;
   rit(R.lapp(mw >> 1, 16, false), 8, MALY);
-  if(s.varldKlar){ rit(R.ikon('krona'), 12, MALY); txt(tr(['World Airport complete! More is coming in an update.', 'Världsflygplatsen är klar! Mer kommer i en uppdatering.']), 48, MALY + 16, { size: 13, bold: true, max: mw - 50 }); }
+  if(s.varldKlar){ rit(R.ikon('krona'), 12, MALY); txt(W.nastaFlygplats() ? tr(['World Airport complete! Tap to move to a new airport.', 'Världsflygplatsen är klar! Tryck för att flytta till en ny flygplats.']) : tr(['Every airport is complete! More is coming in an update.', 'Alla flygplatser är klara! Mer kommer i en uppdatering.']), 48, MALY + 16, { size: 13, bold: true, max: mw - 50 }); }
   else if(ej){
     const [v, n] = W.malVarde(ej);
     rit(R.ikon(W.malIkon(ej)), 14, MALY);
@@ -361,7 +361,7 @@ function ritaBotten(){
     txt(`${fmt(Math.min(v, n))}/${fmt(n)}`, 8 + mw - 8, MALY + 16, { size: 12, bold: true, align: 'right', farg: INK2 });
     const klara = m.filter(W.malKlart).length; for(let i = 0; i < m.length; i++){ g.fillStyle = i < klara ? '#8cc96b' : '#d8c4a0'; g.fillRect(8 + mw - 98 + i * 12, MALY + 26, 10, 2); }
   }
-  yta(8, MALY, mw, 32, () => { spela('klick'); oppna('mal'); if(!s.guide.klar && s.guide.steg === 8) guideKlar(); }, 'malrad');
+  yta(8, MALY, mw, 32, () => { spela('klick'); oppna(s.varldKlar ? 'varldKlar' : 'mal'); if(!s.guide.klar && s.guide.steg === 8) guideKlar(); }, 'malrad');
   NAV.forEach(([ik, t, mod, farg], i) => { const r = navRuta(i), id = 'nav' + mod, nere = T.tryck && T.tryck.id === id && T.tryck.inne;
     rit(R.platta(r.w >> 1, r.h >> 1, farg, nere), r.x, r.y);
     const dy = nere ? 4 : 0;
@@ -816,11 +816,16 @@ function mRontgen(){
     }, 'xr' + k); });
 }
 function mVarldKlar(){
-  ruta(tr(['World Airport!', 'Världsflygplatsen!']), 380, { lasa: true });
+  const nf = W.nastaFlygplats(), s = S();
+  ruta(tr(['World Airport!', 'Världsflygplatsen!']), nf ? 470 : 380, { lasa: !nf });
   const Ri = MR.inre;
   sivRita('jubel', Math.floor(T.t * 8), Ri.x + Ri.w / 2, Ri.y + 66);
-  txtBryt(tr(['You turned a grass strip into the biggest airport in the world. Thank you for playing! New airports are coming in an update.', 'Du har gjort en gräsbana till världens största flygplats. Tack för att du spelar! Nya flygplatser kommer i en uppdatering.']), Ri.x + 6, Ri.y + 92, Ri.w - 12, { size: 14 });
-  knapp(Ri.x, Ri.y + Ri.h - 50, Ri.w, 46, tr(['Great!', 'Härligt!']), stang, { farg: 'gul', id: 'vkok' });
+  if(!nf){ txtBryt(tr(['You have built every airport in the game. Thank you for playing! More is coming in an update.', 'Du har byggt alla flygplatser i spelet. Tack för att du spelar! Mer kommer i en uppdatering.']), Ri.x + 6, Ri.y + 92, Ri.w - 12, { size: 14 });
+    knapp(Ri.x, Ri.y + Ri.h - 50, Ri.w, 46, tr(['Great!', 'Härligt!']), stang, { farg: 'gul', id: 'vkok' }); return; }
+  const bonus = Math.round(D.FP_BONUS * 100 * ((s.fp || 0) + 1));
+  txtBryt(tr(['You turned {0} into a world airport! Now {1} needs you. You start again from a grass strip, and all tickets pay +{2}% for good. Purchases, colours and tickets come with you.', 'Du har gjort {0} till en världsflygplats! Nu behöver {1} dig. Du börjar om från en gräsbana, och alla biljetter ger +{2} % för alltid. Köp, färger och biljetter följer med.'], flygplats(), tr(nf.namn), bonus), Ri.x + 6, Ri.y + 92, Ri.w - 12, { size: 14 });
+  knapp(Ri.x, Ri.y + Ri.h - 104, Ri.w, 46, tr(['Move to {0}', 'Flytta till {0}'], tr(nf.namn)), () => { if(W.flyttaFlygplats()) location.reload(); }, { farg: 'gron', id: 'vkflytta', size: 14 });
+  knapp(Ri.x, Ri.y + Ri.h - 50, Ri.w, 46, tr(['Stay a little longer', 'Stanna lite till']), stang, { farg: 'natt', id: 'vkok', size: 14 });
 }
 function mValkommen(){
   const d = T.mdata, s = S(), visaNatt = d.miste > 0 && !W.nattflyg();
