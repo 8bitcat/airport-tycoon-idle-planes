@@ -474,5 +474,5 @@ export function appikon(){
   poly(Q, [[0, 27], [8, 27], [11, 30], [3, 30]], F.plat); poly(Q, [[32, 34], [18, 34], [7, 45], [13, 45]], F.plat); Q.rect(8, 43, 5, 2, o[1]); lada(Q, 23, 38, 11, 6, [o[0], F.stal[1], F.stal[3]], 1); Q.rect(33, 39, 1, 4, F.natt); Q.rect(23, 39, 3, 4, F.stal[2]);
   Q.kontur(0, 0, 64, 64);
   const ut = document.createElement('canvas'); ut.width = ut.height = 1024; const g = ut.getContext('2d'); g.imageSmoothingEnabled = false; g.fillStyle = C(S[2]); g.fillRect(0, 0, 1024, 1024);
-  for(const p of [B, P, Q]) g.drawImage(p.canvas(), p === P ? -48 : 0, 0, 1024, 1024); return ut;
+  for(const p of [B, P, Q]) g.drawImage(p.canvas(), p === P ? 16 : 0, 0, 1024, 1024); return ut;
 }

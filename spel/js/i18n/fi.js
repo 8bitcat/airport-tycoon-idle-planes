@@ -1,5 +1,8 @@
 // Suomi (fi). Käännetty tiedostosta tools/texter.json.
 export default {
+  "tickets": "lippua",
+  "coins": "kolikkoa",
+  "flights": "lentoa",
   "Three new airline colours: Midnight, Cherry pink and Copper.": "Kolme uutta lentoyhtiön väriä: Keskiyö, Kirsikanpunainen ja Kupari.",
   "Livery Pack": "Väripaketti",
   "Copper": "Kupari",

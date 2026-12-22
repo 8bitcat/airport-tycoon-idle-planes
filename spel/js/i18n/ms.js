@@ -1,5 +1,8 @@
 // Bahasa Melayu (ms) – terjemahan daripada tools/texter.json
 export default {
+  "tickets": "tiket",
+  "coins": "syiling",
+  "flights": "penerbangan",
   "Three new airline colours: Midnight, Cherry pink and Copper.": "Tiga warna syarikat penerbangan baharu: Tengah malam, Merah jambu ceri dan Tembaga.",
   "Livery Pack": "Pek warna",
   "Copper": "Tembaga",

@@ -2,7 +2,7 @@
 // Spelar spelet i 390×844 med fasta slumptal och sparar tools/out/omritning/<scen>-<fore|efter>.png. Skriver ut sidfel.
 const fs = require('fs'), path = require('path'), http = require('http');
 const { chromium } = require('D:/Qisy/QISYFrontend/QISYFrontend-1/node_modules/playwright');
-const SPEL = path.resolve(__dirname, '..', 'spel'), UT = path.join(__dirname, 'out', 'omritning');
+const SPEL = path.resolve(__dirname, '..', 'spel'), UT = path.join(__dirname, 'out', process.env.UTX || 'omritning');
 const [lage = 'efter', re = '.'] = process.argv.slice(2), RE = new RegExp(re);
 const TYP = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.png': 'image/png', '.json': 'application/json', '.m4a': 'audio/mp4', '.ttf': 'font/ttf' };
 setTimeout(() => { console.error('tidsgräns'); process.exit(2); }, 900000);
@@ -40,7 +40,7 @@ const srv = http.createServer((q, s) => { const f = path.join(SPEL, decodeURICom
   const fel = [], br = await chromium.launch({ channel: 'msedge', args: ['--use-angle=d3d11'] });
   const ko = SCENER.filter((x) => RE.test(x.namn));
   const arbetare = async () => { for (let sc; (sc = ko.shift());) { let t = Date.now(); const T = [], tid = (n) => { if (process.env.TID) T.push(n + ' ' + (Date.now() - t)); t = Date.now(); };
-    const pg = await br.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 });
+    const pg = await br.newPage({ viewport: { width: +process.env.W || 390, height: +process.env.H || 844 }, deviceScaleFactor: 2 });
     pg.on('pageerror', (e) => fel.push(`${sc.namn}: ${e.stack || e}`)); pg.on('console', (m) => { if (m.type() === 'error' && !/503|404/.test(m.text())) fel.push(`${sc.namn}: ${m.text()}`); });
     await pg.route(/^https:/, (r) => r.fulfill({ status: 503, body: '' }));
     await pg.addInitScript((s) => { let a = 7; Math.random = () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };

@@ -5,6 +5,9 @@
 import * as R from '../spel/js/ritning.js';
 const ikon = R.appikon();
 const splash = () => { const u = document.createElement('canvas'); u.width = u.height = 2732; const g = u.getContext('2d'); g.imageSmoothingEnabled = false;
-  g.fillStyle = '#8ec4ea'; g.fillRect(0, 0, 2732, 2732); g.drawImage(ikon, 854, 854, 1024, 1024); return u; };
+  g.fillStyle = '#8ec4ea'; g.fillRect(0, 0, 2732, 2732); 
+  // ikonen som ett vykort: gräddvit ram med varm kontur och pixelrunda hörn (16 px = 1 bildpunkt)
+  const ruta = (f, n) => { g.fillStyle = f; for(const [a, b] of [[3, 0], [1, 1], [0, 3]]) g.fillRect(854 - (n - a) * 16, 854 - (n - b) * 16, 1024 + (n - a) * 32, 1024 + (n - b) * 32); };
+  ruta('#4a3038', 5); ruta('#fff8ec', 4); g.drawImage(ikon, 854, 854, 1024, 1024); return u; };
 window.__ut = { ikon: () => ikon.toDataURL('image/png'), splash: () => splash().toDataURL('image/png') };
 </script></body></html>

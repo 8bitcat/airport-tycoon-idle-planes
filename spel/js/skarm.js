@@ -785,7 +785,7 @@ function mUppdrag(){
   if(ev){ const rn = tr(D.RUTTER.find(r => r.id === ev.rutt).namn);
     rad(Ri.x, Ri.y + 78 + 3 * 70, Ri.w, ev.klar ? 'bock' : 'stjarna', tr(['Event: 3 days to {0}', 'Händelse: 3 dagar till {0}'], rn),
       ev.klar ? tr(['Done! Prize: the Sunset colour.', 'Klart! Pris: färgen Solnedgång.']) : tr(['{0}/{1} flights there · prize: Sunset colour · {2} left', '{0}/{1} flyg dit · pris: färgen Solnedgång · {2} kvar'], ev.n, ev.mal, W.tidText(ev.kvar)), null, null, { markera: !ev.klar }); }
-  sivRita('wave', Math.floor(T.t * 5), Ri.x + 26, Ri.y + 62);
+  sivRita('wave', Math.floor(T.t * 5), Ri.x + 28, Ri.y + 72);
   txtBryt(tr(['Siv in the tower has three missions for you every day. Do all three for a bonus.', 'Siv i tornet har tre uppdrag åt dig varje dag. Klara alla tre så får du en bonus.']), Ri.x + 60, Ri.y + 12, Ri.w - 64, { size: 12, farg: INK2 });
   l.forEach((u, i) => { const y = Ri.y + 78 + i * 70, klar = u.v >= u.n;
     if(u.tagen) rad(Ri.x, y, Ri.w, 'bock', W.uppdragText(u), tr(['Collected', 'Hämtat']), null, null);
@@ -823,7 +823,7 @@ function mNiva(){
   const n = T.mdata.niva;
   ruta(tr(['Level {0}!', 'Nivå {0}!'], n), 500, { lasa: true });
   const Ri = MR.inre;
-  sivRita('jubel', Math.floor(T.t * 8), Ri.x + Ri.w / 2, Ri.y + 66);
+  sivRita('jubel', Math.floor(T.t * 8), Ri.x + Ri.w / 2, Ri.y + 76);
   const th = txtBryt(tr(['{0} is now: {1}', '{0} är nu: {1}'], flygplats(), tr(D.NIVAER[n].namn)), Ri.x + Ri.w / 2, Ri.y + 86, Ri.w, { size: 14, bold: true, align: 'center' });
   let y = Ri.y + 92 + th;
   for(const [ik, t] of [...nyttPaNiva(n).slice(0, 4), ['biljett', '+20 ' + tr(['tickets', 'biljetter'])]]){ rad(Ri.x, y, Ri.w, ik, t, '', null, null, { h: 44 }); y += 50; }
@@ -907,7 +907,7 @@ function mVarldKlar(){
   const nf = W.nastaFlygplats(), s = S();
   ruta(tr(['World Airport!', 'Världsflygplatsen!']), nf ? 470 : 380, { lasa: !nf });
   const Ri = MR.inre;
-  sivRita('jubel', Math.floor(T.t * 8), Ri.x + Ri.w / 2, Ri.y + 66);
+  sivRita('jubel', Math.floor(T.t * 8), Ri.x + Ri.w / 2, Ri.y + 76);
   if(!nf){ txtBryt(tr(['You have built every airport in the game. Thank you for playing! More is coming in an update.', 'Du har byggt alla flygplatser i spelet. Tack för att du spelar! Mer kommer i en uppdatering.']), Ri.x + 6, Ri.y + 92, Ri.w - 12, { size: 14 });
     knapp(Ri.x, Ri.y + Ri.h - 50, Ri.w, 46, tr(['Great!', 'Härligt!']), stang, { farg: 'gul', id: 'vkok' }); return; }
   const bonus = Math.round(D.FP_BONUS * 100 * ((s.fp || 0) + 1));
