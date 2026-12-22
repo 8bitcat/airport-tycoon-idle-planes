@@ -1,5 +1,12 @@
 // Bahasa Melayu (ms) – terjemahan daripada tools/texter.json
 export default {
+  "Found it! +5 tickets for a safe flight.": "Jumpa! +5 tiket untuk penerbangan selamat.",
+  "Too slow! The bag went through.": "Terlalu lambat! Beg sudah lepas.",
+  "the big bottle": "botol besar itu",
+  "the scissors": "gunting itu",
+  "Find {0}!": "Cari {0}!",
+  "X-ray: find the forbidden item": "X-ray: cari barang terlarang",
+  "X-ray!": "X-ray!",
   "New: {0}": "Baharu: {0}",
   "{0} more coins needed.": "Kurang {0} syiling.",
   "Free": "Percuma",

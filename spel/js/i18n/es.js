@@ -1,5 +1,12 @@
 // Español – traducción de tools/texter.json (clave = texto en inglés).
 export default {
+  "Found it! +5 tickets for a safe flight.": "¡Encontrado! +5 billetes por un vuelo seguro.",
+  "Too slow! The bag went through.": "¡Demasiado lento! La maleta pasó.",
+  "the big bottle": "la botella grande",
+  "the scissors": "las tijeras",
+  "Find {0}!": "¡Encuentra {0}!",
+  "X-ray: find the forbidden item": "Rayos X: encuentra el objeto prohibido",
+  "X-ray!": "¡Rayos X!",
   "New: {0}": "Nuevo: {0}",
   "{0} more coins needed.": "Faltan {0} monedas.",
   "Free": "Gratis",

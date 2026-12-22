@@ -1,5 +1,12 @@
 // Polski (pl) – tłumaczenie z tools/texter.json
 export default {
+  "Found it! +5 tickets for a safe flight.": "Znalezione! +5 biletów za bezpieczny lot.",
+  "Too slow! The bag went through.": "Za wolno! Torba przejechała.",
+  "the big bottle": "dużą butelkę",
+  "the scissors": "nożyczki",
+  "Find {0}!": "Znajdź {0}!",
+  "X-ray: find the forbidden item": "Rentgen: znajdź zakazany przedmiot",
+  "X-ray!": "Rentgen!",
   "New: {0}": "Nowe: {0}",
   "{0} more coins needed.": "Brakuje {0} monet.",
   "Free": "Za darmo",

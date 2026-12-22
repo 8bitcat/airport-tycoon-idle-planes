@@ -1,5 +1,12 @@
 // Suomi (fi). Käännetty tiedostosta tools/texter.json.
 export default {
+  "Found it! +5 tickets for a safe flight.": "Löytyi! +5 lippua turvallisesta lennosta.",
+  "Too slow! The bag went through.": "Liian hidas! Laukku meni läpi.",
+  "the big bottle": "iso pullo",
+  "the scissors": "sakset",
+  "Find {0}!": "Etsi {0}!",
+  "X-ray: find the forbidden item": "Röntgen: löydä kielletty esine",
+  "X-ray!": "Röntgen!",
   "New: {0}": "Uusi: {0}",
   "{0} more coins needed.": "Puuttuu {0} kolikkoa.",
   "Free": "Ilmainen",

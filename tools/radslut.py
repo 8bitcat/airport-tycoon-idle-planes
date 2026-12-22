@@ -1,6 +1,8 @@
 # Återställer varje ändrad fils radslut (CRLF/LF) till det filen har i HEAD. Anrop: python tools/radslut.py
 import subprocess
 for f in subprocess.run(['git', 'diff', '--name-only'], capture_output=True, text=True).stdout.split():
+    import os
+    if not os.path.exists(f): continue
     try: head = subprocess.run(['git', 'show', 'HEAD:' + f], capture_output=True).stdout
     except Exception: continue
     if not head: continue

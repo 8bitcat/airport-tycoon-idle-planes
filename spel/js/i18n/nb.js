@@ -1,5 +1,12 @@
 // Norsk bokmål (nb). Oversatt fra tools/texter.json.
 export default {
+  "Found it! +5 tickets for a safe flight.": "Funnet! +5 billetter for en trygg flytur.",
+  "Too slow! The bag went through.": "For sakte! Vesken gikk gjennom.",
+  "the big bottle": "den store flasken",
+  "the scissors": "saksen",
+  "Find {0}!": "Finn {0}!",
+  "X-ray: find the forbidden item": "Røntgen: finn den forbudte tingen",
+  "X-ray!": "Røntgen!",
   "New: {0}": "Ny: {0}",
   "{0} more coins needed.": "Det mangler {0} mynter.",
   "Free": "Gratis",

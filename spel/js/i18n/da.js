@@ -1,5 +1,12 @@
 // Dansk (da). Oversat fra tools/texter.json.
 export default {
+  "Found it! +5 tickets for a safe flight.": "Fundet! +5 billetter for en sikker flyvning.",
+  "Too slow! The bag went through.": "For langsomt! Tasken kørte igennem.",
+  "the big bottle": "den store flaske",
+  "the scissors": "saksen",
+  "Find {0}!": "Find {0}!",
+  "X-ray: find the forbidden item": "Røntgen: find den forbudte ting",
+  "X-ray!": "Røntgen!",
   "New: {0}": "Ny: {0}",
   "{0} more coins needed.": "Der mangler {0} mønter.",
   "Free": "Gratis",

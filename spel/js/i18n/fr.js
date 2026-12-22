@@ -1,5 +1,12 @@
 // Français – traduction de tools/texter.json (clé = texte anglais).
 export default {
+  "Found it! +5 tickets for a safe flight.": "Trouvé ! +5 billets pour un vol sûr.",
+  "Too slow! The bag went through.": "Trop lent ! Le sac est passé.",
+  "the big bottle": "la grande bouteille",
+  "the scissors": "les ciseaux",
+  "Find {0}!": "Trouve {0} !",
+  "X-ray: find the forbidden item": "Rayons X : trouve l'objet interdit",
+  "X-ray!": "Rayons X !",
   "New: {0}": "Nouveau : {0}",
   "{0} more coins needed.": "Il manque {0} pièces.",
   "Free": "Gratuit",

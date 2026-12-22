@@ -1,5 +1,12 @@
 // Türkçe (tr) – tools/texter.json'dan çeviri
 export default {
+  "Found it! +5 tickets for a safe flight.": "Buldun! Güvenli uçuş için +5 bilet.",
+  "Too slow! The bag went through.": "Çok yavaş! Çanta geçti.",
+  "the big bottle": "büyük şişeyi",
+  "the scissors": "makası",
+  "Find {0}!": "{0} bul!",
+  "X-ray: find the forbidden item": "Röntgen: yasak eşyayı bul",
+  "X-ray!": "Röntgen!",
   "New: {0}": "Yeni: {0}",
   "{0} more coins needed.": "{0} altın eksik.",
   "Free": "Ücretsiz",

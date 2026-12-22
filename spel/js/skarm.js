@@ -198,9 +198,10 @@ function ritaKarta(){
   }
   lista.sort((a, b) => a[0] - b[0]);
   for(const [, fn] of lista) fn();
+  if(rontgenRedo() && !T.koLage){ const bb = Math.abs(Math.sin(T.t * 3)) * 4; skylt(tr(['X-ray!', 'Röntgen!']), sx(R.kontrollX[0]), sy(204) - bb, '#9cf0ff', 'skanner'); }
   // skylten vid köns slut (rapporten u2): de första gångerna och när kön har varit full
   const pk = W.prisKo();
-  if(s.kontroller > 0 && s.guide.klar && !T.koLage && pk != null && (T.koLapp || s.ko.length <= W.KO_START.length + 2 || V.t - V.koFullT < 20)){
+  if(s.kontroller > 0 && s.ko.length && s.guide.klar && !T.koLage && pk != null && (T.koLapp || s.ko.length <= W.KO_START.length + 2 || V.t - V.koFullT < 20)){
     const [c, r] = s.ko[s.ko.length - 1];
     T.koTurbo = null;
     const ex = sx(R.KO.x0 + c * R.KO.r + R.KO.r / 2), ey = sy(R.KO.y0 + r * R.KO.r) - 4;
@@ -256,7 +257,7 @@ function ritaPlan(p){
 function kartYtor(){
   const s = S(), Z = (xb, yb, wb, hb, fn, id) => yta(sx(xb), sy(yb), wb * 2, hb * 2, fn, id);
   Z(R.BAND.x0 - 2, 244, 192 - R.BAND.x0 + 2, 52, () => W.checkaIn('du'), 'incheck');
-  if(s.kontroller > 0) Z(56, 200, 90, 24, () => W.skanna('du'), 'kontroll');
+  if(s.kontroller > 0) Z(56, 200, 90, 24, () => { if(rontgenRedo()) startaRontgen(); else W.skanna('du'); }, 'kontroll');
   if(s.kontroller > 0 && s.guide.klar) Z(R.KO.x0, R.KO.y0, R.KO.kol * R.KO.r, R.KO.rad * R.KO.r, () => startaKoLage(), 'ko');
   else if(s.guide.klar) Z(80, 204, 34, 24, () => oppna('bygg'), 'byggkontroll');
   if(s.guide.klar){
@@ -431,7 +432,7 @@ function ritaModal(){
   const m = T.modal; if(!m) return;
   KN = [];
   ({ bygg: mBygg, personal: mPersonal, karta: mKarta, butik: mButik, meny: mMeny, sprak: mSprak, fler: mFler, kompisar: mKompisar, gava: mGava, uppdrag: mUppdrag,
-    mal: mMal, valkommen: mValkommen, erbj: mErbj, niva: mNiva, varldKlar: mVarldKlar, belon: mBelon, notis: mNotis, gate: mGate, pynt: mPynt, station: mStation })[m]?.();
+    mal: mMal, rontgen: mRontgen, valkommen: mValkommen, erbj: mErbj, niva: mNiva, varldKlar: mVarldKlar, belon: mBelon, notis: mNotis, gate: mGate, pynt: mPynt, station: mStation })[m]?.();
 }
 // en rad för en sak som byggs med mynt
 function byggRad(ikon, titel, text, pris, niva, fn, id, markera){
@@ -769,6 +770,50 @@ function ritaNyPil(){
   const b = Math.abs(Math.sin(T.t * 4)) * 8;
   skylt(tr(['New: {0}', 'Ny: {0}'], n.t), sx(n.x), sy(n.y) - 36 - b, '#ffd24a');
   rit(R.ikon('pil'), sx(n.x) - 16, sy(n.y) - 34 - b);
+}
+// ================= röntgen: hitta det förbjudna (rapporten s1) =================
+// Var 90:e sekund när någon står i säkerhetskontrollen: ett tryck visar en väska i röntgen i 10 s. Rätt sak = biljetter.
+const XRAY = {
+  sax:    ['###..###', '#.#..#.#', '###..###', '.##..##.', '..####..', '...##...', '..#..#..', '.#....#.'],
+  flaska: ['...##...', '...##...', '..####..', '.######.', '.#++###.', '.#++###.', '.######.', '.######.'],
+  bok:    ['.######.', '.#++++#.', '.######.', '.#++++#.', '.######.', '.#++++#.', '.######.', '........'],
+  sko:    ['........', '##......', '##......', '###.....', '#######.', '########', '########', '........'],
+  kamera: ['........', '..##....', '########', '#++##++#', '#+#++#+#', '#++##++#', '########', '........'],
+  nalle:  ['##....##', '########', '.#+##+#.', '.######.', '..####..', '.######.', '.##..##.', '........'],
+  klocka: ['..####..', '.#++++#.', '#++#+++#', '#++#+++#', '#++###+#', '#++++++#', '.#++++#.', '..####..'],
+  troja:  ['##....##', '########', '########', '.######.', '.######.', '.######.', '.######.', '........'] };
+const FORBJUDET = { sax: ['the scissors', 'saxen'], flaska: ['the big bottle', 'den stora flaskan'] };
+const rontgenRedo = () => { const s = S(); return s.guide.klar && s.kontroller > 0 && V.t - (T.rontgenSist ?? -30) > 90 && V.kon.some(k => k?.fig); };
+function startaRontgen(){
+  const fel = Object.keys(FORBJUDET), mal = fel[(Math.random() * fel.length) | 0];
+  const ovr = Object.keys(XRAY).filter(k => !FORBJUDET[k]).sort(() => Math.random() - 0.5).slice(0, 5);
+  const saker = [...ovr, mal].sort(() => Math.random() - 0.5);
+  T.rontgenSist = V.t; spela('skanner'); h('rontgen_start');
+  oppna('rontgen', { saker, mal, t0: T.t, fel: [] });
+}
+function ritaXray(namn, x, y, px, farg){
+  const m = XRAY[namn];
+  m.forEach((r, j) => { for(let i = 0; i < 8; i++){ const c = r[i]; if(c === '.') continue; g.fillStyle = c === '+' ? '#e8fbff' : farg; g.fillRect(x + i * px, y + j * px, px, px); } });
+}
+function mRontgen(){
+  const d = T.mdata, kvar = 10 - (T.t - d.t0);
+  if(kvar <= 0 && !d.klar){ d.klar = true; stang(); toast(tr(['Too slow! The bag went through.', 'För långsamt! Väskan åkte igenom.']), 'skanner'); return; }
+  ruta(tr(['X-ray: find the forbidden item', 'Röntgen: hitta det förbjudna']), 420);
+  const Ri = MR.inre;
+  txt(tr(['Find {0}!', 'Hitta {0}!'], tr(FORBJUDET[d.mal])), Ri.x + Ri.w / 2, Ri.y + 14, { size: 16, bold: true, align: 'center', farg: INK });
+  R.matare(g, Ri.x + 20, Ri.y + 32, (Ri.w - 40) >> 1, 4, Math.max(0, kvar / 10), 'orange');
+  const bx = Ri.x + 4, by = Ri.y + 52, bw = Ri.w - 8, bh = 300;
+  g.fillStyle = '#2a1c1e'; g.fillRect(bx - 2, by - 2, bw + 4, bh + 4); g.fillStyle = '#10243a'; g.fillRect(bx, by, bw, bh);
+  g.fillStyle = '#1c3a58'; for(let yy = by + 6; yy < by + bh; yy += 8) g.fillRect(bx, yy, bw, 2);   // skannerlinjer
+  const sv = (T.t * 120) % bh; g.fillStyle = 'rgba(156,240,255,.25)'; g.fillRect(bx, by + sv, bw, 4);
+  const cw = jamn((bw - 24) / 3), ch = jamn((bh - 24) / 2), px = jamn(Math.min(cw, ch) * 0.7 / 8 / 2) * 2 || 6;
+  d.saker.forEach((n, k) => { const cx = bx + 12 + (k % 3) * cw, cy = by + 12 + ((k / 3) | 0) * ch, sx0 = jamn(cx + (cw - 8 * px) / 2), sy0 = jamn(cy + (ch - 8 * px) / 2);
+    ritaXray(n, sx0, sy0, px, d.fel.includes(n) ? '#e8584a' : '#7fd6ff');
+    yta(cx, cy, cw, ch, () => {
+      if(d.klar) return;
+      if(n === d.mal){ d.klar = true; const s = S(); s.biljetter += 5; W.spara(); spela('kassa'); konfetti(24); h('rontgen_ratt'); stang(); toast(tr(['Found it! +5 tickets for a safe flight.', 'Hittad! +5 biljetter för ett tryggt flyg.']), 'biljett'); }
+      else if(!d.fel.includes(n)){ d.fel.push(n); spela('oj'); }
+    }, 'xr' + k); });
 }
 function mVarldKlar(){
   ruta(tr(['World Airport!', 'Världsflygplatsen!']), 380, { lasa: true });

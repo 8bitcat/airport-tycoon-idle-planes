@@ -1,5 +1,12 @@
 // Bahasa Indonesia (id) – terjemahan dari tools/texter.json
 export default {
+  "Found it! +5 tickets for a safe flight.": "Ketemu! +5 tiket untuk penerbangan aman.",
+  "Too slow! The bag went through.": "Terlalu lambat! Tasnya sudah lewat.",
+  "the big bottle": "botol besarnya",
+  "the scissors": "guntingnya",
+  "Find {0}!": "Temukan {0}!",
+  "X-ray: find the forbidden item": "Sinar-X: temukan barang terlarang",
+  "X-ray!": "Sinar-X!",
   "New: {0}": "Baru: {0}",
   "{0} more coins needed.": "Kurang {0} koin.",
   "Free": "Gratis",

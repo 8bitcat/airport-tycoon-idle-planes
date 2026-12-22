@@ -1,5 +1,12 @@
 // Nederlands (nl). Vertaald uit tools/texter.json.
 export default {
+  "Found it! +5 tickets for a safe flight.": "Gevonden! +5 tickets voor een veilige vlucht.",
+  "Too slow! The bag went through.": "Te laat! De tas is erdoor.",
+  "the big bottle": "de grote fles",
+  "the scissors": "de schaar",
+  "Find {0}!": "Vind {0}!",
+  "X-ray: find the forbidden item": "Röntgen: vind het verboden voorwerp",
+  "X-ray!": "Röntgen!",
   "New: {0}": "Nieuw: {0}",
   "{0} more coins needed.": "Je mist nog {0} munten.",
   "Free": "Gratis",
