@@ -15,7 +15,7 @@ https://airport.8bitcat.io (servertestet godkänt). Koncept: `KONCEPT.md`.
 - **Omritningen är klar (22 dec kväll, grenen `omritning`, ihopslagen med master lokalt).** All grafik är omritad i kod i Drömgården-stilen:
   `form.js` (ramper och former), `plan.js` (flygplan), `ikoner.js`, `folk.js`, `ritning.js`. Före och efter:
   https://kingensdator.taildec823.ts.net/rapport/airport-tycoon-idle-planes-omritning/
-  - **Bygge 5 (job-000426)** har omritningen, ny appikon och ny startbild. Läget står sist i BESLUT.md.
+  - **Bygge 5 (job-000426)** har omritningen, ny appikon och ny startbild. VALID, IN_BETA_TESTING, Carl INSTALLED (22 dec kl. 19:02), inskickskoll 0 fel/0 varningar.
   - **Till 1.0.1:** ny appikon, nya produktbilder på 15 språk (`app/store/skarmbilder`) och granskningsbilden för köpen, allt i den nya grafiken.
   - Efterbilder: `node tools/omritning.cjs efter '<regex>'` (LANGX, W, H, UTX, N). Provark: `node tools/ark.cjs plan folk ikoner saker ui ikon`.
 - **AI-ljudet är klart** (jobb 354, commit bc32300 + valet 7f5b17c): 1 låt + 16 effekter i `spel/audio`.

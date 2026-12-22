@@ -1,5 +1,8 @@
 // Français – traduction de tools/texter.json (clé = texte anglais).
 export default {
+  "tickets": "billets",
+  "coins": "pièces",
+  "flights": "vols",
   "Three new airline colours: Midnight, Cherry pink and Copper.": "Trois nouvelles couleurs de compagnie : Minuit, Rose cerise et Cuivre.",
   "Livery Pack": "Pack de couleurs",
   "Copper": "Cuivre",

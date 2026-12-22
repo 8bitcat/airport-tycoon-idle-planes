@@ -1,5 +1,8 @@
 // Türkçe (tr) – tools/texter.json'dan çeviri
 export default {
+  "tickets": "bilet",
+  "coins": "altın",
+  "flights": "uçuş",
   "Three new airline colours: Midnight, Cherry pink and Copper.": "Üç yeni havayolu rengi: Gece yarısı, Kiraz pembesi ve Bakır.",
   "Livery Pack": "Renk paketi",
   "Copper": "Bakır",

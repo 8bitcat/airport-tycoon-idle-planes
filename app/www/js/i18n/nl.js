@@ -1,5 +1,8 @@
 // Nederlands (nl). Vertaald uit tools/texter.json.
 export default {
+  "tickets": "tickets",
+  "coins": "munten",
+  "flights": "vluchten",
   "Three new airline colours: Midnight, Cherry pink and Copper.": "Drie nieuwe maatschappijkleuren: Middernacht, Kersenroze en Koper.",
   "Livery Pack": "Kleurenpakket",
   "Copper": "Koper",

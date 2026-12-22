@@ -1,5 +1,8 @@
 // Norsk bokmål (nb). Oversatt fra tools/texter.json.
 export default {
+  "tickets": "billetter",
+  "coins": "mynter",
+  "flights": "flyturer",
   "Three new airline colours: Midnight, Cherry pink and Copper.": "Tre nye flyselskapsfarger: Midnatt, Kirsebærrosa og Kobber.",
   "Livery Pack": "Fargepakken",
   "Copper": "Kobber",
