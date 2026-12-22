@@ -1,5 +1,6 @@
 // Bahasa Indonesia (id) – terjemahan dari tools/texter.json
 export default {
+  "Missions": "Misi",
   "Gull Island Airport": "Bandara Pulau Camar",
   "Not enough coins yet.": "Koin belum cukup.",
   "Nobody is waiting at check-in right now.": "Tidak ada yang antre check-in sekarang.",

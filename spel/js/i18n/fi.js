@@ -1,5 +1,6 @@
 // Suomi (fi). Käännetty tiedostosta tools/texter.json.
 export default {
+  "Missions": "Tehtävät",
   "Gull Island Airport": "Lokkisaaren lentoasema",
   "Not enough coins yet.": "Kolikot eivät vielä riitä.",
   "Nobody is waiting at check-in right now.": "Lähtöselvityksessä ei ole nyt ketään.",

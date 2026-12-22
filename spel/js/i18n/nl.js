@@ -1,5 +1,6 @@
 // Nederlands (nl). Vertaald uit tools/texter.json.
 export default {
+  "Missions": "Missies",
   "Gull Island Airport": "Luchthaven Meeuweneiland",
   "Not enough coins yet.": "Nog niet genoeg munten.",
   "Nobody is waiting at check-in right now.": "Er wacht nu niemand bij de check-in.",

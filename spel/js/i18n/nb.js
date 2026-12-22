@@ -1,5 +1,6 @@
 // Norsk bokmål (nb). Oversatt fra tools/texter.json.
 export default {
+  "Missions": "Oppdrag",
   "Gull Island Airport": "Måkeøya lufthavn",
   "Not enough coins yet.": "Ikke nok mynter ennå.",
   "Nobody is waiting at check-in right now.": "Ingen venter i innsjekkingen akkurat nå.",

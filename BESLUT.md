@@ -75,3 +75,4 @@ Rekommenderade val som togs utan att fråga (appstore.md: «gå på rekommendera
   (`ritning.appikon()`), RGB utan alfa.
 - **Butiksbilder:** fem per språk från riktigt spel på nivå 8: flygplatsen, världskartan, byggmenyn, Sivs uppdrag,
   välkommen tillbaka. Inga titelbilder.
+- 2026-12-22: u1 + a1 Tydliga siffror: eget typsnitt PixAir (tools/typsnitt/bygg.py, kopierat från Fitness Tycoon) ur Pixelify Sans med raka 2, 3, 5, 6, 9 och B. Valde det framför egna sifferbilder i kit.js: samma storlek och stil som resten av texten och rättar också B («Gagagehallen»). Bara en röd prick åt gången (karta > bygg > uppdrag > gåva > startpaket), texten «Uppdrag» under 📋 på 14 språk (tools/i18n_lagg.py lägger in nya texter).

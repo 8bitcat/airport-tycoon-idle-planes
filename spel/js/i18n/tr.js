@@ -1,5 +1,6 @@
 // Türkçe (tr) – tools/texter.json'dan çeviri
 export default {
+  "Missions": "Görevler",
   "Gull Island Airport": "Martı Adası Havalimanı",
   "Not enough coins yet.": "Henüz yeterli altın yok.",
   "Nobody is waiting at check-in right now.": "Şu an check-in'de bekleyen yok.",

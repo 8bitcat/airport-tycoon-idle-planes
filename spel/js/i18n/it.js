@@ -1,5 +1,6 @@
 // Italiano – traduzione di tools/texter.json (chiave = testo inglese).
 export default {
+  "Missions": "Missioni",
   "Gull Island Airport": "Aeroporto Isola dei Gabbiani",
   "Not enough coins yet.": "Monete insufficienti.",
   "Nobody is waiting at check-in right now.": "Al momento nessuno aspetta al check-in.",

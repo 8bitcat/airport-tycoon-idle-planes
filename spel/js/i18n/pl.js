@@ -1,5 +1,6 @@
 // Polski (pl) – tłumaczenie z tools/texter.json
 export default {
+  "Missions": "Misje",
   "Gull Island Airport": "Lotnisko Mewia Wyspa",
   "Not enough coins yet.": "Za mało monet.",
   "Nobody is waiting at check-in right now.": "Nikt nie czeka teraz przy odprawie.",

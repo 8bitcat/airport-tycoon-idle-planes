@@ -1,5 +1,6 @@
 // Dansk (da). Oversat fra tools/texter.json.
 export default {
+  "Missions": "Opgaver",
   "Gull Island Airport": "Mågeøens Lufthavn",
   "Not enough coins yet.": "Ikke nok mønter endnu.",
   "Nobody is waiting at check-in right now.": "Ingen venter ved check-in lige nu.",

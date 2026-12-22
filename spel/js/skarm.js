@@ -281,13 +281,14 @@ function ritaHUD(){
   yta(bx, y, bw, hh, () => { spela('klick'); oppna('butik', null, 'biljetter'); h('butik_oppnad', { plats: 'hud_biljetter' }); }, 'hudbilj');
   const gx = Wd - 8 - 48 - 4 - 48;
   knapp(gx, y, 48, 44, '', () => oppna('gava'), { ikon: 'gava', farg: W.gavaIdag() ? 'gul' : 'natt', id: 'hudgava' });
-  if(W.gavaIdag() && s.guide.klar) rit(R.prick(), gx + 36, y - 2);
+  if(prickPa() === 'gava') rit(R.prick(), gx + 36, y - 2);
   knapp(Wd - 8 - 48, y, 48, 44, '', () => oppna('meny'), { ikon: 'meny', farg: 'natt', id: 'hudmeny' });
   // andra raden: uppdragen och turbon
   if(s.guide.klar){
     const uy = y + hh + 6;
     knapp(8, uy, 48, 40, '', () => oppna('uppdrag'), { ikon: 'uppdrag', farg: W.uppdragVantar() ? 'gul' : 'natt', id: 'hudupp' });
-    if(W.uppdragVantar()) rit(R.prick(), 8 + 36, uy - 2);
+    if(prickPa() === 'uppdrag') rit(R.prick(), 8 + 36, uy - 2);
+    txt(tr(['Missions', 'Uppdrag']), 8 + 24, uy + 50, { size: 11, bold: true, align: 'center', farg: '#fff8ec', kant: 'rgba(43,34,56,.75)' });
     if(W.turbo()){ const kvar = (s.turbo - NU()) / 1000; rit(R.bricka(52, 20), 62, uy); rit(R.ikon('turbo'), 64, uy + 4); txt('×2  ' + W.tidText(kvar), 100, uy + 20, { size: 13, bold: true, farg: '#fff0a0' }); }
     else if(W.forstaKlass()){ rit(R.bricka(40, 20), 62, uy); rit(R.ikon('stol'), 64, uy + 4); txt('×2', 100, uy + 20, { size: 13, bold: true, farg: '#fff0a0' }); }
   }
@@ -320,10 +321,15 @@ function ritaBotten(){
       if(mod === 'butik') h('butik_oppnad', { plats: 'nav' });
       if(!s.guide.klar && ((s.guide.steg === 4 && mod === 'bygg') || (s.guide.steg === 6 && mod === 'karta'))) guideNasta();
     }, id);
-    if(mod === 'bygg' && s.guide.klar && nagotAttBygga()) rit(R.prick(), r.x + r.w - 14, r.y - 2);
-    if(mod === 'butik' && startpaketAktivt()) rit(R.prick(), r.x + r.w - 14, r.y - 2);
-    if(mod === 'karta' && s.guide.klar && kanOppnaRutt()) rit(R.prick(), r.x + r.w - 14, r.y - 2);
+    if(prickPa() === mod) rit(R.prick(), r.x + r.w - 14, r.y - 2);
   });
+}
+// Bara en röd prick åt gången (rapporten u1): det som för spelet framåt går först.
+function prickPa(){
+  const s = S();
+  if(s.guide.klar){ if(kanOppnaRutt()) return 'karta'; if(nagotAttBygga()) return 'bygg'; if(W.uppdragVantar()) return 'uppdrag'; if(W.gavaIdag()) return 'gava'; }
+  if(startpaketAktivt()) return 'butik';
+  return null;
 }
 function nagotAttBygga(){
   const s = S();

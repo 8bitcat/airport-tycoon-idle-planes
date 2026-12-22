@@ -1,5 +1,6 @@
 // Bahasa Melayu (ms) – terjemahan daripada tools/texter.json
 export default {
+  "Missions": "Misi",
   "Gull Island Airport": "Lapangan Terbang Pulau Camar",
   "Not enough coins yet.": "Syiling belum cukup.",
   "Nobody is waiting at check-in right now.": "Tiada siapa menunggu di daftar masuk sekarang.",

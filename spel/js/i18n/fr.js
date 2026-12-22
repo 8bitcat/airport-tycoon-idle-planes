@@ -1,5 +1,6 @@
 // Français – traduction de tools/texter.json (clé = texte anglais).
 export default {
+  "Missions": "Missions",
   "Gull Island Airport": "Aéroport Île-aux-Mouettes",
   "Not enough coins yet.": "Pas encore assez de pièces.",
   "Nobody is waiting at check-in right now.": "Personne n’attend à l’enregistrement pour l’instant.",
