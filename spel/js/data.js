@@ -108,6 +108,9 @@ export const FARGVAL = [
   { id: 'lila', namn: ['Dusk violet', 'Skymningslila'], biljetter: 300 },
   { id: 'guld', namn: ['Gold', 'Guld'], biljetter: 900 },
   { id: 'sol', namn: ['Sunset', 'Solnedgång'], biljetter: 0, handelse: true },   // pris i händelsen Veckans resmål (s6)
+  { id: 'midnatt', namn: ['Midnight', 'Midnatt'], biljetter: 0, kop: 'fargpaket' },   // färgpaketet (p7)
+  { id: 'rosa', namn: ['Cherry pink', 'Körsbärsrosa'], biljetter: 0, kop: 'fargpaket' },
+  { id: 'koppar', namn: ['Copper', 'Koppar'], biljetter: 0, kop: 'fargpaket' },
 ];
 export const HANDELSE_MAL = 15;
 

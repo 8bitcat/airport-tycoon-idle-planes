@@ -1,5 +1,10 @@
 // Türkçe (tr) – tools/texter.json'dan çeviri
 export default {
+  "Three new airline colours: Midnight, Cherry pink and Copper.": "Üç yeni havayolu rengi: Gece yarısı, Kiraz pembesi ve Bakır.",
+  "Livery Pack": "Renk paketi",
+  "Copper": "Bakır",
+  "Cherry pink": "Kiraz pembesi",
+  "Midnight": "Gece yarısı",
   "Level {0} costs about {1} coins. With First Class you get there in about {2} min instead of {3} min.": "Seviye {0} yaklaşık {1} altın tutar. Birinci Sınıf ile oraya {3} dakika yerine yaklaşık {2} dakikada varırsın.",
   "Every flight pays twice as much: you reach the next level much sooner.": "Her uçuş iki kat kazandırır: sonraki seviyeye çok daha çabuk ulaşırsın.",
   "travellers": "yolcu",

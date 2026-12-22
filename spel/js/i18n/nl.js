@@ -1,5 +1,10 @@
 // Nederlands (nl). Vertaald uit tools/texter.json.
 export default {
+  "Three new airline colours: Midnight, Cherry pink and Copper.": "Drie nieuwe maatschappijkleuren: Middernacht, Kersenroze en Koper.",
+  "Livery Pack": "Kleurenpakket",
+  "Copper": "Koper",
+  "Cherry pink": "Kersenroze",
+  "Midnight": "Middernacht",
   "Level {0} costs about {1} coins. With First Class you get there in about {2} min instead of {3} min.": "Niveau {0} kost ongeveer {1} munten. Met Eerste Klas ben je er in ongeveer {2} min in plaats van {3} min.",
   "Every flight pays twice as much: you reach the next level much sooner.": "Elke vlucht levert het dubbele op: je bereikt het volgende niveau veel sneller.",
   "travellers": "reizigers",

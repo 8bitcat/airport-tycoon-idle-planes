@@ -1,5 +1,10 @@
 // Português (Brasil) – tradução de tools/texter.json (chave = texto em inglês).
 export default {
+  "Three new airline colours: Midnight, Cherry pink and Copper.": "Três novas cores de companhia: Meia-noite, Rosa cereja e Cobre.",
+  "Livery Pack": "Pacote de cores",
+  "Copper": "Cobre",
+  "Cherry pink": "Rosa cereja",
+  "Midnight": "Meia-noite",
   "Level {0} costs about {1} coins. With First Class you get there in about {2} min instead of {3} min.": "O nível {0} custa cerca de {1} moedas. Com a Primeira classe chegas lá em cerca de {2} min em vez de {3} min.",
   "Every flight pays twice as much: you reach the next level much sooner.": "Cada voo rende o dobro: chegas ao nível seguinte muito mais depressa.",
   "travellers": "viajantes",

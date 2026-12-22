@@ -625,7 +625,7 @@ function mButik(){
   const rader = [];
   if(T.mflik === 'kop'){
     // Startpaketet överst medan det gäller (rapporten u4/p1)
-    const ordning = startpaketAktivt() && !s.ager.startpaket ? ['startpaket', 'helabolaget', 'forstaklass', 'nattflyg'] : ['helabolaget', 'forstaklass', 'nattflyg', 'startpaket'];
+    const ordning = startpaketAktivt() && !s.ager.startpaket ? ['startpaket', 'helabolaget', 'forstaklass', 'nattflyg', 'fargpaket'] : ['helabolaget', 'forstaklass', 'nattflyg', 'fargpaket', 'startpaket'];
     for(const k of ordning) if(k !== 'startpaket' || startpaketAktivt() || s.ager.startpaket || Q.has('allakop')) rader.push(iapRad(k));
     rader.push((x, y, w) => { knapp(x, y + 14, w, 42, tr(['Restore purchases', 'Återställ köp']), aterstallKop, { farg: 'natt', ikon: 'aterstall', id: 'aterstall', size: 14 }); });
     rader.push((x, y, w) => txtBryt(tr(['One-time purchases, no subscriptions and no ads. Purchases follow your Apple account.', 'Engångsköp, inga prenumerationer och ingen reklam. Köpen följer ditt Apple-konto.']), x + 4, y + 10, w - 8, { size: 12, farg: INK2 }));
@@ -642,6 +642,7 @@ function mButik(){
       if(vald) txt(tr(['Your colour', 'Din färg']), x + 64, y + 46, { size: 12, farg: GRON });
       if(har && !vald) knapp(x + w - 98, y + 14, 92, 40, tr(['Choose', 'Välj']), () => { s.farg = f.id; W.spara(); }, { farg: 'gron', id: 'fv' + f.id, size: 14 });
       else if(!har && f.handelse) txt(tr(['Event prize', 'Händelsepris']), x + w - 52, y + 34, { size: 12, bold: true, align: 'center', farg: '#c8642a' });
+      else if(!har && f.kop === 'fargpaket') knapp(x + w - 98, y + 14, 92, 40, tr(shop.PRODUKTER.fargpaket.namn), () => { T.mflik = 'kop'; T.mscroll = 0; }, { farg: 'gul', id: 'fk' + f.id, size: 11 });
       else if(!har && f.kop) knapp(x + w - 98, y + 14, 92, 40, tr(shop.PRODUKTER[f.kop].namn), () => { T.mflik = 'kop'; if(!s.erbj.startpaket) s.erbj.startpaket = NU(); }, { farg: 'gul', id: 'fk' + f.id, size: 11 });
       else if(!har) knapp(x + w - 98, y + 14, 92, 40, String(f.biljetter), () => { if(s.biljetter < f.biljetter){ spela('oj'); toast(tr(['Not enough tickets.', 'Inte tillräckligt med biljetter.']), 'biljett'); return; } s.biljetter -= f.biljetter; s.farger.push(f.id); s.farg = f.id; spela('kop'); W.spara(); }, { farg: 'bla', ikon: 'biljett', id: 'fb' + f.id, size: 14 });
     });

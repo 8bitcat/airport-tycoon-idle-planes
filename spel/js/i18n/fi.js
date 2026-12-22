@@ -1,5 +1,10 @@
 // Suomi (fi). Käännetty tiedostosta tools/texter.json.
 export default {
+  "Three new airline colours: Midnight, Cherry pink and Copper.": "Kolme uutta lentoyhtiön väriä: Keskiyö, Kirsikanpunainen ja Kupari.",
+  "Livery Pack": "Väripaketti",
+  "Copper": "Kupari",
+  "Cherry pink": "Kirsikanpunainen",
+  "Midnight": "Keskiyö",
   "Level {0} costs about {1} coins. With First Class you get there in about {2} min instead of {3} min.": "Taso {0} maksaa noin {1} kolikkoa. Ensiluokalla pääset sinne noin {2} minuutissa {3} minuutin sijaan.",
   "Every flight pays twice as much: you reach the next level much sooner.": "Jokainen lento tuottaa kaksinkertaisesti: pääset seuraavalle tasolle paljon nopeammin.",
   "travellers": "matkustajaa",

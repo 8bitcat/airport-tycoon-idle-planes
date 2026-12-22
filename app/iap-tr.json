@@ -1,8 +1,30 @@
 {
-  "biljettficka": ["Bilet Cebi", "300 bilet"],
-  "startpaket": ["Başlangıç Paketi", "Ekstra uçak, 500 bilet, kırmızı renk"],
-  "forstaklass": ["Birinci Sınıf", "Sonsuza dek çift bilet geliri"],
-  "nattflyg": ["Gece Uçuşları", "Sen yokken 24 saat kazan"],
-  "biljettbunt": ["Bilet Destesi", "5.000 bilet"],
-  "helabolaget": ["Tüm Havayolu", "Birinci Sınıf, Gece Uçuşları ve dahası"]
+  "biljettficka": [
+    "Bilet Cebi",
+    "300 bilet"
+  ],
+  "startpaket": [
+    "Başlangıç Paketi",
+    "Ekstra uçak, 500 bilet, kırmızı renk"
+  ],
+  "forstaklass": [
+    "Birinci Sınıf",
+    "Sonsuza dek çift bilet geliri"
+  ],
+  "nattflyg": [
+    "Gece Uçuşları",
+    "Sen yokken 24 saat kazan"
+  ],
+  "biljettbunt": [
+    "Bilet Destesi",
+    "5.000 bilet"
+  ],
+  "helabolaget": [
+    "Tüm Havayolu",
+    "Birinci Sınıf, Gece Uçuşları ve dahası"
+  ],
+  "fargpaket": [
+    "Renk paketi",
+    "Gece yarısı, Kiraz pembesi, Bakır"
+  ]
 }

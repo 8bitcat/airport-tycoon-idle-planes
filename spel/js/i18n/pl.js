@@ -1,5 +1,10 @@
 // Polski (pl) – tłumaczenie z tools/texter.json
 export default {
+  "Three new airline colours: Midnight, Cherry pink and Copper.": "Trzy nowe kolory linii: Północ, Wiśniowy róż i Miedź.",
+  "Livery Pack": "Pakiet kolorów",
+  "Copper": "Miedź",
+  "Cherry pink": "Wiśniowy róż",
+  "Midnight": "Północ",
   "Level {0} costs about {1} coins. With First Class you get there in about {2} min instead of {3} min.": "Poziom {0} kosztuje około {1} monet. Z Pierwszą Klasą dotrzesz tam w około {2} min zamiast {3} min.",
   "Every flight pays twice as much: you reach the next level much sooner.": "Każdy lot daje dwa razy więcej: szybciej osiągniesz następny poziom.",
   "travellers": "podróżnych",

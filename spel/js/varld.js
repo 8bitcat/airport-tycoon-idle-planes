@@ -38,13 +38,14 @@ export function ladda(){
   while(S.klass.length < S.gater) S.klass.push(0);
   if(!Array.isArray(S.ko)) S.ko = [];
   if(S.kontroller > 0 && S.ko.length < 2) S.ko = KO_START.map(x => x.slice());
+  if(S.ager.helabolaget){ S.ager.fargpaket = true; for(const f of D.FARGVAL) if(f.kop && !S.farger.includes(f.id)) S.farger.push(f.id); }   // Hela flygbolaget = alla köpfärger, även nya (p7)
   return forsta;
 }
 // Flytta till nästa flygplats (s2): framstegen nollas, köp, färger, biljetter och dagliga saker följer med
 export const nastaFlygplats = () => D.FLYGPLATSER[(S.fp || 0) + 1] || null;
 export function flyttaFlygplats(){
   if(!S.varldKlar || !nastaFlygplats()) return false;
-  const behall = ['biljetter', 'ager', 'farger', 'farg', 'guide', 'dag', 'uppdrag', 'sessioner', 'dagar', 'forsta', 'tx', 'notisFragad', 'skapad', 'erbj', 'turbo', 'charter'];
+  const behall = ['biljetter', 'ager', 'farger', 'farg', 'guide', 'dag', 'uppdrag', 'sessioner', 'dagar', 'forsta', 'tx', 'notisFragad', 'skapad', 'erbj', 'turbo', 'charter', 'ev', 'vk', 'modell'];
   const n = ny(); for(const k of behall) n[k] = S[k]; n.fp = (S.fp || 0) + 1; n.mynt = 200;
   if(n.ager.startpaket) n.klass = [0];
   S = n; spara(); pa('stat', 'ny_flygplats'); return true;
@@ -631,9 +632,10 @@ export function geKop(k){
   if(k === 'startpaket'){ S.ager.startpaket = true; S.biljetter += 500; if(!S.farger.includes('rod')) S.farger.push('rod'); S.farg = 'rod'; }
   else if(k === 'forstaklass') S.ager.forstaklass = true;
   else if(k === 'nattflyg') S.ager.nattflyg = true;
+  else if(k === 'fargpaket'){ S.ager.fargpaket = true; for(const f of D.FARGVAL) if(f.kop === 'fargpaket' && !S.farger.includes(f.id)) S.farger.push(f.id); S.farg = 'midnatt'; }
   else if(k === 'biljettbunt') S.biljetter += 5000;
   else if(k === 'biljettficka') S.biljetter += 300;
-  else if(k === 'helabolaget'){ S.ager.helabolaget = S.ager.forstaklass = S.ager.nattflyg = true; S.biljetter += 8000; for(const f of D.FARGVAL) if(!S.farger.includes(f.id)) S.farger.push(f.id); }
+  else if(k === 'helabolaget'){ S.ager.helabolaget = S.ager.forstaklass = S.ager.nattflyg = S.ager.fargpaket = true; S.biljetter += 8000; for(const f of D.FARGVAL) if(!S.farger.includes(f.id)) S.farger.push(f.id); }
   else return false;
   spara(); return true;
 }

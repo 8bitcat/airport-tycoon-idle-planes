@@ -1,5 +1,10 @@
 // Dansk (da). Oversat fra tools/texter.json.
 export default {
+  "Three new airline colours: Midnight, Cherry pink and Copper.": "Tre nye flyselskabsfarver: Midnat, Kirsebærrosa og Kobber.",
+  "Livery Pack": "Farvepakken",
+  "Copper": "Kobber",
+  "Cherry pink": "Kirsebærrosa",
+  "Midnight": "Midnat",
   "Level {0} costs about {1} coins. With First Class you get there in about {2} min instead of {3} min.": "Niveau {0} koster cirka {1} mønter. Med Første Klasse er du der på cirka {2} min i stedet for {3} min.",
   "Every flight pays twice as much: you reach the next level much sooner.": "Hver flyvning giver dobbelt så meget: du når næste niveau meget hurtigere.",
   "travellers": "rejsende",

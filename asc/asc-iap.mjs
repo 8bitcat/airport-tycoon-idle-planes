@@ -16,7 +16,7 @@ const HAR = path.dirname(fileURLToPath(import.meta.url)), STORE = path.join(HAR,
 const ISS = '08e19ca3-bbeb-4a09-8096-06f1e3eb6e4b', KID = '94H7H2CY53', APP = '6850307586';   // Airport Tycoon: Idle Planes
 const KEYFILE = 'C:/Users/palss/Downloads/AuthKey_94H7H2CY53.p8';
 const BILD = path.join(STORE, 'iap', 'granskning.jpg');   // butiken i spelet, iPhone 1206×2622 (tools/storebilder.cjs iap)
-const REVIEW = 'Open the game, tap "Shop" in the bottom bar. Tab "Offers": The Whole Airline, First Class, Night Flights (and the Starter Pack when it is offered). Tab "Tickets": Ticket Pocket and Ticket Bundle. Each purchase is delivered at once (tickets at the top, the extra red plane lands on the runway, First Class shows x2 under the level). The non-consumables come back with "Restore purchases" (in the Shop and in the menu at the top right). Nothing has to be bought: coins come from flights and tickets from goals, missions and the daily gift.';
+const REVIEW = 'Open the game, tap "Shop" in the bottom bar. Tab "Offers": The Whole Airline, First Class, Night Flights, Livery Pack (and the Starter Pack when it is offered). Tab "Tickets": Ticket Pocket and Ticket Bundle. The Livery Pack adds three airline colours (Midnight, Cherry pink, Copper) that you choose in the Shop tab "Colours" or in Menu > Hangar. Each purchase is delivered at once (tickets at the top, the extra red plane lands on the runway, First Class shows x2 under the level). The non-consumables come back with "Restore purchases" (in the Shop and in the menu at the top right). Nothing has to be bought: coins come from flights and tickets from goals, missions and the daily gift.';
 const key = fs.readFileSync(KEYFILE, 'utf8');
 const b64 = (o) => Buffer.from(typeof o === 'string' ? o : JSON.stringify(o)).toString('base64url');
 function jwt() {
@@ -47,6 +47,7 @@ const PRODUKTER = [
   { sku: PFX + 'startpaket', typ: 'NON_CONSUMABLE', usd: 1.99, loc: { 'en-US': ['Starter Pack', 'Extra plane, 500 tickets, red colour'], sv: ['Startpaketet', 'Extra plan, 500 biljetter, röd färg'] } },
   { sku: PFX + 'forstaklass', typ: 'NON_CONSUMABLE', usd: 4.99, loc: { 'en-US': ['First Class', 'Double ticket income forever'], sv: ['Första klass', 'Dubbla biljettintäkter för alltid'] } },
   { sku: PFX + 'nattflyg', typ: 'NON_CONSUMABLE', usd: 5.99, loc: { 'en-US': ['Night Flights', 'Earn for 24 hours while away'], sv: ['Nattflyg', 'Tjäna i 24 timmar medan du är borta'] } },
+  { sku: PFX + 'fargpaket', typ: 'NON_CONSUMABLE', usd: 1.99, loc: { 'en-US': ['Livery Pack', 'Midnight, Cherry pink, Copper'], sv: ['Färgpaketet', 'Midnatt, Körsbärsrosa, Koppar'] } },   // p7, 22 dec
   { sku: PFX + 'biljettbunt', typ: 'CONSUMABLE', usd: 9.99, loc: { 'en-US': ['Ticket Bundle', '5,000 tickets'], sv: ['Biljettbunten', '5 000 biljetter'] } },
   { sku: PFX + 'helabolaget', typ: 'NON_CONSUMABLE', usd: 24.99, loc: { 'en-US': ['The Whole Airline', 'First Class, Night Flights and more'], sv: ['Hela flygbolaget', 'Första klass, Nattflyg med mera'] } },
 ];
