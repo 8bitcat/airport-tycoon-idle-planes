@@ -107,7 +107,9 @@ export const FARGVAL = [
   { id: 'gron', namn: ['Meadow green', 'Ängsgrön'], biljetter: 300 },
   { id: 'lila', namn: ['Dusk violet', 'Skymningslila'], biljetter: 300 },
   { id: 'guld', namn: ['Gold', 'Guld'], biljetter: 900 },
+  { id: 'sol', namn: ['Sunset', 'Solnedgång'], biljetter: 0, handelse: true },   // pris i händelsen Veckans resmål (s6)
 ];
+export const HANDELSE_MAL = 15;
 
 // ---------- dagliga saker ----------
 export const DAGKORT = [{ m: 100 }, { b: 10 }, { m: 200 }, { b: 15 }, { m: 300, b: 30, sallsynt: 1 }, { m: 500 }, { m: 1000, b: 60, stor: 1 }];

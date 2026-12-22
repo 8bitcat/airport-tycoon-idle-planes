@@ -1,5 +1,12 @@
 // Deutsch – Übersetzung von tools/texter.json (Schlüssel = englischer Text).
 export default {
+  "Event: Destination of the week! Send {0} flights to {1} in 3 days and win the Sunset colour.": "Event: Reiseziel der Woche! Schicke in 3 Tagen {0} Flüge nach {1} und gewinne die Farbe Sonnenuntergang.",
+  "{0}/{1} flights there · prize: Sunset colour · {2} left": "{0}/{1} Flüge dorthin · Preis: Farbe Sonnenuntergang · noch {2}",
+  "Done! Prize: the Sunset colour.": "Geschafft! Preis: die Farbe Sonnenuntergang.",
+  "Event: 3 days to {0}": "Event: 3 Tage nach {0}",
+  "Event complete! Your planes now fly in the Sunset colour.": "Event geschafft! Deine Flugzeuge fliegen jetzt in der Farbe Sonnenuntergang.",
+  "Event prize": "Event-Preis",
+  "Sunset": "Sonnenuntergang",
   "A VIP with a golden suitcase! Check them in within 25 s (tap the desk) for 5× the ticket.": "Ein VIP mit goldenem Koffer! Check ihn innerhalb von 25 s ein (tippe auf den Schalter) für das 5-fache Ticket.",
   "It is raining! The planes fly 10% slower for a while.": "Es regnet! Die Flugzeuge fliegen eine Weile 10 % langsamer.",
   "It is snowing! The planes fly 10% slower for a while.": "Es schneit! Die Flugzeuge fliegen eine Weile 10 % langsamer.",

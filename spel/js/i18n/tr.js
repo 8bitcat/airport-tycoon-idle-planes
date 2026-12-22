@@ -1,5 +1,12 @@
 // Türkçe (tr) – tools/texter.json'dan çeviri
 export default {
+  "Event: Destination of the week! Send {0} flights to {1} in 3 days and win the Sunset colour.": "Etkinlik: Haftanın rotası! 3 günde {1} yerine {0} uçuş gönder ve Gün batımı rengini kazan.",
+  "{0}/{1} flights there · prize: Sunset colour · {2} left": "Oraya {0}/{1} uçuş · ödül: Gün batımı rengi · {2} kaldı",
+  "Done! Prize: the Sunset colour.": "Tamam! Ödül: Gün batımı rengi.",
+  "Event: 3 days to {0}": "Etkinlik: {0} için 3 gün",
+  "Event complete! Your planes now fly in the Sunset colour.": "Etkinlik tamam! Uçakların artık Gün batımı renginde uçuyor.",
+  "Event prize": "Etkinlik ödülü",
+  "Sunset": "Gün batımı",
   "A VIP with a golden suitcase! Check them in within 25 s (tap the desk) for 5× the ticket.": "Altın bavullu bir VIP! 25 sn içinde check-in yap (masaya dokun), bilete 5 kat ödesin.",
   "It is raining! The planes fly 10% slower for a while.": "Yağmur yağıyor! Uçaklar bir süre %10 daha yavaş uçuyor.",
   "It is snowing! The planes fly 10% slower for a while.": "Kar yağıyor! Uçaklar bir süre %10 daha yavaş uçuyor.",

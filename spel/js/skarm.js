@@ -96,6 +96,7 @@ W.nar((n, d) => {
   else if(n === 'tom'){ if(T.t - sistToast > 2.5){ sistToast = T.t; toast(d === 'incheck' ? tr(['Nobody is waiting at check-in right now.', 'Ingen står i incheckningskön just nu.']) : tr(['Nobody is in the security check right now.', 'Ingen är i säkerhetskontrollen just nu.']), d === 'incheck' ? 'disk' : 'skanner'); } }
   else if(n === 'fullt'){ if(T.t - sistToast > 3){ sistToast = T.t; toast(tr(['All desks are busy. Build another check-in desk!', 'Alla diskar är upptagna. Bygg en disk till!']), 'disk'); } }
   else if(n === 'stat') h(d);
+  else if(n === 'handelseKlar'){ spela('fanfar'); konfetti(80); toast(tr(['Event complete! Your planes now fly in the Sunset colour.', 'Händelsen klar! Dina plan flyger nu i färgen Solnedgång.']), 'stjarna'); }
   else if(n === 'vip'){ if(!S().forsta.vip){ S().forsta.vip = 1; toast(tr(['A VIP with a golden suitcase! Check them in within 25 s (tap the desk) for 5× the ticket.', 'En VIP med guldväska! Checka in inom 25 s (tryck på disken) så betalar hen 5 gånger biljetten.']), 'stjarna'); } }
   else if(n === 'tappad'){ if(!S().forsta.tappad){ S().forsta.tappad = 1; toast(tr(['A bag fell off the baggage cart! Tap it for tickets.', 'En väska trillade av bagagevagnen! Tryck på den för biljetter.']), 'vaska'); } }
   else if(n === 'intakt'){ if(!S().guide.klar && !T.forstaIntakt) T.forstaIntakt = d.m;
@@ -640,6 +641,7 @@ function mButik(){
       txt(tr(f.namn), x + 64, y + 26, { size: 14, bold: true, max: w - 180 });
       if(vald) txt(tr(['Your colour', 'Din färg']), x + 64, y + 46, { size: 12, farg: GRON });
       if(har && !vald) knapp(x + w - 98, y + 14, 92, 40, tr(['Choose', 'Välj']), () => { s.farg = f.id; W.spara(); }, { farg: 'gron', id: 'fv' + f.id, size: 14 });
+      else if(!har && f.handelse) txt(tr(['Event prize', 'Händelsepris']), x + w - 52, y + 34, { size: 12, bold: true, align: 'center', farg: '#c8642a' });
       else if(!har && f.kop) knapp(x + w - 98, y + 14, 92, 40, tr(shop.PRODUKTER[f.kop].namn), () => { T.mflik = 'kop'; if(!s.erbj.startpaket) s.erbj.startpaket = NU(); }, { farg: 'gul', id: 'fk' + f.id, size: 11 });
       else if(!har) knapp(x + w - 98, y + 14, 92, 40, String(f.biljetter), () => { if(s.biljetter < f.biljetter){ spela('oj'); toast(tr(['Not enough tickets.', 'Inte tillräckligt med biljetter.']), 'biljett'); return; } s.biljetter -= f.biljetter; s.farger.push(f.id); s.farg = f.id; spela('kop'); W.spara(); }, { farg: 'bla', ikon: 'biljett', id: 'fb' + f.id, size: 14 });
     });
@@ -716,8 +718,12 @@ function mGava(){
   }, { farg: kan ? 'gul' : 'gra', av: !kan, id: 'tagava', ikon: 'gava' });
 }
 function mUppdrag(){
-  ruta(tr(['Control tower: today\'s missions', 'Flygledartornet: dagens uppdrag']), 460);
+  const ev = W.handelse();
+  ruta(tr(['Control tower: today\'s missions', 'Flygledartornet: dagens uppdrag']), ev ? 540 : 460);
   const s = S(), Ri = MR.inre, l = W.uppdragIdag();
+  if(ev){ const rn = tr(D.RUTTER.find(r => r.id === ev.rutt).namn);
+    rad(Ri.x, Ri.y + 78 + 3 * 70, Ri.w, ev.klar ? 'bock' : 'stjarna', tr(['Event: 3 days to {0}', 'Händelse: 3 dagar till {0}'], rn),
+      ev.klar ? tr(['Done! Prize: the Sunset colour.', 'Klart! Pris: färgen Solnedgång.']) : tr(['{0}/{1} flights there · prize: Sunset colour · {2} left', '{0}/{1} flyg dit · pris: färgen Solnedgång · {2} kvar'], ev.n, ev.mal, W.tidText(ev.kvar)), null, null, { markera: !ev.klar }); }
   sivRita('wave', Math.floor(T.t * 5), Ri.x + 26, Ri.y + 62);
   txtBryt(tr(['Siv in the tower has three missions for you every day. Do all three for a bonus.', 'Siv i tornet har tre uppdrag åt dig varje dag. Klara alla tre så får du en bonus.']), Ri.x + 60, Ri.y + 12, Ri.w - 64, { size: 12, farg: INK2 });
   l.forEach((u, i) => { const y = Ri.y + 78 + i * 70, klar = u.v >= u.n;
@@ -973,6 +979,7 @@ function ritaGuide(){
 function visaErbj(k, plats){ oppna('erbj', { k }); h('erbjudande_visat', { plats: plats || k }); }
 function kollaErbjudanden(){
   const s = S(); if(T.modal || !s.guide.klar) return;
+  const ev = W.handelse(); if(ev && !s.ev.sagt){ s.ev.sagt = true; W.spara(); toast(tr(['Event: Destination of the week! Send {0} flights to {1} in 3 days and win the Sunset colour.', 'Händelse: Veckans resmål! Skicka {0} flyg till {1} på 3 dagar och vinn färgen Solnedgång.'], ev.mal, tr(D.RUTTER.find(r => r.id === ev.rutt).namn)), 'stjarna'); h('handelse_start'); }
   if(!s.ager.startpaket && !s.erbj.startpaket && s.sessioner >= 3 && NU() - T.sessionStart > 60e3 && (V.koIn.length >= 5 || s.niva >= 2)){ s.erbj.startpaket = NU(); W.spara(); visaErbj('startpaket'); }
 }
 

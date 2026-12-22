@@ -1,5 +1,12 @@
 // Bahasa Indonesia (id) – terjemahan dari tools/texter.json
 export default {
+  "Event: Destination of the week! Send {0} flights to {1} in 3 days and win the Sunset colour.": "Acara: Tujuan minggu ini! Kirim {0} penerbangan ke {1} dalam 3 hari dan menangkan warna Senja.",
+  "{0}/{1} flights there · prize: Sunset colour · {2} left": "{0}/{1} penerbangan ke sana · hadiah: warna Senja · sisa {2}",
+  "Done! Prize: the Sunset colour.": "Selesai! Hadiah: warna Senja.",
+  "Event: 3 days to {0}": "Acara: 3 hari ke {0}",
+  "Event complete! Your planes now fly in the Sunset colour.": "Acara selesai! Pesawatmu kini terbang dengan warna Senja.",
+  "Event prize": "Hadiah acara",
+  "Sunset": "Senja",
   "A VIP with a golden suitcase! Check them in within 25 s (tap the desk) for 5× the ticket.": "VIP dengan koper emas! Check-in dalam 25 detik (ketuk meja) untuk 5× harga tiket.",
   "It is raining! The planes fly 10% slower for a while.": "Hujan! Pesawat terbang 10% lebih lambat untuk sementara.",
   "It is snowing! The planes fly 10% slower for a while.": "Turun salju! Pesawat terbang 10% lebih lambat untuk sementara.",

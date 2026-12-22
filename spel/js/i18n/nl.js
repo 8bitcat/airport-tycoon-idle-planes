@@ -1,5 +1,12 @@
 // Nederlands (nl). Vertaald uit tools/texter.json.
 export default {
+  "Event: Destination of the week! Send {0} flights to {1} in 3 days and win the Sunset colour.": "Evenement: bestemming van de week! Stuur {0} vluchten naar {1} in 3 dagen en win de kleur Zonsondergang.",
+  "{0}/{1} flights there · prize: Sunset colour · {2} left": "{0}/{1} vluchten erheen · prijs: kleur Zonsondergang · nog {2}",
+  "Done! Prize: the Sunset colour.": "Klaar! Prijs: de kleur Zonsondergang.",
+  "Event: 3 days to {0}": "Evenement: 3 dagen naar {0}",
+  "Event complete! Your planes now fly in the Sunset colour.": "Evenement voltooid! Je vliegtuigen vliegen nu in de kleur Zonsondergang.",
+  "Event prize": "Evenementprijs",
+  "Sunset": "Zonsondergang",
   "A VIP with a golden suitcase! Check them in within 25 s (tap the desk) for 5× the ticket.": "Een VIP met een gouden koffer! Check in binnen 25 s (tik op de balie) voor 5× het ticket.",
   "It is raining! The planes fly 10% slower for a while.": "Het regent! De vliegtuigen vliegen een tijdje 10% langzamer.",
   "It is snowing! The planes fly 10% slower for a while.": "Het sneeuwt! De vliegtuigen vliegen een tijdje 10% langzamer.",

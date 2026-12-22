@@ -1,5 +1,12 @@
 // Suomi (fi). Käännetty tiedostosta tools/texter.json.
 export default {
+  "Event: Destination of the week! Send {0} flights to {1} in 3 days and win the Sunset colour.": "Tapahtuma: Viikon kohde! Lähetä {0} lentoa kohteeseen {1} 3 päivässä ja voita Auringonlasku-väri.",
+  "{0}/{1} flights there · prize: Sunset colour · {2} left": "{0}/{1} lentoa sinne · palkinto: Auringonlasku-väri · {2} jäljellä",
+  "Done! Prize: the Sunset colour.": "Valmis! Palkinto: Auringonlasku-väri.",
+  "Event: 3 days to {0}": "Tapahtuma: 3 päivää kohteeseen {0}",
+  "Event complete! Your planes now fly in the Sunset colour.": "Tapahtuma suoritettu! Koneesi lentävät nyt Auringonlasku-värissä.",
+  "Event prize": "Tapahtuman palkinto",
+  "Sunset": "Auringonlasku",
   "A VIP with a golden suitcase! Check them in within 25 s (tap the desk) for 5× the ticket.": "VIP kultaisella matkalaukulla! Tee lähtöselvitys 25 s:ssa (napauta tiskiä), niin hän maksaa lipusta 5-kertaisesti.",
   "It is raining! The planes fly 10% slower for a while.": "Sataa vettä! Koneet lentävät hetken 10 % hitaammin.",
   "It is snowing! The planes fly 10% slower for a while.": "Sataa lunta! Koneet lentävät hetken 10 % hitaammin.",

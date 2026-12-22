@@ -1,5 +1,12 @@
 // Norsk bokmål (nb). Oversatt fra tools/texter.json.
 export default {
+  "Event: Destination of the week! Send {0} flights to {1} in 3 days and win the Sunset colour.": "Hendelse: Ukens reisemål! Send {0} flyturer til {1} på 3 dager og vinn fargen Solnedgang.",
+  "{0}/{1} flights there · prize: Sunset colour · {2} left": "{0}/{1} flyturer dit · premie: fargen Solnedgang · {2} igjen",
+  "Done! Prize: the Sunset colour.": "Klart! Premie: fargen Solnedgang.",
+  "Event: 3 days to {0}": "Hendelse: 3 dager til {0}",
+  "Event complete! Your planes now fly in the Sunset colour.": "Hendelsen er klar! Flyene dine flyr nå i fargen Solnedgang.",
+  "Event prize": "Hendelsespremie",
+  "Sunset": "Solnedgang",
   "A VIP with a golden suitcase! Check them in within 25 s (tap the desk) for 5× the ticket.": "En VIP med gullkoffert! Sjekk inn innen 25 s (trykk på skranken), så betaler hen 5 ganger billetten.",
   "It is raining! The planes fly 10% slower for a while.": "Det regner! Flyene flyr 10 % saktere en stund.",
   "It is snowing! The planes fly 10% slower for a while.": "Det snør! Flyene flyr 10 % saktere en stund.",

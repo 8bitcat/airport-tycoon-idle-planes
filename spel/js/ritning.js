@@ -13,7 +13,7 @@ export const F = {
   vagg: [0xfff4e4, 0xeedcc4, 0xd2bc9c, 0xa88e6c],
 };
 const VIT = PAL.vitt, GUL = PAL.gul, ROD = PAL.rod, TRA = PAL.tra, STEN = PAL.sten, GRAS = PAL.gras, LILA = PAL.lila;
-export const FARGER = { bla: F.bla.slice(1, 4), rod: [ROD[0], ROD[1], ROD[2]], gron: [F.gron[0], F.gron[1], F.gron[3]], lila: [LILA[0], LILA[1], LILA[2]], guld: [GUL[0], GUL[1], GUL[2]] };
+export const FARGER = { bla: F.bla.slice(1, 4), rod: [ROD[0], ROD[1], ROD[2]], gron: [F.gron[0], F.gron[1], F.gron[3]], lila: [LILA[0], LILA[1], LILA[2]], guld: [GUL[0], GUL[1], GUL[2]], sol: [0xffb070, 0xf07850, 0xc8503e] };
 
 const CACHE = new Map();
 function bild(nyckel, w, h, fn, kontur = true){

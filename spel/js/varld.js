@@ -64,6 +64,14 @@ export const pyntBonus = () => S.pynt.reduce((a, p) => a + (p ? D.PYNTDATA[p].bo
 export const forstaKlass = () => !!(S.ager.forstaklass || S.ager.helabolaget);
 export const nattflyg = () => !!(S.ager.nattflyg || S.ager.helabolaget);
 export const turbo = () => S.turbo > NU();
+// Händelsen Veckans resmål (s6): måndag–onsdag, skicka HANDELSE_MAL flyg till veckans resmål och vinn färgen Solnedgång
+export function handelse(){
+  if(!S.guide.klar || !S.rutter.length) return null;
+  const dag = Math.floor(NU() / 864e5 + 3) % 7; if(dag > 2) return null;
+  const v = veckaNr(); if(!S.ev || S.ev.v !== v) S.ev = { v, n: 0, klar: false, sagt: false };
+  const slut = (Math.floor(NU() / 864e5 + 3) - dag + 3 - 3) * 864e5;
+  return { rutt: veckansRutt(), n: S.ev.n, mal: D.HANDELSE_MAL, klar: S.ev.klar, kvar: (slut - NU()) / 1000 };
+}
 export const veckansRutt = () => { const o = S.rutter; return o.length ? o[veckaNr() % o.length] : null; };
 export function biljettMult(rutt){
   let m = 1 + D.RUTT_BONUS * S.rutter.length + pyntBonus() + 0.08 * S.pers.vardinnor + (harLounge() ? D.STATIONER.lounge.per * S.stn.lounge / 100 : 0);
@@ -413,6 +421,8 @@ function startaStart(p, bana){
   if(p.charter) m *= 4;
   tjana(m, p.x, p.y - 10); pa('intakt', { x: p.x, y: p.y - 10, m: Math.round(m) });
   if(p.charter){ S.biljetter += 15; V.flyt.push({ x: p.x + 10, y: p.y - 24, text: '+15', ikon: 'biljett', t: V.t }); }
+  const ev = handelse(); if(ev && !ev.klar && r === ev.rutt){ S.ev.n++; if(S.ev.n >= D.HANDELSE_MAL){ S.ev.klar = true;
+    if(!S.farger.includes('sol')){ S.farger.push('sol'); S.farg = 'sol'; } else S.biljetter += 50; pa('handelseKlar'); pa('stat', 'handelse_klar'); } }
   S.avg++; S.res += Math.round(fyllt); uppdragSteg('avg'); uppdragSteg('res', Math.round(fyllt));
   if(S.idag.d !== dagId()) S.idag = { d: dagId(), res: 0 }; S.idag.res += Math.round(fyllt);
   p.last = p.ombord; p.ombord = 0; p.vikter = 0; p.charter = false;
