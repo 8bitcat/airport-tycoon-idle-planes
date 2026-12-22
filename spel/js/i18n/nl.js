@@ -1,5 +1,7 @@
 // Nederlands (nl). Vertaald uit tools/texter.json.
 export default {
+  "Charter ×4": "Charter ×4",
+  "Drag out the queue · {0}": "Trek de rij uit · {0}",
   "Missions": "Missies",
   "Gull Island Airport": "Luchthaven Meeuweneiland",
   "Not enough coins yet.": "Nog niet genoeg munten.",

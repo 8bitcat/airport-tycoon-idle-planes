@@ -1,5 +1,7 @@
 // Bahasa Melayu (ms) – terjemahan daripada tools/texter.json
 export default {
+  "Charter ×4": "Carter ×4",
+  "Drag out the queue · {0}": "Tarik barisan · {0}",
   "Missions": "Misi",
   "Gull Island Airport": "Lapangan Terbang Pulau Camar",
   "Not enough coins yet.": "Syiling belum cukup.",

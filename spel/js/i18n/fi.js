@@ -1,5 +1,7 @@
 // Suomi (fi). Käännetty tiedostosta tools/texter.json.
 export default {
+  "Charter ×4": "Tilaus ×4",
+  "Drag out the queue · {0}": "Venytä jonoa · {0}",
   "Missions": "Tehtävät",
   "Gull Island Airport": "Lokkisaaren lentoasema",
   "Not enough coins yet.": "Kolikot eivät vielä riitä.",

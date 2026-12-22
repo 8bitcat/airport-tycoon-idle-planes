@@ -1,5 +1,7 @@
 // Bahasa Indonesia (id) – terjemahan dari tools/texter.json
 export default {
+  "Charter ×4": "Carter ×4",
+  "Drag out the queue · {0}": "Tarik antrean · {0}",
   "Missions": "Misi",
   "Gull Island Airport": "Bandara Pulau Camar",
   "Not enough coins yet.": "Koin belum cukup.",

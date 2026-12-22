@@ -128,7 +128,7 @@ function ritaKarta(){
   // pynten i loungen
   PYNT_PLATS.forEach(([x, y], i) => { const t = s.pynt[i];
     if(t){ const c = R.pynt(t, fi >> 2); L(y, () => ritK(c, x - (c.width >> 1), y - c.height + 2)); }
-    else if(s.guide.klar) L(y - 6, () => ritK(R.byggplats(14, 8), x - 7, y - 8, 0.7)); });
+    else if(s.guide.klar) L(y - 6, () => plus(sx(x), sy(y - 5))); });   // tom pyntplats: ett litet gräddvitt + (rapporten u2)
   // butikerna
   for(const [id, [x0, x1]] of Object.entries(R.BUTIK)){
     if(s.stn[id] > 0) L(198, () => ritK(R.butik(id, fi >> 3), x0, 172));
@@ -187,11 +187,30 @@ function ritaKarta(){
   }
   lista.sort((a, b) => a[0] - b[0]);
   for(const [, fn] of lista) fn();
+  // skylten vid köns slut (rapporten u2): de första gångerna och när kön har varit full
+  const pk = W.prisKo();
+  if(s.kontroller > 0 && s.guide.klar && !T.koLage && pk != null && (s.ko.length <= W.KO_START.length + 2 || V.t - V.koFullT < 20)){
+    const [c, r] = s.ko[s.ko.length - 1];
+    skylt(tr(['Drag out the queue · {0}', 'Dra ut kön · {0}'], fmt(pk)), sx(R.KO.x0 + c * R.KO.r + R.KO.r / 2), sy(R.KO.y0 + r * R.KO.r) - 4, '#fff8ec', 'mynt');
+  }
   // planen i luften, molnen och flytande siffror
   for(const p of iLuften) ritaPlan(p);
   for(const [i, m] of T.moln.entries()){ m[0] -= 0.12 * (i + 1); if(m[0] < -40) m[0] = 200; ritK(R.moln(i), m[0], m[1], 0.85); }
   for(const f of V.flyt){ const a = 1 - (V.t - f.t) / 1.5, x = sx(f.x), y = sy(f.y) - (V.t - f.t) * 30;
     g.globalAlpha = Math.max(0, a); if(f.ikon) rit(R.ikon(f.ikon), x - 34, y - 16); txt(f.text, x, y, { size: 15, bold: true, farg: '#fff0a0', kant: INK }); g.globalAlpha = 1; }
+}
+// En liten skylt med pil nedåt mot (cx, y): text, bakgrund, valfri ikon (skärmpunkter)
+function skylt(text, cx, y, bg, ikon){
+  const tw = textBredd(text, 12, true), iw = ikon ? 20 : 0, w = jamn(tw + 14 + iw), h = 22, x = jamn(cx - w / 2), y0 = jamn(y - h - 6);
+  g.fillStyle = '#2a1c1e'; g.fillRect(x, y0, w, h); g.fillRect(jamn(cx) - 6, y0 + h, 12, 2); g.fillRect(jamn(cx) - 4, y0 + h + 2, 8, 2); g.fillRect(jamn(cx) - 2, y0 + h + 4, 4, 2);
+  g.fillStyle = bg; g.fillRect(x + 2, y0 + 2, w - 4, h - 4); g.fillRect(jamn(cx) - 4, y0 + h - 2, 8, 2); g.fillRect(jamn(cx) - 2, y0 + h, 4, 2);
+  if(ikon){ g.save(); g.translate(x + 4, y0 + 3); g.scale(0.5, 0.5); rit(R.ikon(ikon), 0, 0); g.restore(); }
+  txt(text, x + 7 + iw, y0 + h / 2, { size: 12, bold: true, farg: INK });
+}
+function plus(cx, cy){
+  cx = jamn(cx); cy = jamn(cy);
+  g.fillStyle = 'rgba(42,28,30,.45)'; g.fillRect(cx - 8, cy - 4, 16, 8); g.fillRect(cx - 4, cy - 8, 8, 16);
+  g.fillStyle = '#fff8ec'; g.fillRect(cx - 6, cy - 2, 12, 4); g.fillRect(cx - 2, cy - 6, 4, 12);
 }
 function ritaPlan(p){
   const s = S(), c = R.plan(p.klass, p.dir, p.extra ? 'rod' : s.farg, T.fi >> 1);
@@ -206,7 +225,7 @@ function ritaPlan(p){
     if(s.pers.markpersonal === 0 || !s.guide.klar){ const b = Math.abs(Math.sin(T.t * 5)) * 6; rit(R.ikon('tanka'), sx(R.gateX(p.g)) - 16, y - 36 - b); }
     else ritK(figur(W.LOOK.mark, 2, 'vinka', T.fi >> 3), R.gateX(p.g) + 14, K.STAND - 6);
   }
-  if(p.charter && p.z < 1) rit(R.ikon('charter'), sx(cx) - 16, sy(cy - 22));
+  if(p.charter && p.z < 1) skylt(tr(['Charter ×4', 'Charter ×4']), sx(cx), sy(cy - 16), '#ffd24a');   // en skylt, inte en ikon som ser ut som ett plan till (u2)
 }
 // tryckytor på kartan (läggs innan HUD så att HUD vinner)
 function kartYtor(){
@@ -219,9 +238,8 @@ function kartYtor(){
     if(s.stn.bagage > 0 || s.niva >= D.STATIONER.bagage.niva) Z(R.BAND.x0 - 2, R.BAND.y - 6, 192 - R.BAND.x0 + 2, 12, () => oppna('station', { id: 'bagage' }), 'band');
     for(let i = s.diskar; i < Math.min(4, s.diskar + 1); i++) if(D.DISKAR[i] && s.niva >= D.DISKAR[i].niva) Z(R.diskX(i) - 11, DISK_Y - 2, 22, 16, () => oppna('bygg'), 'byggdisk');
     for(const [id, [x0, x1]] of Object.entries(R.BUTIK)) if(s.stn[id] > 0 || s.niva >= D.STATIONER[id].niva) Z(x0, 172, x1 - x0, 26, () => oppna('station', { id }), 'butik' + id);
-    PYNT_PLATS.forEach(([x, y], i) => Z(x - 12, y - 18, 24, 20, () => oppna('pynt', { plats: i }), 'pynt' + i));
+    PYNT_PLATS.forEach(([x, y], i) => Z(x - 7, y - 10, 14, 20, () => oppna('pynt', { plats: i }), 'pynt' + i));   // mellan gatediskarna, inte under dem
     for(let i = 0; i < s.gater; i++) Z(R.gateX(i) - 9, K.LO, 18, 18, () => oppna('gate', { g: i }), 'gatedisk' + i);
-    Z(146, -4, 30, 46, () => oppna('uppdrag'), 'torn');
   }
   for(let i = 0; i < s.gater; i++) Z(R.gateX(i) - 16, K.TAXI + 6, 32, K.V1 - K.TAXI - 6, () => { if(!W.tanka(i) && s.guide.klar) oppna('gate', { g: i }); }, 'plan' + i);
 }

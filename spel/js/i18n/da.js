@@ -1,5 +1,7 @@
 // Dansk (da). Oversat fra tools/texter.json.
 export default {
+  "Charter ×4": "Charter ×4",
+  "Drag out the queue · {0}": "Træk køen ud · {0}",
   "Missions": "Opgaver",
   "Gull Island Airport": "Mågeøens Lufthavn",
   "Not enough coins yet.": "Ikke nok mønter endnu.",

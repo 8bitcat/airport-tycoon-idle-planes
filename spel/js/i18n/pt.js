@@ -1,5 +1,7 @@
 // Português (Brasil) – tradução de tools/texter.json (chave = texto em inglês).
 export default {
+  "Charter ×4": "Fretado ×4",
+  "Drag out the queue · {0}": "Estica a fila · {0}",
   "Missions": "Missões",
   "Gull Island Airport": "Aeroporto Ilha das Gaivotas",
   "Not enough coins yet.": "Faltam moedas.",

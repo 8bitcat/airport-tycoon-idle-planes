@@ -1,5 +1,7 @@
 // Norsk bokmål (nb). Oversatt fra tools/texter.json.
 export default {
+  "Charter ×4": "Charter ×4",
+  "Drag out the queue · {0}": "Dra ut køen · {0}",
   "Missions": "Oppdrag",
   "Gull Island Airport": "Måkeøya lufthavn",
   "Not enough coins yet.": "Ikke nok mynter ennå.",

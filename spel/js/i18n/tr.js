@@ -1,5 +1,7 @@
 // Türkçe (tr) – tools/texter.json'dan çeviri
 export default {
+  "Charter ×4": "Çarter ×4",
+  "Drag out the queue · {0}": "Kuyruğu uzat · {0}",
   "Missions": "Görevler",
   "Gull Island Airport": "Martı Adası Havalimanı",
   "Not enough coins yet.": "Henüz yeterli altın yok.",

@@ -1,5 +1,7 @@
 // Deutsch – Übersetzung von tools/texter.json (Schlüssel = englischer Text).
 export default {
+  "Charter ×4": "Charter ×4",
+  "Drag out the queue · {0}": "Schlange ziehen · {0}",
   "Missions": "Aufträge",
   "Gull Island Airport": "Flughafen Möweninsel",
   "Not enough coins yet.": "Noch nicht genug Münzen.",

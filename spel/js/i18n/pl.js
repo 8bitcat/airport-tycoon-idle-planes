@@ -1,5 +1,7 @@
 // Polski (pl) – tłumaczenie z tools/texter.json
 export default {
+  "Charter ×4": "Czarter ×4",
+  "Drag out the queue · {0}": "Wydłuż kolejkę · {0}",
   "Missions": "Misje",
   "Gull Island Airport": "Lotnisko Mewia Wyspa",
   "Not enough coins yet.": "Za mało monet.",
