@@ -45,7 +45,7 @@ export function nollstall(){ S = ny(); spara(); }
 
 // ================= körtid =================
 export const V = { t: 0, folk: [], plan: [], bilar: [], koIn: [], koKon: [], disk: [], kon: [], extra: null,
-  bana: { A: null, B: null }, vaskor: [], vagn: { x: VAGN.hem, dir: 2, lage: 'hemma', last: [], gater: [], t: 0 }, koFullT: -99, spawnT: 1.2, flyt: [], tjanatMin: [], lastTakt: 0, startTid: NU(), sparT: 0, nyLayout: 0, guideFolk: 0 };
+  bana: { A: null, B: null }, vaskor: [], vagn: { x: VAGN.hem, dir: 2, lage: 'hemma', last: [], gater: [], t: 0 }, koFullT: -99, koVant: [], spawnT: 1.2, flyt: [], tjanatMin: [], lastTakt: 0, startTid: NU(), sparT: 0, nyLayout: 0, guideFolk: 0 };
 let nid = 1;
 
 // ================= uträkningar =================
@@ -187,6 +187,14 @@ function stigAv(bil){
 }
 function stallIKo(f){ V.koIn.push(f.id); f.lage = 'koIn'; ordnaKoIn(); }
 function ordnaKoIn(){ V.koIn.forEach((id, i) => { const f = fig(id); if(f){ const [x, y] = koInPos(i); f.mal = [[x, y]]; } }); }
+// de som inte får plats i säkerhetskön står i rad efter köns slut (rapporten u5/a4), inte i en klunga vid diskarna
+export function koVantPos(k){
+  const ko = S.ko, [lx, ly] = koMitt(ko[ko.length - 1]), [px, py] = ko.length > 1 ? koMitt(ko[ko.length - 2]) : [lx, ly - 12];
+  let dx = Math.sign(lx - px), dy = Math.sign(ly - py), x = lx + dx * (9 + 6 * k), y = ly + dy * (9 + 6 * k);
+  if(x < 6 || x > 186){ x = Math.max(6, Math.min(186, x)); y = ly + 9 + 6 * k; }
+  return [x, Math.min(300, y)];
+}
+function ordnaKoVant(){ V.koVant = V.koVant.filter(id => { const f = fig(id); return f && f.lage === 'vantarKo'; }); V.koVant.forEach((id, k) => { const f = fig(id); const [x, y] = koVantPos(k); f.mal = [[x, y]]; }); }
 function ordnaKoKon(){ V.koKon.forEach((id, i) => { const f = fig(id); if(f){ const [x, y, d] = koPlats(i); f.mal = [[x, y]]; f.kodir = d; } }); }
 const framme = (f) => !f.mal.length;
 // incheckningen sköts av personalen vid varje disk; resenärerna ställer sig själva. av = 'du' skyndar på dem som står vid diskarna
@@ -216,7 +224,7 @@ function incheckad(f, i){
   if(!S.forsta.incheck){ S.forsta.incheck = 1; pa('stat', 'forsta_incheckning'); }
   if(S.kontroller <= 0){ V.disk[i] = null; f.disk = null; f.lage = 'tillLounge'; f.mal = [[96, 214], [96, 186]]; return; }
   if(kanKo()){ V.disk[i] = null; tillKoKon(f); }
-  else { f.lage = 'vantarKo'; f.dir = 2; if(V.t - V.koFullT > 25){ V.koFullT = V.t; pa('koFull'); } }
+  else { f.lage = 'vantarKo'; f.dir = 2; V.koVant.push(f.id); ordnaKoVant(); if(V.t - V.koFullT > 25){ V.koFullT = V.t; pa('koFull'); } }
 }
 function tillKoKon(f){ f.disk = null; V.koKon.push(f.id); f.lage = 'koKon'; ordnaKoKon(); }
 export function skanna(av = 'du'){
@@ -490,7 +498,7 @@ export function uppdatera(dt){
     const d = V.disk[i];
     if(d?.fig){ const f = fig(d.fig); if(!f){ V.disk[i] = null; continue; }
       if(f.lage === 'vidDisk'){ d.tid -= dt; if(d.tid <= 0) incheckad(f, i); }
-      else if(f.lage === 'vantarKo'){ if(S.kontroller <= 0 || kanKo()){ V.disk[i] = null; if(S.kontroller <= 0){ f.disk = null; f.lage = 'tillLounge'; f.mal = [[96, 214], [96, 186]]; } else tillKoKon(f); } } }
+      else if(f.lage === 'vantarKo'){ if(S.kontroller <= 0 || kanKo()){ V.disk[i] = null; V.koVant = V.koVant.filter(x => x !== f.id); ordnaKoVant(); if(S.kontroller <= 0){ f.disk = null; f.lage = 'tillLounge'; f.mal = [[96, 214], [96, 186]]; } else tillKoKon(f); } } }
   }
   for(let i = 0; i < S.diskar; i++){ if(!V.disk[i]?.fig){ if(!checkaIn('personal')) break; } }
   // säkerhetskontrollen

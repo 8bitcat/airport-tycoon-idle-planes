@@ -96,7 +96,7 @@ W.nar((n, d) => {
   else if(n === 'saknar'){ if(d === 'biljetter'){ toast(tr(['Not enough tickets.', 'Inte tillräckligt med biljetter.']), 'biljett'); oppna('butik', null, 'biljetter'); } else { spela('oj'); toast(ingaMynt(), 'mynt'); } }
   else if(n === 'byggt'){ spela('bygg'); konfetti(24);
     if(d === 'kontroll' && S().kontroller === 1 && S().guide.klar){ startaKoLage(); toast(tr(['The security queue has room for 4. Drag from its end to build it out!', 'Säkerhetskön har plats för 4. Dra från slutet för att bygga ut den!']), 'skanner'); } }
-  else if(n === 'koFull'){ if(!T.koLage) toast(tr(['The security queue is full! Tap the queue and drag it longer.', 'Säkerhetskön är full! Tryck på kön och dra ut den.']), 'skanner'); }
+  else if(n === 'koFull'){ if(!T.koLage && S().guide.klar) T.koLapp = true; }   // lappen sitter vid kön tills spelaren tryckt (u5)
   else if(n === 'anstallt'){ spela('kop'); }
   else if(n === 'rutt'){ spela('fanfar'); konfetti(60); toast(tr(['New route: {0}! All tickets pay more now.', 'Ny rutt: {0}! Alla biljetter ger mer nu.'], tr(d.namn)), 'karta'); rate.gladStund('rutt', W.speldagar()); }
 });
@@ -189,9 +189,12 @@ function ritaKarta(){
   for(const [, fn] of lista) fn();
   // skylten vid köns slut (rapporten u2): de första gångerna och när kön har varit full
   const pk = W.prisKo();
-  if(s.kontroller > 0 && s.guide.klar && !T.koLage && pk != null && (s.ko.length <= W.KO_START.length + 2 || V.t - V.koFullT < 20)){
+  if(s.kontroller > 0 && s.guide.klar && !T.koLage && pk != null && (T.koLapp || s.ko.length <= W.KO_START.length + 2 || V.t - V.koFullT < 20)){
     const [c, r] = s.ko[s.ko.length - 1];
-    skylt(tr(['Drag out the queue · {0}', 'Dra ut kön · {0}'], fmt(pk)), sx(R.KO.x0 + c * R.KO.r + R.KO.r / 2), sy(R.KO.y0 + r * R.KO.r) - 4, '#fff8ec', 'mynt');
+    T.koTurbo = null;
+    const ex = sx(R.KO.x0 + c * R.KO.r + R.KO.r / 2), ey = sy(R.KO.y0 + r * R.KO.r) - 4;
+    if(T.koLapp && !W.turbo()) T.koTurbo = skylt(tr(['Rush hour · {0}', 'Rusningstid · {0}'], 30), ex, ey - 30, '#9cc8f0', 'turbo', 'biljett');   // ⚡ när det är trångt (u5/p4)
+    skylt(T.koLapp ? tr(['Queue full! Drag it out · {0}', 'Kön är full! Dra ut den · {0}'], fmt(pk)) : tr(['Drag out the queue · {0}', 'Dra ut kön · {0}'], fmt(pk)), sx(R.KO.x0 + c * R.KO.r + R.KO.r / 2), sy(R.KO.y0 + r * R.KO.r) - 4, '#fff8ec', 'mynt');
   }
   // planen i luften, molnen och flytande siffror
   for(const p of iLuften) ritaPlan(p);
@@ -199,13 +202,16 @@ function ritaKarta(){
   for(const f of V.flyt){ const a = 1 - (V.t - f.t) / 1.5, x = sx(f.x), y = sy(f.y) - (V.t - f.t) * 30;
     g.globalAlpha = Math.max(0, a); if(f.ikon) rit(R.ikon(f.ikon), x - 34, y - 16); txt(f.text, x, y, { size: 15, bold: true, farg: '#fff0a0', kant: INK }); g.globalAlpha = 1; }
 }
+function startaTurbo(plats){ const s = S(); s.turbo = Math.max(NU(), s.turbo) + 600000; spela('kop'); h('turbo', { plats }); }
 // En liten skylt med pil nedåt mot (cx, y): text, bakgrund, valfri ikon (skärmpunkter)
-function skylt(text, cx, y, bg, ikon){
-  const tw = textBredd(text, 12, true), iw = ikon ? 20 : 0, w = jamn(tw + 14 + iw), h = 22, x = jamn(cx - w / 2), y0 = jamn(y - h - 6);
+function skylt(text, cx, y, bg, ikon, ikon2){
+  const tw = textBredd(text, 12, true), iw = ikon ? 20 : 0, i2 = ikon2 ? 18 : 0, w = jamn(tw + 14 + iw + i2), h = 22, x = jamn(Math.max(4, Math.min(Wd - 4 - (tw + 14 + iw + i2), cx - w / 2))), y0 = jamn(y - h - 6);
   g.fillStyle = '#2a1c1e'; g.fillRect(x, y0, w, h); g.fillRect(jamn(cx) - 6, y0 + h, 12, 2); g.fillRect(jamn(cx) - 4, y0 + h + 2, 8, 2); g.fillRect(jamn(cx) - 2, y0 + h + 4, 4, 2);
   g.fillStyle = bg; g.fillRect(x + 2, y0 + 2, w - 4, h - 4); g.fillRect(jamn(cx) - 4, y0 + h - 2, 8, 2); g.fillRect(jamn(cx) - 2, y0 + h, 4, 2);
   if(ikon){ g.save(); g.translate(x + 4, y0 + 3); g.scale(0.5, 0.5); rit(R.ikon(ikon), 0, 0); g.restore(); }
   txt(text, x + 7 + iw, y0 + h / 2, { size: 12, bold: true, farg: INK });
+  if(ikon2){ g.save(); g.translate(x + w - 20, y0 + 3); g.scale(0.5, 0.5); rit(R.ikon(ikon2), 0, 0); g.restore(); }
+  return { x, y: y0, w, h: h + 6 };
 }
 function plus(cx, cy){
   cx = jamn(cx); cy = jamn(cy);
@@ -242,12 +248,16 @@ function kartYtor(){
     for(let i = 0; i < s.gater; i++) Z(R.gateX(i) - 9, K.LO, 18, 18, () => oppna('gate', { g: i }), 'gatedisk' + i);
   }
   for(let i = 0; i < s.gater; i++) Z(R.gateX(i) - 16, K.TAXI + 6, 32, K.V1 - K.TAXI - 6, () => { if(!W.tanka(i) && s.guide.klar) oppna('gate', { g: i }); }, 'plan' + i);
+  const kt = T.koTurbo; if(kt) yta(kt.x - 4, kt.y - 6, kt.w + 8, kt.h + 8, () => {
+    if(s.biljetter < 30){ spela('oj'); toast(tr(['Not enough tickets.', 'Inte tillräckligt med biljetter.']), 'biljett'); oppna('butik', null, 'biljetter'); return; }
+    s.biljetter -= 30; startaTurbo('ko'); T.koLapp = false; T.koTurbo = null; W.spara(); toast(tr(['Rush hour! Double income for 10 minutes.', 'Rusningstid! Dubbla intäkter i 10 minuter.']), 'turbo'); }, 'koturbo');
 }
 
 const vidDisken = (i) => { const d = V.disk[i], f = d?.fig && V.folk.find(x => x.id === d.fig); return !!f && f.lage === 'vidDisk'; };
 
 // ================= säkerhetskön: spelaren drar den längre =================
 function startaKoLage(){
+  T.koLapp = false;
   const s = S(); if(s.kontroller <= 0) return;
   stang(); T.koLage = true;
   const mitt = R.KO.y0 + R.KO.rad * R.KO.r / 2, synligt = (VY1 - VY0) / 2;
@@ -587,7 +597,7 @@ function mButik(){
     rader.push((x, y, w) => txtBryt(tr(['One-time purchases, no subscriptions and no ads. Purchases follow your Apple account.', 'Engångsköp, inga prenumerationer och ingen reklam. Köpen följer ditt Apple-konto.']), x + 4, y + 10, w - 8, { size: 12, farg: INK2 }));
   } else if(T.mflik === 'biljetter'){
     rader.push(iapRad('biljettficka')); rader.push(iapRad('biljettbunt'));
-    rader.push(biljettVara('turbo', tr(['Rush hour', 'Rusningstid']), tr(['Double income and faster planes for 10 minutes.', 'Dubbla intäkter och snabbare plan i 10 minuter.']), 30, () => { s.turbo = Math.max(NU(), s.turbo) + 600000; spela('kop'); h('turbo'); }, 'turbo'));
+    rader.push(biljettVara('turbo', tr(['Rush hour', 'Rusningstid']), tr(['Double income and faster planes for 10 minutes.', 'Dubbla intäkter och snabbare plan i 10 minuter.']), 30, () => startaTurbo('butik'), 'turbo'));
     const myntFor = Math.max(500, Math.round((s.takt || 40) * 30));
     rader.push(biljettVara('mynt', tr(['{0} coins', '{0} mynt'], fmt(myntFor)), tr(['About half an hour of income.', 'Ungefär en halvtimmes intäkter.']), 50, () => { s.mynt += myntFor; spela('kassa'); h('vaxla'); }, 'vaxla'));
   } else {

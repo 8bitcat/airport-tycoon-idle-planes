@@ -1,5 +1,8 @@
 // Nederlands (nl). Vertaald uit tools/texter.json.
 export default {
+  "Rush hour! Double income for 10 minutes.": "Spitsuur! Dubbele inkomsten voor 10 minuten.",
+  "Queue full! Drag it out · {0}": "Rij vol! Trek hem langer · {0}",
+  "Rush hour · {0}": "Spitsuur · {0}",
   "About +{0} coins/min for you.": "Ongeveer +{0} munten/min voor jou.",
   "Coming at levels {0}–{1} ({2})": "Komt op level {0}–{1} ({2})",
   "Coming at level {0} ({1})": "Komt op level {0} ({1})",
@@ -260,7 +263,6 @@ export default {
   "New routes are waiting on the world map. Where will {0} fly next?": "Nieuwe routes wachten op de wereldkaart. Waar vliegt {0} nu heen?",
   "Build a tiny grass strip into a world airport with me in Airport Tycoon: Idle Planes!": "Maak samen met mij van een grasbaantje een wereldluchthaven in Airport Tycoon: Idle Planes!",
   "The security queue has room for 4. Drag from its end to build it out!": "De rij bij de beveiliging heeft plek voor 4. Sleep vanaf het eind om hem langer te maken!",
-  "The security queue is full! Tap the queue and drag it longer.": "De rij bij de beveiliging is vol! Tik op de rij en sleep hem langer.",
   "Drag from the end of the queue to make it longer.": "Sleep vanaf het eind van de rij om hem langer te maken.",
   "Next square: {0} coins": "Volgend vak: {0} munten",
   "The queue is as long as it gets.": "Langer kan de rij niet.",

@@ -1,5 +1,8 @@
 // Français – traduction de tools/texter.json (clé = texte anglais).
 export default {
+  "Rush hour! Double income for 10 minutes.": "Heure de pointe ! Revenus doublés pendant 10 minutes.",
+  "Queue full! Drag it out · {0}": "File pleine ! Allonge-la · {0}",
+  "Rush hour · {0}": "Heure de pointe · {0}",
   "About +{0} coins/min for you.": "Environ +{0} pièces/min pour toi.",
   "Coming at levels {0}–{1} ({2})": "Arrive aux niveaux {0}–{1} ({2})",
   "Coming at level {0} ({1})": "Arrive au niveau {0} ({1})",
@@ -260,7 +263,6 @@ export default {
   "New routes are waiting on the world map. Where will {0} fly next?": "De nouvelles lignes t’attendent sur la carte du monde. Où ira-t-on depuis l’{0} ?",
   "Build a tiny grass strip into a world airport with me in Airport Tycoon: Idle Planes!": "Transforme une petite piste en herbe en aéroport mondial avec moi dans Airport Tycoon: Idle Planes !",
   "The security queue has room for 4. Drag from its end to build it out!": "La file de sécurité a de la place pour 4. Fais glisser depuis son bout pour l'agrandir !",
-  "The security queue is full! Tap the queue and drag it longer.": "La file de sécurité est pleine ! Touche la file et allonge-la en glissant.",
   "Drag from the end of the queue to make it longer.": "Fais glisser depuis le bout de la file pour l'allonger.",
   "Next square: {0} coins": "Case suivante : {0} pièces",
   "The queue is as long as it gets.": "La file est au maximum.",

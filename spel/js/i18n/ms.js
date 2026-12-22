@@ -1,5 +1,8 @@
 // Bahasa Melayu (ms) – terjemahan daripada tools/texter.json
 export default {
+  "Rush hour! Double income for 10 minutes.": "Waktu puncak! Pendapatan berganda selama 10 minit.",
+  "Queue full! Drag it out · {0}": "Barisan penuh! Tarik lebih panjang · {0}",
+  "Rush hour · {0}": "Waktu puncak · {0}",
   "About +{0} coins/min for you.": "Kira-kira +{0} syiling/min untuk anda.",
   "Coming at levels {0}–{1} ({2})": "Datang pada tahap {0}–{1} ({2})",
   "Coming at level {0} ({1})": "Datang pada tahap {0} ({1})",
@@ -260,7 +263,6 @@ export default {
   "New routes are waiting on the world map. Where will {0} fly next?": "Laluan baharu menanti di peta dunia. Ke mana {0} terbang seterusnya?",
   "Build a tiny grass strip into a world airport with me in Airport Tycoon: Idle Planes!": "Bina landasan rumput kecil menjadi lapangan terbang dunia bersama saya dalam Airport Tycoon: Idle Planes!",
   "The security queue has room for 4. Drag from its end to build it out!": "Barisan keselamatan muat 4 orang. Seret dari hujungnya untuk membesarkannya!",
-  "The security queue is full! Tap the queue and drag it longer.": "Barisan keselamatan penuh! Ketik barisan dan seret supaya lebih panjang.",
   "Drag from the end of the queue to make it longer.": "Seret dari hujung barisan untuk memanjangkannya.",
   "Next square: {0} coins": "Petak seterusnya: {0} syiling",
   "The queue is as long as it gets.": "Barisan sudah sepanjang yang boleh.",

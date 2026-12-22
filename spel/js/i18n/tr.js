@@ -1,5 +1,8 @@
 // Türkçe (tr) – tools/texter.json'dan çeviri
 export default {
+  "Rush hour! Double income for 10 minutes.": "Yoğun saat! 10 dakika boyunca çift gelir.",
+  "Queue full! Drag it out · {0}": "Kuyruk dolu! Uzat · {0}",
+  "Rush hour · {0}": "Yoğun saat · {0}",
   "About +{0} coins/min for you.": "Senin için yaklaşık +{0} altın/dk.",
   "Coming at levels {0}–{1} ({2})": "Seviye {0}–{1} arası geliyor ({2})",
   "Coming at level {0} ({1})": "Seviye {0}'da geliyor ({1})",
@@ -260,7 +263,6 @@ export default {
   "New routes are waiting on the world map. Where will {0} fly next?": "Dünya haritasında yeni rotalar bekliyor. {0} bundan sonra nereye uçacak?",
   "Build a tiny grass strip into a world airport with me in Airport Tycoon: Idle Planes!": "Airport Tycoon: Idle Planes'te benimle küçük bir çim pisti dünya havalimanına dönüştür!",
   "The security queue has room for 4. Drag from its end to build it out!": "Güvenlik kuyruğunda 4 kişilik yer var. Büyütmek için ucundan sürükle!",
-  "The security queue is full! Tap the queue and drag it longer.": "Güvenlik kuyruğu dolu! Kuyruğa dokun ve onu uzat.",
   "Drag from the end of the queue to make it longer.": "Uzatmak için kuyruğun ucundan sürükle.",
   "Next square: {0} coins": "Sonraki kare: {0} altın",
   "The queue is as long as it gets.": "Kuyruk daha fazla uzayamaz.",

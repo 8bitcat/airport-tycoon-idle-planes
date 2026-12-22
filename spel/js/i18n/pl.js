@@ -1,5 +1,8 @@
 // Polski (pl) – tłumaczenie z tools/texter.json
 export default {
+  "Rush hour! Double income for 10 minutes.": "Godzina szczytu! Podwójne zyski przez 10 minut.",
+  "Queue full! Drag it out · {0}": "Kolejka pełna! Wydłuż ją · {0}",
+  "Rush hour · {0}": "Godzina szczytu · {0}",
   "About +{0} coins/min for you.": "Około +{0} monet/min dla ciebie.",
   "Coming at levels {0}–{1} ({2})": "Od poziomów {0}–{1} ({2})",
   "Coming at level {0} ({1})": "Od poziomu {0} ({1})",
@@ -260,7 +263,6 @@ export default {
   "New routes are waiting on the world map. Where will {0} fly next?": "Nowe trasy czekają na mapie świata. {0}: dokąd teraz polecisz?",
   "Build a tiny grass strip into a world airport with me in Airport Tycoon: Idle Planes!": "Zbuduj ze mną światowe lotnisko z małego trawiastego pasa w Airport Tycoon: Idle Planes!",
   "The security queue has room for 4. Drag from its end to build it out!": "Kolejka do kontroli ma miejsce dla 4 osób. Przeciągnij od jej końca, by ją rozbudować!",
-  "The security queue is full! Tap the queue and drag it longer.": "Kolejka do kontroli jest pełna! Dotknij kolejki i przeciągnij ją dalej.",
   "Drag from the end of the queue to make it longer.": "Przeciągnij od końca kolejki, by ją wydłużyć.",
   "Next square: {0} coins": "Następne pole: {0} monet",
   "The queue is as long as it gets.": "Kolejka nie może być dłuższa.",

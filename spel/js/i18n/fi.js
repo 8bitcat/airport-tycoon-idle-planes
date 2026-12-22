@@ -1,5 +1,8 @@
 // Suomi (fi). Käännetty tiedostosta tools/texter.json.
 export default {
+  "Rush hour! Double income for 10 minutes.": "Ruuhka! Tuplatulot 10 minuutin ajan.",
+  "Queue full! Drag it out · {0}": "Jono on täynnä! Venytä sitä · {0}",
+  "Rush hour · {0}": "Ruuhka · {0}",
   "About +{0} coins/min for you.": "Noin +{0} kolikkoa/min sinulle.",
   "Coming at levels {0}–{1} ({2})": "Tulossa tasoilla {0}–{1} ({2})",
   "Coming at level {0} ({1})": "Tulossa tasolla {0} ({1})",
@@ -260,7 +263,6 @@ export default {
   "New routes are waiting on the world map. Where will {0} fly next?": "Uusia reittejä odottaa maailmankartalla. Minne {0} lentää seuraavaksi?",
   "Build a tiny grass strip into a world airport with me in Airport Tycoon: Idle Planes!": "Rakenna kanssani pienestä nurmikentästä maailmanlentoasema pelissä Airport Tycoon: Idle Planes!",
   "The security queue has room for 4. Drag from its end to build it out!": "Turvatarkastuksen jonossa on tilaa neljälle. Vedä jonon päästä pidentääksesi sitä!",
-  "The security queue is full! Tap the queue and drag it longer.": "Turvatarkastuksen jono on täynnä! Napauta jonoa ja vedä sitä pidemmäksi.",
   "Drag from the end of the queue to make it longer.": "Vedä jonon päästä tehdäksesi siitä pidemmän.",
   "Next square: {0} coins": "Seuraava ruutu: {0} kolikkoa",
   "The queue is as long as it gets.": "Jono ei voi olla pidempi.",

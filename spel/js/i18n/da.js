@@ -1,5 +1,8 @@
 // Dansk (da). Oversat fra tools/texter.json.
 export default {
+  "Rush hour! Double income for 10 minutes.": "Myldretid! Dobbelt indtægt i 10 minutter.",
+  "Queue full! Drag it out · {0}": "Køen er fuld! Træk den ud · {0}",
+  "Rush hour · {0}": "Myldretid · {0}",
   "About +{0} coins/min for you.": "Cirka +{0} mønter/min til dig.",
   "Coming at levels {0}–{1} ({2})": "Kommer på niveau {0}–{1} ({2})",
   "Coming at level {0} ({1})": "Kommer på niveau {0} ({1})",
@@ -260,7 +263,6 @@ export default {
   "New routes are waiting on the world map. Where will {0} fly next?": "Nye ruter venter på verdenskortet. Hvor flyver {0} hen nu?",
   "Build a tiny grass strip into a world airport with me in Airport Tycoon: Idle Planes!": "Byg en lille græsbane om til en verdenslufthavn med mig i Airport Tycoon: Idle Planes!",
   "The security queue has room for 4. Drag from its end to build it out!": "Sikkerhedskøen har plads til 4. Træk fra enden for at bygge den ud!",
-  "The security queue is full! Tap the queue and drag it longer.": "Sikkerhedskøen er fuld! Tryk på køen og træk den længere.",
   "Drag from the end of the queue to make it longer.": "Træk fra køens ende for at gøre den længere.",
   "Next square: {0} coins": "Næste felt: {0} mønter",
   "The queue is as long as it gets.": "Køen er så lang, den kan blive.",
