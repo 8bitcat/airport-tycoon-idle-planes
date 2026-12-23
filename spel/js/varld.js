@@ -7,6 +7,7 @@ import { T as tr } from './i18n.js';
 import * as D from './data.js';
 import { KARTA as K, gateX, diskX, kontrollX, BUTIK, PLANMATT, BAND, UTLOPP, VAGN, KO, koMitt } from './ritning.js';
 import { NYCKEL } from './config.js';
+import * as B from './balans.js';
 import { nyheter } from './nytt.js';
 import { nyResenar, personal, GULDVASKA } from './folk.js';
 
@@ -27,14 +28,18 @@ function ny(){
     klass: [0], pynt: [null, null, null, null, null], rutter: [], farg: 'bla', farger: ['bla'], ager: {},
     avg: 0, res: 0, handla: 0, guide: { steg: 0, klar: false }, dag: { tagen: '', index: 0, svit: 0 },
     uppdrag: { dag: '', lista: [], bonus: false }, charter: '', sist: NU(), takt: 0, sessioner: 0, erbj: {}, turbo: 0,
-    dagar: [], forsta: {}, tx: [], notisFragad: false, idag: { d: '', res: 0 }, skapad: NU(), varldKlar: false, ko: [], fp: 0 };
+    dagar: [], forsta: {}, tx: [], notisFragad: false, idag: { d: '', res: 0 }, skapad: NU(), varldKlar: false, ko: [], fp: 0, bal: B.REGEL, kabin: [] };
 }
 export let S = ny();
+B.anvand(S.bal);
 export function ladda(){
   let s = null; try { s = JSON.parse(localStorage.getItem(LAGER) || 'null'); } catch { /* trasig */ }
   const forsta = !s;
   const bas = ny();
   S = Object.assign(bas, s || {});
+  if(s && !s.bal) S.bal = s.guide?.klar ? 1 : B.REGEL;   // den som redan spelade behåller sina priser, mål och bortapengar
+  if(!Array.isArray(S.kabin)) S.kabin = [];
+  B.anvand(S.bal);
   for(const k of ['stn', 'pers', 'guide', 'dag', 'uppdrag', 'idag', 'erbj', 'forsta', 'ager']) S[k] = Object.assign(ny()[k], S[k] || {});
   while(S.klass.length < S.gater) S.klass.push(0);
   if(!Array.isArray(S.ko)) S.ko = [];
@@ -46,13 +51,13 @@ export function ladda(){
 export const nastaFlygplats = () => !nyheter() ? null : D.FLYGPLATSER[(S.fp || 0) + 1] || null;
 export function flyttaFlygplats(){
   if(!S.varldKlar || !nastaFlygplats()) return false;
-  const behall = ['biljetter', 'ager', 'farger', 'farg', 'guide', 'dag', 'uppdrag', 'sessioner', 'dagar', 'forsta', 'tx', 'notisFragad', 'skapad', 'erbj', 'turbo', 'charter', 'ev', 'vk', 'modell'];
+  const behall = ['biljetter', 'ager', 'farger', 'farg', 'guide', 'dag', 'uppdrag', 'sessioner', 'dagar', 'forsta', 'tx', 'notisFragad', 'skapad', 'erbj', 'turbo', 'charter', 'ev', 'vk', 'modell', 'bal'];
   const n = ny(); for(const k of behall) n[k] = S[k]; n.fp = (S.fp || 0) + 1; n.mynt = 200;
   if(n.ager.startpaket) n.klass = [0];
   S = n; spara(); pa('stat', 'ny_flygplats'); return true;
 }
 export function spara(){ S.sist = NU(); try { localStorage.setItem(LAGER, JSON.stringify(S)); } catch { /* fullt */ } }
-export function nollstall(){ S = ny(); spara(); }
+export function nollstall(){ S = ny(); B.anvand(S.bal); spara(); }
 
 // ================= körtid =================
 export const V = { t: 0, folk: [], plan: [], bilar: [], koIn: [], koKon: [], disk: [], kon: [], extra: null,
@@ -97,6 +102,10 @@ export function vader(){
   if(r < 0.22) return fp === 'sno' ? 'sno' : 'regn';
   return 'klart';
 }
+// Finare stolar vid gaten: varje steg höjer biljettpriset för gatens plan, och ett större plan ger plats för fler steg
+export const kabinMult = (g) => 1 + B.KABIN.bonus * (S.kabin[g] || 0);
+export const kabinMax = (g) => B.KABIN.perKlass * ((S.klass[g] || 0) + 1);
+export const prisKabin = (g) => (S.kabin[g] || 0) >= kabinMax(g) ? null : B.KABIN.pris[S.kabin[g] || 0];
 export const flygTid = (k) => D.PLAN[k].flyg * (1 - 0.15 * S.pers.piloter) * (vader() === 'klart' ? 1 : 1.1);
 export const maxKlass = () => { let m = 0; D.PLAN.forEach((p, i) => { if(S.niva >= p.niva && S.bana >= p.bana) m = i; }); return m; };
 export const antalPlan = (k, a) => S.klass.slice(0, S.gater).filter(x => x >= k).length;
@@ -438,7 +447,7 @@ function startaStart(p, bana){
   const r = S.rutter.length ? S.rutter[(S.avg) % S.rutter.length] : null;
   p.rutt = r;
   const pd = D.PLAN[p.klass], fyllt = p.vikter || 0;
-  let m = fyllt * pd.biljett * biljettMult(r);
+  let m = fyllt * pd.biljett * biljettMult(r) * kabinMult(p.g);
   if(p.charter) m *= 4;
   tjana(m, p.x, p.y - 10); pa('intakt', { x: p.x, y: p.y - 10, m: Math.round(m) });
   if(p.charter){ S.biljetter += 15; V.flyt.push({ x: p.x + 10, y: p.y - 24, text: '+15', ikon: 'biljett', t: V.t }); }
@@ -616,6 +625,11 @@ export function nyttPlanKlass(g, k){
   const pd = D.PLAN[k]; if(!pd || k <= (S.klass[g] || 0) || k > maxKlass() || !betala(pd.pris)) return false;
   S.klass[g] = k; pa('byggt', 'plan'); spara(); return true;
 }
+// finns det något att köpa på den här nivån, oavsett om mynten räcker? (händelsen inget_kop i balans8.js)
+export const finnsAttKopa = () => [D.DISKAR[S.diskar], D.KONTROLLER[S.kontroller], D.GATER[S.gater], D.BANA[S.bana + 1], S.banaB ? null : D.BANA_B, nastaRutt()].some(x => x && S.niva >= x.niva)
+  || Object.keys(D.STATIONER).some(k => S.niva >= D.STATIONER[k].niva && prisStation(k) != null) || Object.keys(D.PERSONAL).some(k => S.niva >= D.PERSONAL[k].niva && prisPersonal(k) != null)
+  || S.klass.slice(0, S.gater).some((k, g) => k < maxKlass() || prisKabin(g) != null);
+export function byggKabin(g){ const p = prisKabin(g); if(p == null || !betala(p)) return false; S.kabin[g] = (S.kabin[g] || 0) + 1; pa('byggt', 'kabin'); spara(); return true; }
 export function stallUt(plats, typ){
   const pd = D.PYNTDATA[typ]; if(!pd || S.niva < pd.niva || !betala(pd.pris)) return false;
   S.pynt[plats] = typ; pa('byggt', 'pynt'); spara(); return true;
@@ -647,18 +661,18 @@ export function tidBorta(){
   const borta = (NU() - (S.sist || NU())) / 1000;
   if(borta < 120 || !S.guide.klar) return null;
   const tak = (nattflyg() ? 24 : 8) * 3600;
-  const eff = Math.max(0.1, (S.pers.markpersonal > 0 ? 1 : 0.4));
+  const eff = B.bortaAndel(S.bal, S.pers.markpersonal);
   const perS = Math.max(S.takt || 0, S.gater * 20) / 60;
-  const fick = Math.floor(perS * Math.min(borta, tak) * eff), miste = Math.floor(perS * Math.max(0, borta - tak) * eff);
+  const fick = Math.floor(perS * Math.min(borta, tak) * eff), miste = borta - tak;
   if(fick < 5) return null;
+  const natt = miste > 0 && !nattflyg() && NU() - (S.erbj.natt || 0) > 7 * 864e5; if(natt) S.erbj.natt = NU();   // Nattflyg visas högst en gång i veckan
   S.mynt += fick; spara();
-  return { fick, miste, borta, tak };
+  return { fick, borta, natt };
 }
 export const gavaIdag = () => S.dag.tagen !== dagId();
 export function taGava(){
   if(!gavaIdag()) return null;
-  const igar = dagId(NU() - 864e5);
-  S.dag.svit = S.dag.tagen === igar ? S.dag.svit + 1 : 1;
+  S.dag.svit = (S.dag.svit || 0) + 1;   // bonusen växer för varje hämtad gåva och nollas aldrig av en missad dag
   const k = D.DAGKORT[S.dag.index % 7], f = (1 + (S.niva - 1) * 1.5) * (1 + Math.min(1, (S.dag.svit - 1) * 0.1));
   const m = Math.round((k.m || 0) * f), b = k.b || 0;
   S.mynt += m; S.biljetter += b; S.dag.tagen = dagId(); S.dag.index++;
