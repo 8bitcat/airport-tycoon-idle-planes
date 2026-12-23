@@ -38,12 +38,19 @@ TIO NIVÅER, FRÅN GRÄSBANA TILL VÄRLDSFLYGPLATS
 EN VÄRLDSKARTA FULL AV RUTTER
 Öppna rutter till tio påhittade städer, från Solvik till Fjärranstad. Varje rutt gör alla biljetter mer värda, och varje vecka är en stad veckans resmål.
 
+MER ATT UPPTÄCKA
+• Röntgen: hitta det förbjudna i resväskan
+• Natt, regn och snö över banorna
+• VIP-resenärer med guldväska
+• Tre nya flygplatser efter nivå 10
+• Händelse måndag till onsdag: Veckans resmål
+
 ETT LUGNT STÄLLE ATT KOMMA TILLBAKA TILL
 Planen fortsätter att flyga medan du är borta, en gåva väntar varje dag, flygledartornet har tre uppdrag åt dig och ett charterplan fullt av semesterfirare landar en gång om dagen. Korta stunder, en hand, stående skärm.
 
 Handritad pixelgrafik och lugn akustisk musik.
 
-Ingen reklam, inga slumplådor och ingen spårning. Alla tio nivåer går att nå utan att betala. Köp som går att välja: Startpaketet, Första klass, Nattflyg, Hela flygbolaget, Biljettfickan och Biljettbunten.
+Ingen reklam, inga slumplådor och ingen spårning. Alla tio nivåer går att nå utan att betala. Köp som går att välja: Startpaketet, Första klass, Nattflyg, Hela flygbolaget, Biljettfickan, Färgpaketet och Biljettbunten.
 
 Finns på 15 språk.
 ```
@@ -61,4 +68,18 @@ https://8bitcat.github.io/airport-tycoon-idle-planes/spel/support.html
 **Marketing URL**
 ```
 https://8bitcat.github.io/airport-tycoon-idle-planes/
+```
+
+**What's New**
+```
+Hela flygplatsen är omritad: planen, resenärerna, byggnaderna, världskartan, ikonerna och menyerna.
+
+• Röntgen: hitta det förbjudna i resväskan
+• Natt, regn och snö över banorna
+• VIP-resenärer med guldväska
+• Tre nya flygplatser efter nivå 10
+• Händelse måndag till onsdag: Veckans resmål
+• Hangaren med alla dina plan och färger
+• Dela en bild av din flygplats
+• Nytt köp: Färgpaketet med tre flygbolagsfärger
 ```

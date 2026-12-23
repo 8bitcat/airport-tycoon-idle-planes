@@ -37,12 +37,19 @@ DIX NIVEAUX, DE LA PISTE EN HERBE À L’AÉROPORT MONDIAL
 UNE CARTE DU MONDE PLEINE DE LIGNES
 Ouvre des lignes vers dix villes imaginaires, de Baie-Soleil à Havre-Lointain. Chaque ligne fait monter la valeur de tous les billets, et chaque semaine, une ville est la destination de la semaine.
 
+ENCORE PLUS À DÉCOUVRIR
+• Rayons X : trouve l'objet interdit dans la valise
+• La nuit, la pluie et la neige sur les pistes
+• Des voyageurs VIP avec une valise dorée
+• Trois nouveaux aéroports après le niveau 10
+• Événement du lundi au mercredi : destination de la semaine
+
 UN ENDROIT CALME OÙ REVENIR
 Les avions continuent de voler pendant ton absence, un cadeau t’attend chaque jour, la tour de contrôle a trois missions pour toi et un charter plein de vacanciers atterrit une fois par jour. Parties courtes, à une main, en mode portrait.
 
 Pixel art dessiné à la main et musique acoustique relaxante.
 
-Sans pub, sans loot boxes et sans pistage. Les dix niveaux sont accessibles sans payer. Achats facultatifs : Pack de départ, Première classe, Vols de nuit, Toute la compagnie, Poche de billets et Liasse de billets.
+Sans pub, sans loot boxes et sans pistage. Les dix niveaux sont accessibles sans payer. Achats facultatifs : Pack de départ, Première classe, Vols de nuit, Toute la compagnie, Poche de billets, Pack de couleurs et Liasse de billets.
 
 Disponible en 15 langues.
 ```
@@ -60,4 +67,18 @@ https://8bitcat.github.io/airport-tycoon-idle-planes/spel/support.html
 **Marketing URL**
 ```
 https://8bitcat.github.io/airport-tycoon-idle-planes/
+```
+
+**What's New**
+```
+Tout l'aéroport est redessiné : avions, voyageurs, bâtiments, carte du monde, icônes et menus.
+
+• Rayons X : trouve l'objet interdit dans la valise
+• La nuit, la pluie et la neige sur les pistes
+• Des voyageurs VIP avec une valise dorée
+• Trois nouveaux aéroports après le niveau 10
+• Événement du lundi au mercredi : destination de la semaine
+• Le Hangar avec tous tes avions et tes couleurs
+• Partage une image de ton aéroport
+• Nouvel achat : Pack de couleurs avec trois couleurs de compagnie
 ```

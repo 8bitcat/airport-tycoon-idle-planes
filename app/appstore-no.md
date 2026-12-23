@@ -38,12 +38,19 @@ TI NIVÅER, FRA GRESSBANE TIL VERDENSFLYPLASS
 ET VERDENSKART FULLT AV RUTER
 Åpne ruter til ti oppdiktede byer, fra Solvik til Fjernhavn. Hver rute gjør alle billetter mer verdt, og hver uke er én by ukens reisemål.
 
+MER Å OPPDAGE
+• Røntgen: finn den forbudte tingen i kofferten
+• Natt, regn og snø over rullebanene
+• VIP-reisende med gullkoffert
+• Tre nye flyplasser etter nivå 10
+• Hendelse fra mandag til onsdag: Ukens reisemål
+
 ET ROLIG STED Å KOMME TILBAKE TIL
 Flyene fortsetter å fly mens du er borte, en gave venter hver dag, kontrolltårnet har tre oppdrag til deg, og en gang om dagen lander et charterfly fullt av feriefolk. Korte økter, én hånd, stående skjerm.
 
 Håndtegnet pikselkunst og et avslappet akustisk lydspor.
 
-Ingen reklame, ingen lootbokser og ingen sporing. Alle ti nivåene kan nås uten å betale. Valgfrie kjøp: Startpakke, Første klasse, Nattfly, Hele flyselskapet, Billettlomme og Billettbunke.
+Ingen reklame, ingen lootbokser og ingen sporing. Alle ti nivåene kan nås uten å betale. Valgfrie kjøp: Startpakke, Første klasse, Nattfly, Hele flyselskapet, Billettlomme, Fargepakken og Billettbunke.
 
 Tilgjengelig på 15 språk.
 ```
@@ -61,4 +68,18 @@ https://8bitcat.github.io/airport-tycoon-idle-planes/spel/support.html
 **Marketing URL**
 ```
 https://8bitcat.github.io/airport-tycoon-idle-planes/
+```
+
+**What's New**
+```
+Hele flyplassen er tegnet på nytt: fly, reisende, bygninger, verdenskart, ikoner og menyer.
+
+• Røntgen: finn den forbudte tingen i kofferten
+• Natt, regn og snø over rullebanene
+• VIP-reisende med gullkoffert
+• Tre nye flyplasser etter nivå 10
+• Hendelse fra mandag til onsdag: Ukens reisemål
+• Hangaren med alle flyene og fargene dine
+• Del et bilde av flyplassen din
+• Nytt kjøp: Fargepakken med tre flyselskapsfarger
 ```

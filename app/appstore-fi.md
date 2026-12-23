@@ -38,12 +38,19 @@ KYMMENEN TASOA NURMIKENTÄSTÄ MAAILMANLENTOASEMAKSI
 MAAILMANKARTTA TÄYNNÄ REITTEJÄ
 Avaa reittejä kymmeneen keksittyyn kaupunkiin Aurinkolahdesta Kaukosatamaan. Jokainen reitti nostaa kaikkien lippujen arvoa, ja joka viikko yksi kaupunki on viikon kohde.
 
+LISÄÄ LÖYDETTÄVÄÄ
+• Röntgen: löydä kielletty esine matkalaukusta
+• Yö, sade ja lumi kiitoratojen yllä
+• VIP-matkustajat ja kultaiset matkalaukut
+• Kolme uutta lentoasemaa tason 10 jälkeen
+• Tapahtuma maanantaista keskiviikkoon: Viikon kohde
+
 RAUHALLINEN PAIKKA, JOHON PALATA
 Koneet lentävät, vaikka olisit poissa, joka päivä odottaa lahja, lennonjohtotornissa on sinulle kolme tehtävää ja kerran päivässä laskeutuu tilauslento täynnä lomalaisia. Lyhyitä pelihetkiä, yhdellä kädellä, pystyasennossa.
 
 Käsin piirrettyä pikseligrafiikkaa ja rentoa akustista musiikkia.
 
-Ei mainoksia, ei lootbokseja eikä seurantaa. Kaikki kymmenen tasoa voi saavuttaa maksamatta. Vapaaehtoiset ostot: Aloituspaketti, Ensiluokka, Yölennot, Koko lentoyhtiö, Lipputasku ja Lippunippu.
+Ei mainoksia, ei lootbokseja eikä seurantaa. Kaikki kymmenen tasoa voi saavuttaa maksamatta. Vapaaehtoiset ostot: Aloituspaketti, Ensiluokka, Yölennot, Koko lentoyhtiö, Lipputasku, Väripaketti ja Lippunippu.
 
 Saatavilla 15 kielellä.
 ```
@@ -61,4 +68,18 @@ https://8bitcat.github.io/airport-tycoon-idle-planes/spel/support.html
 **Marketing URL**
 ```
 https://8bitcat.github.io/airport-tycoon-idle-planes/
+```
+
+**What's New**
+```
+Koko lentoasema on piirretty uudelleen: koneet, matkustajat, rakennukset, maailmankartta, kuvakkeet ja valikot.
+
+• Röntgen: löydä kielletty esine matkalaukusta
+• Yö, sade ja lumi kiitoratojen yllä
+• VIP-matkustajat ja kultaiset matkalaukut
+• Kolme uutta lentoasemaa tason 10 jälkeen
+• Tapahtuma maanantaista keskiviikkoon: Viikon kohde
+• Halli, jossa ovat kaikki koneesi ja värisi
+• Jaa kuva lentoasemastasi
+• Uusi ostos: Väripaketti, jossa on kolme lentoyhtiön väriä
 ```

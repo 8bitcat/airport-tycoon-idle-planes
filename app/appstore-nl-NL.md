@@ -38,12 +38,19 @@ TIEN NIVEAUS, VAN GRASBAAN TOT WERELDLUCHTHAVEN
 EEN WERELDKAART VOL ROUTES
 Open routes naar tien verzonnen steden, van Zonnebaai tot Verrehaven. Elke route maakt alle tickets meer waard, en elke week is één stad de bestemming van de week.
 
+NOG MEER TE ONTDEKKEN
+• Röntgen: vind het verboden voorwerp in de koffer
+• Nacht, regen en sneeuw boven de banen
+• VIP-reizigers met gouden koffers
+• Drie nieuwe luchthavens na niveau 10
+• Evenement van maandag tot en met woensdag: bestemming van de week
+
 EEN RUSTIGE PLEK OM NAAR TERUG TE KEREN
 De vliegtuigen blijven vliegen terwijl je weg bent, er wacht elke dag een cadeau, de verkeerstoren heeft drie missies voor je en één keer per dag landt er een chartervliegtuig vol vakantiegangers. Korte sessies, met één hand, staand scherm.
 
 Met de hand getekende pixelart en een ontspannen akoestische soundtrack.
 
-Geen advertenties, geen lootboxen en geen tracking. Alle tien niveaus zijn te halen zonder te betalen. Optionele aankopen: Startpakket, Eerste Klas, Nachtvluchten, De Hele Airline, Ticketzakje en Ticketbundel.
+Geen advertenties, geen lootboxen en geen tracking. Alle tien niveaus zijn te halen zonder te betalen. Optionele aankopen: Startpakket, Eerste Klas, Nachtvluchten, De Hele Airline, Ticketzakje, Kleurenpakket en Ticketbundel.
 
 Beschikbaar in 15 talen.
 ```
@@ -61,4 +68,18 @@ https://8bitcat.github.io/airport-tycoon-idle-planes/spel/support.html
 **Marketing URL**
 ```
 https://8bitcat.github.io/airport-tycoon-idle-planes/
+```
+
+**What's New**
+```
+De hele luchthaven is opnieuw getekend: vliegtuigen, reizigers, gebouwen, wereldkaart, pictogrammen en menu's.
+
+• Röntgen: vind het verboden voorwerp in de koffer
+• Nacht, regen en sneeuw boven de banen
+• VIP-reizigers met gouden koffers
+• Drie nieuwe luchthavens na niveau 10
+• Evenement van maandag tot en met woensdag: bestemming van de week
+• De Hangar met al je vliegtuigen en kleuren
+• Deel een afbeelding van je luchthaven
+• Nieuwe aankoop: Kleurenpakket met drie airlinekleuren
 ```

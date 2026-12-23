@@ -1,7 +1,7 @@
 # Airport Tycoon: Idle Planes – the English App Store page (en-US, primary language)
 
 Read by `node asc/asc-app.mjs` (the code blocks under each bold heading). The Swedish page is `app/appstore.md`.
-The 13 other languages (`app/appstore-<locale>.md`) are translated from this file. No **What's New** on 1.0.
+The 13 other languages (`app/appstore-<locale>.md`) are translated from this file.
 No price words (free, gratis …) anywhere in the metadata (APPLE-FEL.md).
 
 **Name** (max 30)
@@ -39,12 +39,19 @@ TEN LEVELS, FROM GRASS STRIP TO WORLD AIRPORT
 A WORLD MAP FULL OF ROUTES
 Open routes to ten made-up cities, from Sunbay to Farhaven. Every route makes all tickets worth more, and every week one city is the destination of the week.
 
+MORE TO DISCOVER
+• X-ray: find the forbidden item in the suitcase
+• Night, rain and snow over the runways
+• VIP travellers with golden suitcases
+• Three new airports after level 10
+• Event from Monday to Wednesday: Destination of the week
+
 A CALM PLACE TO COME BACK TO
 The planes keep flying while you are away, a gift waits every day, the control tower has three missions for you and a charter plane full of holidaymakers lands once a day. Short sessions, one hand, portrait.
 
 Hand-drawn pixel art and a relaxed acoustic soundtrack.
 
-No ads, no loot boxes and no tracking. All ten levels can be reached without paying. Optional purchases: Starter Pack, First Class, Night Flights, The Whole Airline, Ticket Pocket and Ticket Bundle.
+No ads, no loot boxes and no tracking. All ten levels can be reached without paying. Optional purchases: Starter Pack, First Class, Night Flights, The Whole Airline, Ticket Pocket, Livery Pack and Ticket Bundle.
 
 Available in 15 languages.
 ```
@@ -77,9 +84,25 @@ https://8bitcat.github.io/airport-tycoon-idle-planes/
 
 3) Purpose and audience: a calm building and management game about running an airport, for a general audience. No violence, no chat, no user generated content, no gambling, no loot boxes or random paid rewards, no ads.
 
-4) In-app purchases: the "Shop" button in the bottom bar. Tab "Offers": The Whole Airline (non-consumable: First Class, Night Flights, all airline colours and 8,000 tickets), First Class (non-consumable: double ticket income), Night Flights (non-consumable: income for 24 hours while away instead of 8) and Starter Pack (non-consumable, offered for 72 hours: an extra red propeller plane, 500 tickets and the red colour). Tab "Tickets": Ticket Pocket (consumable: 300 tickets) and Ticket Bundle (consumable: 5,000 tickets). Tickets open routes sooner, start a rush hour or buy coins. Nothing has to be bought: coins come from flights and tickets from goals, missions and the daily gift. "Restore purchases" is in the Shop and in the menu.
+4) In-app purchases: the "Shop" button in the bottom bar. Tab "Offers": The Whole Airline (non-consumable: First Class, Night Flights, all airline colours and 8,000 tickets), First Class (non-consumable: double ticket income), Night Flights (non-consumable: income for 24 hours while away instead of 8) and Starter Pack (non-consumable, offered for 72 hours: an extra red propeller plane, 500 tickets and the red colour) and, new in 1.0.1, Livery Pack (non-consumable: three airline colours, Midnight, Cherry pink and Copper). Tab "Tickets": Ticket Pocket (consumable: 300 tickets) and Ticket Bundle (consumable: 5,000 tickets). Tickets open routes sooner, start a rush hour or buy coins. Nothing has to be bought: coins come from flights and tickets from goals, missions and the daily gift. "Restore purchases" is in the Shop and in the menu.
 
 5) Notifications: the game asks with its own explanation first (after the guide), then Apple's prompt. Local notifications say when the charter plane of the day is coming and when the planes have earned a lot, at most twice a day and never at night. If allowed, the push token, language, time zone and the airport level are sent to our own server airport.8bitcat.io, which sends a reminder after 3, 7 and 14 days away and a note when a friend (added by a 6-digit code in the menu → Friends) is playing. No personal information. Can be turned off in the menu or in iOS Settings.
 
 6) Anonymous statistics (no tracking, no IDFA, no App Tracking Transparency prompt): a random install id and game events go to stats.8bitcat.io to measure retention. No ads of any kind.
+
+7) New in 1.0.1: all graphics are redrawn, with a new app icon and screenshots. New content: an X-ray game at the security check (tap the blue "X-ray!" sign, find the forbidden item, no payment involved), night and weather, VIP travellers, three more airports after level 10, a weekly event from Monday to Wednesday, the Hangar and "Share my airport" in the menu, and the Livery Pack in the Shop.
+```
+
+**What's New**
+```
+The whole airport is redrawn: planes, travellers, buildings, the world map, icons and menus.
+
+• X-ray: find the forbidden item in the suitcase
+• Night, rain and snow over the runways
+• VIP travellers with golden suitcases
+• Three new airports after level 10
+• Event from Monday to Wednesday: Destination of the week
+• The Hangar with all your planes and colours
+• Share a picture of your airport
+• New purchase: Livery Pack with three airline colours
 ```

@@ -37,12 +37,19 @@ ZEHN STUFEN, VON DER GRASPISTE ZUM WELTFLUGHAFEN
 EINE WELTKARTE VOLLER ROUTEN
 Öffne Routen in zehn erfundene Städte, von Sonnenbucht bis Fernhafen. Jede Route macht alle Tickets wertvoller, und jede Woche ist eine Stadt das Ziel der Woche.
 
+NOCH MEHR ZU ENTDECKEN
+• Röntgen: Finde den verbotenen Gegenstand im Koffer
+• Nacht, Regen und Schnee über den Landebahnen
+• VIP-Reisende mit goldenen Koffern
+• Drei neue Flughäfen nach Stufe 10
+• Event von Montag bis Mittwoch: Ziel der Woche
+
 EIN RUHIGER ORT ZUM ZURÜCKKOMMEN
 Die Flugzeuge fliegen weiter, während du weg bist, jeden Tag wartet ein Geschenk, der Tower hat drei Aufträge für dich und einmal am Tag landet ein Charterflug voller Urlauber. Kurze Runden, eine Hand, Hochformat.
 
 Handgezeichnete Pixelgrafik und entspannte Akustikmusik.
 
-Keine Werbung, keine Lootboxen und kein Tracking. Alle zehn Stufen sind ohne Bezahlen erreichbar. Optionale Käufe: Startpaket, Erste Klasse, Nachtflüge, Die ganze Airline, Tickettasche und Ticketbündel.
+Keine Werbung, keine Lootboxen und kein Tracking. Alle zehn Stufen sind ohne Bezahlen erreichbar. Optionale Käufe: Startpaket, Erste Klasse, Nachtflüge, Die ganze Airline, Tickettasche, Farbpaket und Ticketbündel.
 
 In 15 Sprachen verfügbar.
 ```
@@ -60,4 +67,18 @@ https://8bitcat.github.io/airport-tycoon-idle-planes/spel/support.html
 **Marketing URL**
 ```
 https://8bitcat.github.io/airport-tycoon-idle-planes/
+```
+
+**What's New**
+```
+Der ganze Flughafen ist neu gezeichnet: Flugzeuge, Reisende, Gebäude, Weltkarte, Symbole und Menüs.
+
+• Röntgen: Finde den verbotenen Gegenstand im Koffer
+• Nacht, Regen und Schnee über den Landebahnen
+• VIP-Reisende mit goldenen Koffern
+• Drei neue Flughäfen nach Stufe 10
+• Event von Montag bis Mittwoch: Ziel der Woche
+• Der Hangar mit all deinen Flugzeugen und Farben
+• Teile ein Bild deines Flughafens
+• Neuer Kauf: Farbpaket mit drei Airline-Farben
 ```

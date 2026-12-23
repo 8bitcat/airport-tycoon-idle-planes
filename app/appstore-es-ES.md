@@ -37,12 +37,19 @@ DIEZ NIVELES, DE PISTA DE HIERBA A AEROPUERTO MUNDIAL
 UN MAPA MUNDIAL LLENO DE RUTAS
 Abre rutas a diez ciudades inventadas, de Bahía Sol a Puertolejano. Cada ruta hace que todos los billetes valgan más, y cada semana una ciudad es el destino de la semana.
 
+MÁS POR DESCUBRIR
+• Rayos X: encuentra el objeto prohibido en la maleta
+• Noche, lluvia y nieve sobre las pistas
+• Viajeros VIP con maletas doradas
+• Tres aeropuertos nuevos después del nivel 10
+• Evento de lunes a miércoles: destino de la semana
+
 UN LUGAR TRANQUILO AL QUE VOLVER
 Los aviones siguen volando mientras no estás, cada día te espera un regalo, la torre de control tiene tres misiones para ti y una vez al día aterriza un chárter lleno de turistas. Partidas cortas, con una mano y en vertical.
 
 Pixel art dibujado a mano y una banda sonora acústica relajante.
 
-Sin anuncios, sin cajas de botín y sin rastreo. Puedes llegar a los diez niveles sin pagar. Compras opcionales: Pack de inicio, Primera clase, Vuelos nocturnos, Toda la aerolínea, Bolsillo de billetes y Fajo de billetes.
+Sin anuncios, sin cajas de botín y sin rastreo. Puedes llegar a los diez niveles sin pagar. Compras opcionales: Pack de inicio, Primera clase, Vuelos nocturnos, Toda la aerolínea, Bolsillo de billetes, Pack de colores y Fajo de billetes.
 
 Disponible en 15 idiomas.
 ```
@@ -60,4 +67,18 @@ https://8bitcat.github.io/airport-tycoon-idle-planes/spel/support.html
 **Marketing URL**
 ```
 https://8bitcat.github.io/airport-tycoon-idle-planes/
+```
+
+**What's New**
+```
+Todo el aeropuerto está redibujado: aviones, viajeros, edificios, mapa del mundo, iconos y menús.
+
+• Rayos X: encuentra el objeto prohibido en la maleta
+• Noche, lluvia y nieve sobre las pistas
+• Viajeros VIP con maletas doradas
+• Tres aeropuertos nuevos después del nivel 10
+• Evento de lunes a miércoles: destino de la semana
+• El Hangar con todos tus aviones y colores
+• Comparte una imagen de tu aeropuerto
+• Nueva compra: Pack de colores con tres colores de aerolínea
 ```

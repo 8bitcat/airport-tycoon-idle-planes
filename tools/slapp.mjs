@@ -19,7 +19,7 @@ const hinder = [];
 if (tal(V) <= tal(nu)) hinder.push(`${V} är inte nyare än ${nu}`);
 if (las('git', ['branch', '--show-current']).trim() !== 'master') hinder.push('grenen är inte master');
 if (las('git', ['status', '--porcelain']).trim()) hinder.push('det finns ändringar som inte är committade');
-const lagen = [...las(process.execPath, [path.join(ROOT, 'asc', 'asc-app.mjs'), 'koll']).matchAll(/^\s*version (\S+) ([A-Z_]+)/gm)].map(m => ({ v: m[1], s: m[2] }));
+const lagen = [...las(process.execPath, [path.join(ROOT, 'asc', 'asc-app.mjs'), 'laget']).matchAll(/^\s*version (\S+) ([A-Z_]+)/gm)].map(m => ({ v: m[1], s: m[2] }));
 console.log('App Store:', lagen.map(l => `${l.v} ${l.s}`).join(', ') || 'inget svar');
 if (!lagen.some(l => /^READY_FOR_(SALE|DISTRIBUTION)$/.test(l.s))) hinder.push('ingen version är ute i App Store än');
 if (lagen.some(l => /^(WAITING_FOR_REVIEW|IN_REVIEW)$/.test(l.s))) hinder.push('en version väntar på Apples granskning');

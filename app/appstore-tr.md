@@ -38,12 +38,19 @@ Her noktanın kendi kuyruğu var: check-in, güvenlik, dükkanlar ve kapılar. K
 ROTALARLA DOLU BİR DÜNYA HARİTASI
 Güneş Koyu'ndan Uzakliman'a, on hayali şehre rotalar aç. Her rota tüm biletlerin değerini artırır ve her hafta bir şehir haftanın rotası olur.
 
+KEŞFEDECEK DAHA ÇOK ŞEY
+• Röntgen: valizdeki yasak eşyayı bul
+• Pistlerin üzerinde gece, yağmur ve kar
+• Altın valizli VIP yolcular
+• 10. seviyeden sonra üç yeni havalimanı
+• Pazartesiden çarşambaya etkinlik: Haftanın rotası
+
 DÖNMEK İSTEYECEĞİN SAKİN BİR YER
 Sen yokken uçaklar uçmaya devam eder, her gün bir hediye bekler, kontrol kulesinin sana üç görevi var ve her gün tatilcilerle dolu bir çarter uçağı iner. Kısa oturumlar, tek el, dikey ekran.
 
 El çizimi piksel sanatı ve rahatlatıcı akustik müzik.
 
-Reklam yok, ganimet kutusu yok, takip yok. On seviyenin hepsine ödeme yapmadan ulaşılabilir. İsteğe bağlı satın alımlar: Başlangıç Paketi, Birinci Sınıf, Gece Uçuşları, Tüm Havayolu, Bilet Cebi ve Bilet Destesi.
+Reklam yok, ganimet kutusu yok, takip yok. On seviyenin hepsine ödeme yapmadan ulaşılabilir. İsteğe bağlı satın alımlar: Başlangıç Paketi, Birinci Sınıf, Gece Uçuşları, Tüm Havayolu, Bilet Cebi, Renk paketi ve Bilet Destesi.
 
 15 dilde mevcut.
 ```
@@ -61,4 +68,18 @@ https://8bitcat.github.io/airport-tycoon-idle-planes/spel/support.html
 **Marketing URL**
 ```
 https://8bitcat.github.io/airport-tycoon-idle-planes/
+```
+
+**What's New**
+```
+Havalimanının tamamı yeniden çizildi: uçaklar, yolcular, binalar, dünya haritası, simgeler ve menüler.
+
+• Röntgen: valizdeki yasak eşyayı bul
+• Pistlerin üzerinde gece, yağmur ve kar
+• Altın valizli VIP yolcular
+• 10. seviyeden sonra üç yeni havalimanı
+• Pazartesiden çarşambaya etkinlik: Haftanın rotası
+• Tüm uçaklarının ve renklerinin olduğu Hangar
+• Havalimanının bir resmini paylaş
+• Yeni satın alım: üç havayolu renkli Renk paketi
 ```

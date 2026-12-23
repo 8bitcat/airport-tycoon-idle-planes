@@ -38,12 +38,19 @@ SEPULUH LEVEL, DARI LANDASAN RUMPUT KE BANDARA DUNIA
 PETA DUNIA PENUH RUTE
 Buka rute ke sepuluh kota khayalan, dari Teluk Mentari sampai Labuhan Jauh. Setiap rute membuat semua tiket lebih berharga, dan setiap minggu satu kota menjadi tujuan minggu ini.
 
+LEBIH BANYAK UNTUK DIJELAJAHI
+• Sinar-X: temukan barang terlarang di dalam koper
+• Malam, hujan, dan salju di atas landasan
+• Penumpang VIP dengan koper emas
+• Tiga bandara baru setelah level 10
+• Acara Senin sampai Rabu: Tujuan minggu ini
+
 TEMPAT TENANG UNTUK KEMBALI
 Pesawat tetap terbang saat kamu pergi, hadiah menunggu setiap hari, menara kontrol punya tiga misi untukmu, dan pesawat carter penuh wisatawan mendarat sekali sehari. Sesi singkat, satu tangan, layar tegak.
 
 Pixel art buatan tangan dan musik akustik yang santai.
 
-Tanpa iklan, tanpa loot box, dan tanpa pelacakan. Kesepuluh level bisa dicapai tanpa membayar. Pembelian opsional: Paket Pemula, Kelas Satu, Terbang Malam, Seluruh Maskapai, Kantong Tiket, dan Bundel Tiket.
+Tanpa iklan, tanpa loot box, dan tanpa pelacakan. Kesepuluh level bisa dicapai tanpa membayar. Pembelian opsional: Paket Pemula, Kelas Satu, Terbang Malam, Seluruh Maskapai, Kantong Tiket, Paket warna, dan Bundel Tiket.
 
 Tersedia dalam 15 bahasa.
 ```
@@ -61,4 +68,18 @@ https://8bitcat.github.io/airport-tycoon-idle-planes/spel/support.html
 **Marketing URL**
 ```
 https://8bitcat.github.io/airport-tycoon-idle-planes/
+```
+
+**What's New**
+```
+Seluruh bandara digambar ulang: pesawat, penumpang, bangunan, peta dunia, ikon, dan menu.
+
+• Sinar-X: temukan barang terlarang di dalam koper
+• Malam, hujan, dan salju di atas landasan
+• Penumpang VIP dengan koper emas
+• Tiga bandara baru setelah level 10
+• Acara Senin sampai Rabu: Tujuan minggu ini
+• Hanggar dengan semua pesawat dan warnamu
+• Bagikan gambar bandaramu
+• Pembelian baru: Paket warna dengan tiga warna maskapai
 ```

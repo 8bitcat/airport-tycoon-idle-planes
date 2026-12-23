@@ -38,12 +38,19 @@ SEPULUH TAHAP, DARI LANDASAN RUMPUT KE LAPANGAN TERBANG DUNIA
 PETA DUNIA PENUH DENGAN LALUAN
 Buka laluan ke sepuluh bandar rekaan, dari Teluk Suria hingga Labuhan Jauh. Setiap laluan menjadikan semua tiket lebih bernilai, dan setiap minggu satu bandar menjadi destinasi minggu ini.
 
+LAGI UNTUK DITEROKAI
+• X-ray: cari barang larangan di dalam bagasi
+• Malam, hujan dan salji di atas landasan
+• Penumpang VIP dengan bagasi emas
+• Tiga lapangan terbang baharu selepas tahap 10
+• Acara Isnin hingga Rabu: Destinasi minggu ini
+
 TEMPAT TENANG UNTUK KEMBALI
 Pesawat terus terbang semasa kamu tiada, hadiah menanti setiap hari, menara kawalan ada tiga misi untuk kamu dan sebuah pesawat carter penuh pelancong mendarat sekali sehari. Sesi pendek, sebelah tangan, skrin menegak.
 
 Seni piksel lukisan tangan dan muzik akustik yang santai.
 
-Tiada iklan, tiada kotak rampasan dan tiada penjejakan. Kesemua sepuluh tahap boleh dicapai tanpa membayar. Pembelian pilihan: Pek Permulaan, Kelas Pertama, Terbang Malam, Seluruh Syarikat Penerbangan, Poket Tiket dan Berkas Tiket.
+Tiada iklan, tiada kotak rampasan dan tiada penjejakan. Kesemua sepuluh tahap boleh dicapai tanpa membayar. Pembelian pilihan: Pek Permulaan, Kelas Pertama, Terbang Malam, Seluruh Syarikat Penerbangan, Poket Tiket, Pek warna dan Berkas Tiket.
 
 Tersedia dalam 15 bahasa.
 ```
@@ -61,4 +68,18 @@ https://8bitcat.github.io/airport-tycoon-idle-planes/spel/support.html
 **Marketing URL**
 ```
 https://8bitcat.github.io/airport-tycoon-idle-planes/
+```
+
+**What's New**
+```
+Seluruh lapangan terbang dilukis semula: pesawat, penumpang, bangunan, peta dunia, ikon dan menu.
+
+• X-ray: cari barang larangan di dalam bagasi
+• Malam, hujan dan salji di atas landasan
+• Penumpang VIP dengan bagasi emas
+• Tiga lapangan terbang baharu selepas tahap 10
+• Acara Isnin hingga Rabu: Destinasi minggu ini
+• Hangar dengan semua pesawat dan warna anda
+• Kongsi gambar lapangan terbang anda
+• Pembelian baharu: Pek warna dengan tiga warna syarikat penerbangan
 ```

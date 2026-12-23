@@ -38,12 +38,19 @@ DZIESIĘĆ POZIOMÓW, OD TRAWIASTEGO PASA DO ŚWIATOWEGO LOTNISKA
 MAPA ŚWIATA PEŁNA TRAS
 Otwieraj trasy do dziesięciu wymyślonych miast, od Słonecznej Zatoki po Daleką Przystań. Każda trasa podnosi wartość wszystkich biletów, a co tydzień jedno miasto jest celem tygodnia.
 
+WIĘCEJ DO ODKRYCIA
+• Rentgen: znajdź zakazany przedmiot w walizce
+• Noc, deszcz i śnieg nad pasami
+• Podróżni VIP ze złotymi walizkami
+• Trzy nowe lotniska po poziomie 10
+• Wydarzenie od poniedziałku do środy: Cel tygodnia
+
 SPOKOJNE MIEJSCE, DO KTÓREGO SIĘ WRACA
 Samoloty latają dalej, gdy cię nie ma, codziennie czeka prezent, wieża kontroli ma dla ciebie trzy misje, a raz dziennie ląduje czarter pełen wczasowiczów. Krótkie sesje, jedna ręka, pionowy ekran.
 
 Ręcznie rysowana grafika pikselowa i spokojna, akustyczna muzyka.
 
-Bez reklam, bez skrzynek z losowymi nagrodami i bez śledzenia. Wszystkie dziesięć poziomów można osiągnąć bez płacenia. Opcjonalne zakupy: Pakiet Startowy, Pierwsza Klasa, Nocne Loty, Cała Linia Lotnicza, Garść Biletów i Paczka Biletów.
+Bez reklam, bez skrzynek z losowymi nagrodami i bez śledzenia. Wszystkie dziesięć poziomów można osiągnąć bez płacenia. Opcjonalne zakupy: Pakiet Startowy, Pierwsza Klasa, Nocne Loty, Cała Linia Lotnicza, Garść Biletów, Pakiet kolorów i Paczka Biletów.
 
 Dostępna w 15 językach.
 ```
@@ -61,4 +68,18 @@ https://8bitcat.github.io/airport-tycoon-idle-planes/spel/support.html
 **Marketing URL**
 ```
 https://8bitcat.github.io/airport-tycoon-idle-planes/
+```
+
+**What's New**
+```
+Całe lotnisko narysowane od nowa: samoloty, podróżni, budynki, mapa świata, ikony i menu.
+
+• Rentgen: znajdź zakazany przedmiot w walizce
+• Noc, deszcz i śnieg nad pasami
+• Podróżni VIP ze złotymi walizkami
+• Trzy nowe lotniska po poziomie 10
+• Wydarzenie od poniedziałku do środy: Cel tygodnia
+• Hangar ze wszystkimi twoimi samolotami i kolorami
+• Udostępnij obraz swojego lotniska
+• Nowy zakup: Pakiet kolorów z trzema kolorami linii
 ```

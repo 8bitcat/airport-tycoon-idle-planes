@@ -37,12 +37,19 @@ DIECI LIVELLI, DALLA PISTA D’ERBA ALL’AEROPORTO MONDIALE
 UNA MAPPA DEL MONDO PIENA DI ROTTE
 Apri rotte verso dieci città immaginarie, da Baiasole a Portolontano. Ogni rotta fa valere di più tutti i biglietti, e ogni settimana una città è la meta della settimana.
 
+ALTRO DA SCOPRIRE
+• Raggi X: trova l'oggetto vietato nella valigia
+• Notte, pioggia e neve sulle piste
+• Viaggiatori VIP con valigie dorate
+• Tre nuovi aeroporti dopo il livello 10
+• Evento da lunedì a mercoledì: meta della settimana
+
 UN POSTO TRANQUILLO DOVE TORNARE
 Gli aerei continuano a volare mentre sei via, ogni giorno ti aspetta un regalo, la torre di controllo ha tre missioni per te e una volta al giorno atterra un charter pieno di vacanzieri. Partite brevi, una mano, in verticale.
 
 Pixel art disegnata a mano e una colonna sonora acustica rilassante.
 
-Niente pubblicità, niente loot box e nessun tracciamento. Tutti e dieci i livelli si raggiungono senza pagare. Acquisti facoltativi: Pacchetto iniziale, Prima classe, Voli notturni, Tutta la compagnia, Taschino di biglietti e Blocco di biglietti.
+Niente pubblicità, niente loot box e nessun tracciamento. Tutti e dieci i livelli si raggiungono senza pagare. Acquisti facoltativi: Pacchetto iniziale, Prima classe, Voli notturni, Tutta la compagnia, Taschino di biglietti, Pacchetto colori e Blocco di biglietti.
 
 Disponibile in 15 lingue.
 ```
@@ -60,4 +67,18 @@ https://8bitcat.github.io/airport-tycoon-idle-planes/spel/support.html
 **Marketing URL**
 ```
 https://8bitcat.github.io/airport-tycoon-idle-planes/
+```
+
+**What's New**
+```
+Tutto l'aeroporto è ridisegnato: aerei, viaggiatori, edifici, mappa del mondo, icone e menu.
+
+• Raggi X: trova l'oggetto vietato nella valigia
+• Notte, pioggia e neve sulle piste
+• Viaggiatori VIP con valigie dorate
+• Tre nuovi aeroporti dopo il livello 10
+• Evento da lunedì a mercoledì: meta della settimana
+• L'Hangar con tutti i tuoi aerei e colori
+• Condividi un'immagine del tuo aeroporto
+• Nuovo acquisto: Pacchetto colori con tre colori della compagnia
 ```

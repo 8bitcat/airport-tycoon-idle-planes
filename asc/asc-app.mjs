@@ -455,6 +455,9 @@ async function grund() {
   await pris();
 }
 
-const K = { grund, inskick, push, film, koll, info, version, bilder, granskning, pris, bygge, skicka, avbryt, slapp, autoslapp, nyversion, bytversion, allt: async () => { await info(); await version(); await bilder(); await granskning(); await pris(); await bygge(); console.log('Klart för inskick (kräver Carls ja): node asc/asc-app.mjs skicka'); } };
+// bara versionernas läge: två anrop i stället för kolls ~60 (timkvoten delas av alla spel). Används av tools/slapp.mjs
+async function laget() { const app = await appen(); for (const v of await alla(`/v1/apps/${app.id}/appStoreVersions?filter[platform]=IOS&limit=10`)) console.log(`  version ${v.attributes.versionString} ${v.attributes.appStoreState || v.attributes.appVersionState}`); }
+
+const K = { laget, grund, inskick, push, film, koll, info, version, bilder, granskning, pris, bygge, skicka, avbryt, slapp, autoslapp, nyversion, bytversion, allt: async () => { await info(); await version(); await bilder(); await granskning(); await pris(); await bygge(); console.log('Klart för inskick (kräver Carls ja): node asc/asc-app.mjs skicka'); } };
 if (!K[cmd]) { console.log('okänt kommando', cmd); process.exit(1); }
 await K[cmd]();
