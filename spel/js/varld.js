@@ -260,7 +260,7 @@ function ordnaKoVant(){ V.koVant = V.koVant.filter(id => { const f = fig(id); re
 function ordnaKoKon(){ V.koKon.forEach((id, i) => { const f = fig(id); if(f){ const [x, y, d] = koPlats(i); f.mal = [[x, y]]; f.kodir = d; } }); }
 const framme = (f) => !f.mal.length;
 // incheckningen sköts av personalen vid varje disk; resenärerna ställer sig själva. av = 'du' skyndar på dem som står vid diskarna
-export const incheckTid = () => D.INCHECK_TAKT[S.pers.incheckare] ?? 4;
+export const incheckTid = () => S.guide.klar ? D.INCHECK_TAKT[S.pers.incheckare] ?? 4 : 2;   // guiden: första biljettpengarna inom 30 s
 export function checkaIn(av = 'personal'){
   if(av === 'du'){
     let n = 0; for(let i = 0; i < S.diskar; i++){ const x = V.disk[i]; if(x?.fig && x.tid > 0.3){ x.tid = Math.max(0.3, x.tid - 1); n++; } }

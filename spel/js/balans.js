@@ -12,19 +12,19 @@ export const KABIN = { perKlass: 8, bonus: 0.02, pris: Array.from({ length: 40 }
 
 // priserna och målen i regel 2; det som inte står här är som i data.js
 const NY = {
-  RUTTER: [100, 650, 3500, 20000, 120000, 550000, 1800000, 5000000, 11000000, 170000000],
+  RUTTER: [100, 650, 3500, 20000, 120000, 450000, 1800000, 2000000, 10000000, 130000000],
   GATER: [0, 400, 6000, 110000, 1300000, 12000000],
   DISKAR: [0, 30, 1500, 30000],
   KONTROLLER: [300, 9000, 700000],
-  BANA: [0, 1500, 40000, 4000000],
+  BANA: [0, 1500, 40000, 1500000],
   banaB: 450000,
-  PLAN: [0, 1800, 45000, 600000, 5000000],
+  PLAN: [0, 1800, 45000, 600000, 3000000],
   stn: { taxfree: [5000, 15000, 80000, 500000, 3000000], restaurang: [70000, 200000, 1000000, 5000000, 25000000] },
-  pynt: { modell: 500000 },
+  pynt: { modell: 900000 },
   // fler flyg i målen: den som köper mynt eller biljetter kommer fram högst dubbelt så fort, och nivå 9 väntar inte bara på resenärer
-  avg: { 4: 100, 5: 170, 7: 400, 8: 640, 9: 1000, 10: 1800 },
-  // flygplansmodellen kommer på nivå 8, när det finns minst annat som är nytt
-  niva: { modell: 8 },
+  avg: { 4: 100, 5: 170, 7: 400, 8: 640, 9: 1000, 10: 2150 },
+  // flygplansmodellen kommer på nivå 9, när det finns minst annat som är nytt
+  niva: { modell: 9 },
 };
 const TABELL = ['GATER', 'DISKAR', 'KONTROLLER', 'BANA', 'PLAN', 'RUTTER'];
 const kopia = (x) => JSON.parse(JSON.stringify(x));
