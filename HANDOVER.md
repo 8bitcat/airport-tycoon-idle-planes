@@ -5,6 +5,11 @@ Pages = startsida, integritet, support och senare version.json). Server: Cloudfl
 https://airport.8bitcat.io (servertestet godkänt). Koncept: `KONCEPT.md`.
 
 ## Läget nu
+- **23 dec: 1.0 är godkänd och ute. Självuppdateringen 1.0.1 (omritningen, `a29037e`) är ute sedan 09:00** och kontrollerad mot det publika paketet.
+  Nyheterna är dolda i App Store-bygget 1.0 (1) (`spel/js/nytt.js`) och öppnas i appversion 1.0.1. Prov: `node tools/uppdprov.cjs <zip>`.
+- **Appversion 1.0.1 (bygge 6, job-000499) är på väg in:** versionen är skapad, texter, Nyheter och noter är uppladdade på 15 språk 23 dec, och nya skärmbilder på
+  11 språk. Kvar när timkvoten tillåter (`node asc/kvot.mjs`): bilderna för pl, tr, id, ms (`asc-app.mjs bilder --om --sprak pl,tr,id,ms`), Färgpaketets
+  granskningsbild, uppladdning av bygget, `asc-testflight.mjs`, `asc-app.mjs bygge` och `skicka`. App Store-bilderna byts med 1.0.1, så siffror före och efter går inte att jämföra rakt av.
 - **1.0 (bygge 1) granskas:** reviewSubmission `8066df75-96f6-4df0-90f1-b28f5fd3bd33`, WAITING_FOR_REVIEW, AFTER_APPROVAL,
   med de 6 första köpen. **Koppla inte om bygget och dra inte tillbaka inskicket.**
 - **Master är pushad till origin (22 dec kväll).** Ingen `version.json` finns på Pages, så inget går ut som självuppdatering. Skapa den inte förrän 1.0 är godkänd.
