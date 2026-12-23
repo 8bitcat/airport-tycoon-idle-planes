@@ -28,7 +28,7 @@ const FORLED = BUNDLE + '.';
 const LATSAS = Q.has('testkop');
 export const kanKopa = () => !!NP() || LATSAS;
 const priser = {};
-export const pris = (k) => priser[k] || PRODUKTER[k].usd;
+export const pris = (k) => priser[k] || (NP() ? '...' : PRODUKTER[k].usd);   // kopkollen: inget pris förrän App Store har svarat
 
 let ge = () => false, sett = () => false, minns = () => {}, ager = () => false;
 export function kopplaKop(o){ ge = o.ge; sett = o.sett; minns = o.minns; ager = o.ager; }
@@ -77,7 +77,7 @@ export async function aterstall(tyst = false){
 export function startaKop(nyhet){
   const np = NP(); if(!np) return;
   try { np.addListener?.('transactionUpdated', (tx) => { const k = boka(tx); if(k){ if(!pagar) try { st()?.h('kop'); } catch { /* inget */ } nyhet?.(k); } }); } catch { /* inget */ }
-  np.getProducts({ productIdentifiers: Object.keys(PRODUKTER).map(k => FORLED + k), productType: 'inapp' }).then((r) => {
+  np.getProducts({ productIdentifiers: Object.keys(PRODUKTER).map(k => FORLED + k), productType: 'inapp', vantaTills: true }).then((r) => {
     for(const pr of r?.products || []){ const k = String(pr.identifier || pr.productIdentifier || '').slice(FORLED.length);
       if(PRODUKTER[k] && pr.priceString) priser[k] = String(pr.priceString).replace(/[\u00a0\u202f\u2009]/g, ' '); }
     nyhet?.(null);
