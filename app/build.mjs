@@ -5,6 +5,7 @@
 //   node build.mjs       (körs av "npm run sync" och av ios-linux/bygg.sh steg 1)
 import fs from 'fs';
 import path from 'path';
+import { execFileSync } from 'child_process';
 import { fileURLToPath } from 'url';
 
 const APP = path.dirname(fileURLToPath(import.meta.url)), ROOT = path.resolve(APP, '..'), SPEL = path.join(ROOT, 'spel'), WWW = path.join(APP, 'www');
@@ -12,9 +13,12 @@ fs.rmSync(WWW, { recursive: true, force: true });
 fs.mkdirSync(WWW, { recursive: true });
 
 // spelet: index.html och js/ måste finnas; audio/ och assets/ följer med när de finns
+// Bara ljud som är incheckat i git får följa med (OMRITNING.md: oincheckat ljud är inte godkänt)
+const LJUD = new Set(execFileSync('git', ['ls-files', 'spel/audio'], { cwd: ROOT, encoding: 'utf8' }).split('\n').filter(Boolean).map((f) => path.join(ROOT, f)));
+const ljudOk = (src) => !src.startsWith(path.join(SPEL, 'audio') + path.sep) || fs.statSync(src).isDirectory() || LJUD.has(src) || (console.warn(`- ${path.relative(ROOT, src)} är inte incheckad och tas inte med`), false);
 for (const f of ['index.html', 'js', 'fonts', 'audio', 'assets']) {
   if (!fs.existsSync(path.join(SPEL, f))) { if (f === 'audio' || f === 'assets') { console.warn(`⚠ spel/${f} saknas än – hoppas över`); continue; } throw new Error(`saknas i spelet: spel/${f}`); }
-  fs.cpSync(path.join(SPEL, f), path.join(WWW, f), { recursive: true, filter: (src) => !/README\.md$|CREDITS\.md$/.test(src) && !/[\\/]_preview([\\/]|$)/.test(src) });
+  fs.cpSync(path.join(SPEL, f), path.join(WWW, f), { recursive: true, filter: (src) => ljudOk(src) && !/README\.md$|CREDITS\.md$/.test(src) && !/[\\/]_preview([\\/]|$)/.test(src) });
 }
 for (const f of ['privacy.html', 'support.html']) if (fs.existsSync(path.join(SPEL, f))) fs.copyFileSync(path.join(SPEL, f), path.join(WWW, f));
 

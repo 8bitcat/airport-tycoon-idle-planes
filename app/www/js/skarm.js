@@ -9,6 +9,7 @@ import * as shop from './shop.js';
 import * as rate from './rate.js';
 import * as notis from './notify.js';
 import { startaUppdatering } from './appupdate.js';
+import { nyheter, farg10 } from './nytt.js';
 import { vakna, spela, spelaMusik, ljudVal, sattLjud } from './ljud.js';
 import { VERSION, APPNAMN, STATS_APP } from './config.js';
 
@@ -625,7 +626,7 @@ function mButik(){
   if(T.mflik === 'kop'){
     // Startpaketet överst medan det gäller (rapporten u4/p1)
     const ordning = startpaketAktivt() && !s.ager.startpaket ? ['startpaket', 'helabolaget', 'forstaklass', 'nattflyg', 'fargpaket'] : ['helabolaget', 'forstaklass', 'nattflyg', 'fargpaket', 'startpaket'];
-    for(const k of ordning) if(k !== 'startpaket' || startpaketAktivt() || s.ager.startpaket || Q.has('allakop')) rader.push(iapRad(k));
+    for(const k of ordning) if(k === 'fargpaket' && !nyheter()) continue; else if(k !== 'startpaket' || startpaketAktivt() || s.ager.startpaket || Q.has('allakop')) rader.push(iapRad(k));
     rader.push((x, y, w) => { knapp(x, y + 14, w, 42, tr(['Restore purchases', 'Återställ köp']), aterstallKop, { farg: 'natt', ikon: 'aterstall', id: 'aterstall', size: 14 }); });
     rader.push((x, y, w) => txtBryt(tr(['One-time purchases, no subscriptions and no ads. Purchases follow your Apple account.', 'Engångsköp, inga prenumerationer och ingen reklam. Köpen följer ditt Apple-konto.']), x + 4, y + 10, w - 8, { size: 12, farg: INK2 }));
   } else if(T.mflik === 'biljetter'){
@@ -634,7 +635,7 @@ function mButik(){
     const myntFor = Math.max(500, Math.round((s.takt || 40) * 30));
     rader.push(biljettVara('mynt', tr(['{0} coins', '{0} mynt'], fmt(myntFor)), tr(['About half an hour of income.', 'Ungefär en halvtimmes intäkter.']), 50, () => { s.mynt += myntFor; spela('kassa'); h('vaxla'); }, 'vaxla'));
   } else {
-    for(const f of D.FARGVAL) rader.push((x, y, w) => {
+    for(const f of D.FARGVAL.filter(farg10)) rader.push((x, y, w) => {
       const har = s.farger.includes(f.id), vald = s.farg === f.id;
       rit(R.lapp(w >> 1, 35, vald), x, y); rit(R.planSida(0, f.id, 0), x + 8, y + 12);
       txt(tr(f.namn), x + 90, y + 26, { size: 14, bold: true, max: w - 194 });
@@ -716,11 +717,11 @@ function mMeny(){
   rader.push(vxl('ljud', tr(['Sounds', 'Ljud']), lv.effekter, () => sattLjud('effekter', !lv.effekter), 'mljud'));
   rader.push(vxl('notis', tr(['Notifications', 'Notiser']), notis.notiserPa(), () => notis.sattNotiser(!notis.notiserPa()), 'mnotis'));
   const pil = (ikon, t, fn, id, hoger = '›', kbw = 60) => (x, y, w) => rad(x, y, w, ikon, t, '', hoger, fn, { farg: 'natt', h: 52, kbw, id });
-  rader.push(pil('plan', tr(['Hangar', 'Hangaren']), () => oppna('hangar'), 'mhangar'));
+  if(nyheter()) rader.push(pil('plan', tr(['Hangar', 'Hangaren']), () => oppna('hangar'), 'mhangar'));
   rader.push(pil('sprak', tr(['Language', 'Språk']), () => oppna('sprak'), 'msprak', sprakNamn(), 128));
   rader.push(pil('kompis', tr(['Friends', 'Kompisar']), () => { oppna('kompisar'); notis.vanner?.lista?.(); }, 'mkomp'));
   rader.push(pil('spel', tr(['More games from 8bitcat', 'Fler spel från 8bitcat']), () => oppna('fler'), 'mfler'));
-  rader.push(pil('dela', tr(['Share my airport', 'Dela min flygplats']), () => { T.delaVantar = true; }, 'mdelabild'));
+  if(nyheter()) rader.push(pil('dela', tr(['Share my airport', 'Dela min flygplats']), () => { T.delaVantar = true; }, 'mdelabild'));
   rader.push(pil('dela', tr(['Invite a friend', 'Bjud in en vän']), () => rate.dela(), 'mdela'));
   rader.push(pil('betyg', tr(['Rate the game', 'Betygsätt spelet']), () => rate.betygLank(), 'mbetyg'));
   rader.push(pil('info', tr(['Show the guide again', 'Visa guiden igen']), () => { S().guide = { steg: 0, klar: false }; V.guideFolk = 0; T.forstaIntakt = null; stang(); W.spara(); }, 'mguide'));
@@ -831,7 +832,7 @@ function mNiva(){
 }
 // Första klass efter «Härligt!» på nivå 3 och 5, en gång per nivå (p3); visaNytt kommer när rutan stängs
 function fkVidNiva(n){
-  const s = S(); if((n !== 3 && n !== 5) || W.forstaKlass() || (s.erbj['fk' + n])) return false;
+  const s = S(); if(!nyheter() || (n !== 3 && n !== 5) || W.forstaKlass() || (s.erbj['fk' + n])) return false;
   s.erbj['fk' + n] = NU(); W.spara(); h('fk_niva_visad', { niva: n });
   T.efterStang = () => visaNytt(n); oppna('erbj', { k: 'forstaklass', niva: n }); return true;
 }
@@ -874,7 +875,7 @@ function ritaNyPil(){
 // ================= röntgen: hitta det förbjudna (rapporten s1) =================
 // Var 90:e sekund när någon står i säkerhetskontrollen: ett tryck visar en väska i röntgen i 10 s. Rätt sak = biljetter.
 const FORBJUDET = { sax: ['the scissors', 'saxen'], flaska: ['the big bottle', 'den stora flaskan'] };
-const rontgenRedo = () => { const s = S(); return s.guide.klar && s.kontroller > 0 && V.t - (T.rontgenSist ?? -30) > 90 && V.kon.some(k => k?.fig); };
+const rontgenRedo = () => { const s = S(); return nyheter() && s.guide.klar && s.kontroller > 0 && V.t - (T.rontgenSist ?? -30) > 90 && V.kon.some(k => k?.fig); };
 function startaRontgen(){
   const fel = Object.keys(FORBJUDET), mal = fel[(Math.random() * fel.length) | 0];
   const ovr = Object.keys(R.XRAY).filter(k => !FORBJUDET[k]).sort(() => Math.random() - 0.5).slice(0, 5);

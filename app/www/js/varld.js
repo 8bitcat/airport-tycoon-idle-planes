@@ -7,6 +7,7 @@ import { T as tr } from './i18n.js';
 import * as D from './data.js';
 import { KARTA as K, gateX, diskX, kontrollX, BUTIK, PLANMATT, BAND, UTLOPP, VAGN, KO, koMitt } from './ritning.js';
 import { NYCKEL } from './config.js';
+import { nyheter } from './nytt.js';
 import { nyResenar, personal, GULDVASKA } from './folk.js';
 
 export const NU = () => Date.now();
@@ -42,7 +43,7 @@ export function ladda(){
   return forsta;
 }
 // Flytta till nästa flygplats (s2): framstegen nollas, köp, färger, biljetter och dagliga saker följer med
-export const nastaFlygplats = () => D.FLYGPLATSER[(S.fp || 0) + 1] || null;
+export const nastaFlygplats = () => !nyheter() ? null : D.FLYGPLATSER[(S.fp || 0) + 1] || null;
 export function flyttaFlygplats(){
   if(!S.varldKlar || !nastaFlygplats()) return false;
   const behall = ['biljetter', 'ager', 'farger', 'farg', 'guide', 'dag', 'uppdrag', 'sessioner', 'dagar', 'forsta', 'tx', 'notisFragad', 'skapad', 'erbj', 'turbo', 'charter', 'ev', 'vk', 'modell'];
@@ -68,7 +69,7 @@ export const nattflyg = () => !!(S.ager.nattflyg || S.ager.helabolaget);
 export const turbo = () => S.turbo > NU();
 // Händelsen Veckans resmål (s6): måndag–onsdag, skicka HANDELSE_MAL flyg till veckans resmål och vinn färgen Solnedgång
 export function handelse(){
-  if(!S.guide.klar || !S.rutter.length) return null;
+  if(!nyheter() || !S.guide.klar || !S.rutter.length) return null;
   const dag = Math.floor(NU() / 864e5 + 3) % 7; if(dag > 2) return null;
   const v = veckaNr(); if(!S.ev || S.ev.v !== v) S.ev = { v, n: 0, klar: false, sagt: false };
   const slut = (Math.floor(NU() / 864e5 + 3) - dag + 3 - 3) * 864e5;
@@ -85,8 +86,9 @@ export function biljettMult(rutt){
 }
 // Natt och väder (rapporten s4): natten följer klockan, vädret byts varannan timme. Regn och snö gör flygen 10 % långsammare.
 const VQ = new URLSearchParams(typeof location !== 'undefined' ? location.search : '');
-export function natt(){ if(VQ.has('natt')) return +VQ.get('natt') || 1; const h = new Date().getHours(); return h >= 21 || h < 6 ? 1 : h >= 19 || h < 7 ? 0.5 : 0; }
+export function natt(){ if(!nyheter()) return 0; if(VQ.has('natt')) return +VQ.get('natt') || 1; const h = new Date().getHours(); return h >= 21 || h < 6 ? 1 : h >= 19 || h < 7 ? 0.5 : 0; }
 export function vader(){
+  if(!nyheter()) return 'klart';
   if(VQ.has('vader')) return VQ.get('vader');
   const k = Math.floor(NU() / 7200e3), r = Math.abs(Math.sin(k * 12.9898 + 4.1) * 43758.5453) % 1, m = new Date().getMonth();
   const fp = D.FLYGPLATSER[S.fp || 0]?.mark, vinter = m >= 10 || m <= 2 || fp === 'sno';
@@ -230,7 +232,7 @@ function stigAv(bil){
     const p = V.plan[g], vikt = D.PLAN[p.klass].pax / D.PLAN[p.klass].figurer;
     const f = ny_fig(bil.x - 4 + i * 3, K.GATA + 10, { gate: g, vikt, look: utseende(p.charter), charter: !!p.charter, vant: i * 0.35 });
     // VIP med guldväska (s5): ×5 om den checkas in inom 25 s från bussen
-    if(S.guide.klar && !p.charter && S.niva >= 2 && Math.random() < 0.05 && !V.folk.some(x => x.vip && !x.vipKlar)){ f.vip = true; f.look = { ...f.look, vaska: GULDVASKA, hatt: 2 }; pa('vip', f); }
+    if(nyheter() && S.guide.klar && !p.charter && S.niva >= 2 && Math.random() < 0.05 && !V.folk.some(x => x.vip && !x.vipKlar)){ f.vip = true; f.look = { ...f.look, vaska: GULDVASKA, hatt: 2 }; pa('vip', f); }
     f.mal = [[96, K.V3 + 6], [96, K.V3 - 4]];
     f.lage = 'tillKo';
     if(!S.guide.klar) V.guideFolk++;
@@ -369,7 +371,7 @@ function uppdateraVagn(dt){
       if(Math.abs(v.x - mx) < 0.5){ v.x = mx; v.lage = 'lossar'; v.t = 0.3; }
       else { v.dir = mx < v.x ? 2 : 3; v.x += Math.sign(mx - v.x) * Math.min(Math.abs(mx - v.x), fart * dt);
         // ibland trillar en väska av (s3): spelaren trycker på den för biljetter, annars går den tillbaka till utloppet
-        if(!v.tappat && S.guide.klar && v.last.length >= 2 && Math.random() < dt * 0.1){ v.tappat = true; const b = vaska(v.last.pop());
+        if(nyheter() && !v.tappat && S.guide.klar && v.last.length >= 2 && Math.random() < dt * 0.1){ v.tappat = true; const b = vaska(v.last.pop());
           if(b){ b.lage = 'hopp'; b.h = { x0: b.x, y0: b.y, x1: v.x + (v.dir === 3 ? -18 : 18), y1: VAGN.y + 2, t: 0, dur: 0.4, next: 'tappad' }; b.t = 10; pa('tappad', b); } } }
       break; }
     case 'lossar': {
