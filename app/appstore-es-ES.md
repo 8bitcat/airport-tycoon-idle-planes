@@ -47,7 +47,7 @@ MÁS POR DESCUBRIR
 UN LUGAR TRANQUILO AL QUE VOLVER
 Los aviones siguen volando mientras no estás, cada día te espera un regalo, la torre de control tiene tres misiones para ti y una vez al día aterriza un chárter lleno de turistas. Partidas cortas, con una mano y en vertical.
 
-Pixel art dibujado a mano y una banda sonora acústica relajante.
+Pixel art dibujado a mano.
 
 Sin anuncios, sin cajas de botín y sin rastreo. Puedes llegar a los diez niveles sin pagar. Compras opcionales: Pack de inicio, Primera clase, Vuelos nocturnos, Toda la aerolínea, Bolsillo de billetes, Pack de colores y Fajo de billetes.
 

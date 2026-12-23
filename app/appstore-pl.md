@@ -48,7 +48,7 @@ WIĘCEJ DO ODKRYCIA
 SPOKOJNE MIEJSCE, DO KTÓREGO SIĘ WRACA
 Samoloty latają dalej, gdy cię nie ma, codziennie czeka prezent, wieża kontroli ma dla ciebie trzy misje, a raz dziennie ląduje czarter pełen wczasowiczów. Krótkie sesje, jedna ręka, pionowy ekran.
 
-Ręcznie rysowana grafika pikselowa i spokojna, akustyczna muzyka.
+Ręcznie rysowana grafika pikselowa.
 
 Bez reklam, bez skrzynek z losowymi nagrodami i bez śledzenia. Wszystkie dziesięć poziomów można osiągnąć bez płacenia. Opcjonalne zakupy: Pakiet Startowy, Pierwsza Klasa, Nocne Loty, Cała Linia Lotnicza, Garść Biletów, Pakiet kolorów i Paczka Biletów.
 

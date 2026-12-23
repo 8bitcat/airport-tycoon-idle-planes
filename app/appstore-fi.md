@@ -48,7 +48,7 @@ LISÄÄ LÖYDETTÄVÄÄ
 RAUHALLINEN PAIKKA, JOHON PALATA
 Koneet lentävät, vaikka olisit poissa, joka päivä odottaa lahja, lennonjohtotornissa on sinulle kolme tehtävää ja kerran päivässä laskeutuu tilauslento täynnä lomalaisia. Lyhyitä pelihetkiä, yhdellä kädellä, pystyasennossa.
 
-Käsin piirrettyä pikseligrafiikkaa ja rentoa akustista musiikkia.
+Käsin piirrettyä pikseligrafiikkaa.
 
 Ei mainoksia, ei lootbokseja eikä seurantaa. Kaikki kymmenen tasoa voi saavuttaa maksamatta. Vapaaehtoiset ostot: Aloituspaketti, Ensiluokka, Yölennot, Koko lentoyhtiö, Lipputasku, Väripaketti ja Lippunippu.
 

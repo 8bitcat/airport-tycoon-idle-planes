@@ -15,8 +15,11 @@ fs.mkdirSync(WWW, { recursive: true });
 // spelet: index.html och js/ måste finnas; audio/ och assets/ följer med när de finns
 // Bara ljud som är incheckat i git får följa med (OMRITNING.md: oincheckat ljud är inte godkänt)
 const LJUD = new Set(execFileSync('git', ['ls-files', 'spel/audio'], { cwd: ROOT, encoding: 'utf8' }).split('\n').filter(Boolean).map((f) => path.join(ROOT, f)));
+const AI_LJUD = /export const AI_LJUD = true;/.test(fs.readFileSync(path.join(SPEL, 'js', 'config.js'), 'utf8'));   // Carls godkännande, se config.js
+if (!AI_LJUD) console.log('- spel/audio väntar på Carls godkännande och tas inte med (syntljuden används)');
 const ljudOk = (src) => !src.startsWith(path.join(SPEL, 'audio') + path.sep) || fs.statSync(src).isDirectory() || LJUD.has(src) || (console.warn(`- ${path.relative(ROOT, src)} är inte incheckad och tas inte med`), false);
 for (const f of ['index.html', 'js', 'fonts', 'audio', 'assets']) {
+  if (f === 'audio' && !AI_LJUD) continue;
   if (!fs.existsSync(path.join(SPEL, f))) { if (f === 'audio' || f === 'assets') { console.warn(`⚠ spel/${f} saknas än – hoppas över`); continue; } throw new Error(`saknas i spelet: spel/${f}`); }
   fs.cpSync(path.join(SPEL, f), path.join(WWW, f), { recursive: true, filter: (src) => ljudOk(src) && !/README\.md$|CREDITS\.md$/.test(src) && !/[\\/]_preview([\\/]|$)/.test(src) });
 }
@@ -51,5 +54,6 @@ const cdn = [];
 })(path.join(WWW, 'js'));
 if (cdn.length) console.warn(`⚠ spelkoden hämtar från CDN (fungerar inte utan nät):\n  ${cdn.join('\n  ')}`);
 
+if (!AI_LJUD && fs.readdirSync(WWW, { recursive: true }).some((f) => /\.(m4a|mp3|wav|ogg|aac)$/i.test(String(f)))) throw new Error('ljudfiler i app/www fast AI-ljudet inte är godkänt');
 const antal = (function n(d) { let k = 0; for (const e of fs.readdirSync(d, { withFileTypes: true })) k += e.isDirectory() ? n(path.join(d, e.name)) : 1; return k; })(WWW);
 console.log(`✓ app/www byggd: ${antal} filer`);

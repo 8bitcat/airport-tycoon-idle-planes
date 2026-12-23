@@ -48,7 +48,7 @@ MERE AT OPDAGE
 ET ROLIGT STED AT VENDE TILBAGE TIL
 Flyene flyver videre, mens du er væk, der venter en gave hver dag, kontroltårnet har tre opgaver til dig, og en gang om dagen lander et charterfly fuld af feriegæster. Korte spilsessioner, én hånd, stående skærm.
 
-Håndtegnet pixelkunst og et afslappet akustisk soundtrack.
+Håndtegnet pixelkunst.
 
 Ingen reklamer, ingen lootbokse og ingen sporing. Alle ti niveauer kan nås uden at betale. Valgfrie køb: Startpakke, Første Klasse, Natflyvninger, Hele Flyselskabet, Billetlomme, Farvepakken og Billetbundt.
 

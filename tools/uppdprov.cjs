@@ -12,10 +12,11 @@ const TYP = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; char
 const server = (m) => new Promise(r => { const s = http.createServer((q, a) => { const f = path.join(m, decodeURIComponent(q.url.split('?')[0])); if(!f.startsWith(m) || !fs.existsSync(f) || fs.statSync(f).isDirectory()){ a.writeHead(404); return a.end(); }
   a.writeHead(200, { 'Content-Type': TYP[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(a); }).listen(0, '127.0.0.1', () => r(s)); });
 (async () => {
+  const LJUD = /AI_LJUD = true/.test(fs.readFileSync(path.join(UT, 'ny', 'js', 'config.js'), 'utf8')), ljud = fs.readdirSync(path.join(UT, 'ny'), { recursive: true }).filter(f => /\.(m4a|mp3|wav|ogg|aac)$/i.test(f)); const ljudhamtning = [];
   const fel = [], koll = (n, ok) => { console.log((ok ? '✓ ' : '✗ ') + n); if(!ok) fel.push(n); };
   const sg = await server(path.join(UT, 'gammal')), sn = await server(path.join(UT, 'ny')), b = await chromium.launch({ channel: 'msedge', args: ['--use-angle=d3d11'] });
   const sida = async (srv, info, spar, q = '') => { const c = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 }), p = await c.newPage();
-    p.on('pageerror', e => fel.push(`${info?.version || 'webb'}: ${e.message}`)); await p.route(/8bitcat\.(io|github\.io)|github\.io/, r => r.fulfill({ status: 503, body: '' }));
+    p.on('request', r => { if(srv === sn && /\/audio\//.test(r.url())) ljudhamtning.push(r.url()); }); p.on('pageerror', e => fel.push(`${info?.version || 'webb'}: ${e.message}`)); await p.route(/8bitcat\.(io|github\.io)|github\.io/, r => r.fulfill({ status: 503, body: '' }));
     await p.addInitScript(([info, spar]) => { if(spar && !sessionStorage.x){ sessionStorage.x = 1; localStorage.setItem('idleplanes.spar', spar); }
       if(info) window.Capacitor = { isNativePlatform: () => true, getPlatform: () => 'ios', Plugins: { App: { getInfo: async () => info, addListener: async () => ({ remove(){} }) } } }; }, [info, spar]);
     await p.goto(`http://127.0.0.1:${srv.address().port}/index.html?notch=1&lang=sv${q}`); await p.waitForFunction(() => window.SPEL, null, { timeout: 30000 }); return p; };
@@ -28,6 +29,7 @@ const server = (m) => new Promise(r => { const s = http.createServer((q, a) => {
     const s = await p.evaluate(() => { const s = SPEL.S(); return { niva: s.niva, mynt: s.mynt, rutter: s.rutter.length, fk: s.ager.forstaklass, avg: s.avg }; });
     koll(`${n}: sparfilen följer med (nivå ${s.niva}, ${Math.round(s.mynt)} mynt, ${s.avg} flyg)`, s.niva === G.niva && s.mynt >= G.mynt - 1 && s.rutter === 7 && s.fk && s.avg >= G.avg);
     await p.evaluate(() => { SPEL.T.modal = null; SPEL.T.toast = null; }); await p.waitForTimeout(400); await p.screenshot({ path: path.join(UT, `${n}-karta.png`) });
+    await p.mouse.click(195, 500); await p.waitForTimeout(300);   // väcker ljudet
     const ids = async (m, flik) => { await p.evaluate(([m, f]) => { SPEL.oppna(m); if(f) SPEL.T.mflik = f; }, [m, flik]); await p.waitForTimeout(400); await p.screenshot({ path: path.join(UT, `${n}-${m}${flik || ''}.png`) });
       return (await p.evaluate(() => SPEL.kn())).map(k => k.id || ''); };
     koll(`${n}: Färgpaketet i butiken ${ny ? 'syns' : 'dolt'}`, (await ids('butik', 'kop')).includes('iapfargpaket') === ny);
@@ -38,5 +40,6 @@ const server = (m) => new Promise(r => { const s = http.createServer((q, a) => {
     await p.waitForTimeout(500); const skylt = await p.evaluate(() => SPEL.S().niva); koll(`${n}: spelet rullar vidare (nivå ${skylt})`, skylt >= 8);
     await p.close();
   }
+  koll(`ljud: ${ljud.length} ljudfiler i paketet, ${ljudhamtning.length} hämtningar (AI-ljudet ${LJUD ? 'på' : 'av'})`, LJUD || (!ljud.length && !ljudhamtning.length));
   await b.close(); sg.close(); sn.close(); console.log(fel.length ? 'FEL:\n' + fel.join('\n') : 'inga fel'); process.exit(fel.length ? 1 : 0);
 })();

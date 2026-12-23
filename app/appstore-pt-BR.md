@@ -48,7 +48,7 @@ MAIS PARA DESCOBRIR
 UM LUGAR TRANQUILO PARA VOLTAR
 Os aviões continuam voando enquanto você está fora, um presente espera por você todo dia, a torre de controle tem três missões para você e um voo fretado cheio de turistas pousa uma vez por dia. Sessões curtas, uma mão, modo retrato.
 
-Pixel art desenhada à mão e uma trilha sonora acústica relaxante.
+Pixel art desenhada à mão.
 
 Sem anúncios, sem caixas de recompensa e sem rastreamento. Todos os dez níveis podem ser alcançados sem pagar. Compras opcionais: Pacote inicial, Primeira classe, Voos noturnos, A companhia inteira, Bolso de passagens, Pacote de cores e Pilha de passagens.
 

@@ -48,7 +48,7 @@ KEŞFEDECEK DAHA ÇOK ŞEY
 DÖNMEK İSTEYECEĞİN SAKİN BİR YER
 Sen yokken uçaklar uçmaya devam eder, her gün bir hediye bekler, kontrol kulesinin sana üç görevi var ve her gün tatilcilerle dolu bir çarter uçağı iner. Kısa oturumlar, tek el, dikey ekran.
 
-El çizimi piksel sanatı ve rahatlatıcı akustik müzik.
+El çizimi piksel sanatı.
 
 Reklam yok, ganimet kutusu yok, takip yok. On seviyenin hepsine ödeme yapmadan ulaşılabilir. İsteğe bağlı satın alımlar: Başlangıç Paketi, Birinci Sınıf, Gece Uçuşları, Tüm Havayolu, Bilet Cebi, Renk paketi ve Bilet Destesi.
 

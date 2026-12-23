@@ -49,7 +49,7 @@ MORE TO DISCOVER
 A CALM PLACE TO COME BACK TO
 The planes keep flying while you are away, a gift waits every day, the control tower has three missions for you and a charter plane full of holidaymakers lands once a day. Short sessions, one hand, portrait.
 
-Hand-drawn pixel art and a relaxed acoustic soundtrack.
+Hand-drawn pixel art.
 
 No ads, no loot boxes and no tracking. All ten levels can be reached without paying. Optional purchases: Starter Pack, First Class, Night Flights, The Whole Airline, Ticket Pocket, Livery Pack and Ticket Bundle.
 

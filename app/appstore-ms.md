@@ -48,7 +48,7 @@ LAGI UNTUK DITEROKAI
 TEMPAT TENANG UNTUK KEMBALI
 Pesawat terus terbang semasa kamu tiada, hadiah menanti setiap hari, menara kawalan ada tiga misi untuk kamu dan sebuah pesawat carter penuh pelancong mendarat sekali sehari. Sesi pendek, sebelah tangan, skrin menegak.
 
-Seni piksel lukisan tangan dan muzik akustik yang santai.
+Seni piksel lukisan tangan.
 
 Tiada iklan, tiada kotak rampasan dan tiada penjejakan. Kesemua sepuluh tahap boleh dicapai tanpa membayar. Pembelian pilihan: Pek Permulaan, Kelas Pertama, Terbang Malam, Seluruh Syarikat Penerbangan, Poket Tiket, Pek warna dan Berkas Tiket.
 

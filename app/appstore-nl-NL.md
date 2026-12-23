@@ -48,7 +48,7 @@ NOG MEER TE ONTDEKKEN
 EEN RUSTIGE PLEK OM NAAR TERUG TE KEREN
 De vliegtuigen blijven vliegen terwijl je weg bent, er wacht elke dag een cadeau, de verkeerstoren heeft drie missies voor je en één keer per dag landt er een chartervliegtuig vol vakantiegangers. Korte sessies, met één hand, staand scherm.
 
-Met de hand getekende pixelart en een ontspannen akoestische soundtrack.
+Met de hand getekende pixelart.
 
 Geen advertenties, geen lootboxen en geen tracking. Alle tien niveaus zijn te halen zonder te betalen. Optionele aankopen: Startpakket, Eerste Klas, Nachtvluchten, De Hele Airline, Ticketzakje, Kleurenpakket en Ticketbundel.
 

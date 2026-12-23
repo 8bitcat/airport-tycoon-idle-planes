@@ -48,7 +48,7 @@ MER Å OPPDAGE
 ET ROLIG STED Å KOMME TILBAKE TIL
 Flyene fortsetter å fly mens du er borte, en gave venter hver dag, kontrolltårnet har tre oppdrag til deg, og en gang om dagen lander et charterfly fullt av feriefolk. Korte økter, én hånd, stående skjerm.
 
-Håndtegnet pikselkunst og et avslappet akustisk lydspor.
+Håndtegnet pikselkunst.
 
 Ingen reklame, ingen lootbokser og ingen sporing. Alle ti nivåene kan nås uten å betale. Valgfrie kjøp: Startpakke, Første klasse, Nattfly, Hele flyselskapet, Billettlomme, Fargepakken og Billettbunke.
 

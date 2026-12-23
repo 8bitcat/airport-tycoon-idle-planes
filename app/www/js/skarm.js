@@ -11,7 +11,7 @@ import * as notis from './notify.js';
 import { startaUppdatering } from './appupdate.js';
 import { nyheter, farg10 } from './nytt.js';
 import { vakna, spela, spelaMusik, ljudVal, sattLjud } from './ljud.js';
-import { VERSION, APPNAMN, STATS_APP } from './config.js';
+import { VERSION, APPNAMN, STATS_APP, AI_LJUD } from './config.js';
 
 const cv = document.getElementById('spel'), g = cv.getContext('2d');
 const K = R.KARTA;
@@ -713,7 +713,7 @@ function mMeny(){
   ruta(tr(['Menu', 'Meny']), 772);
   const lv = ljudVal(), rader = [];
   const vxl = (ikon, t, pa, fn, id) => (x, y, w) => rad(x, y, w, ikon, t, '', pa ? tr(['On', 'På']) : tr(['Off', 'Av']), fn, { farg: pa ? 'gron' : 'gra', id, h: 52, kbw: 80 });
-  rader.push(vxl('musik', tr(['Music', 'Musik']), lv.musik, () => { sattLjud('musik', !lv.musik); if(!lv.musik) spelaMusik('terminal', true); }, 'mmusik'));
+  if(AI_LJUD) rader.push(vxl('musik', tr(['Music', 'Musik']), lv.musik, () => { sattLjud('musik', !lv.musik); if(!lv.musik) spelaMusik('terminal', true); }, 'mmusik'));
   rader.push(vxl('ljud', tr(['Sounds', 'Ljud']), lv.effekter, () => sattLjud('effekter', !lv.effekter), 'mljud'));
   rader.push(vxl('notis', tr(['Notifications', 'Notiser']), notis.notiserPa(), () => notis.sattNotiser(!notis.notiserPa()), 'mnotis'));
   const pil = (ikon, t, fn, id, hoger = '›', kbw = 60) => (x, y, w) => rad(x, y, w, ikon, t, '', hoger, fn, { farg: 'natt', h: 52, kbw, id });

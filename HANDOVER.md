@@ -18,7 +18,10 @@ https://airport.8bitcat.io (servertestet godkänt). Koncept: `KONCEPT.md`.
   - **Bygge 5 (job-000426)** har omritningen, ny appikon och ny startbild. VALID, IN_BETA_TESTING, Carl INSTALLED (22 dec kl. 19:02), inskickskoll 0 fel/0 varningar.
   - **Till 1.0.1:** ny appikon, nya produktbilder på 15 språk (`app/store/skarmbilder`) och granskningsbilden för köpen, allt i den nya grafiken.
   - Efterbilder: `node tools/omritning.cjs efter '<regex>'` (LANGX, W, H, UTX, N). Provark: `node tools/ark.cjs plan folk ikoner saker ui ikon`.
-- **AI-ljudet är klart** (jobb 354, commit bc32300 + valet 7f5b17c): 1 låt + 16 effekter i `spel/audio`.
+- **AI-ljudet väntar på Carls godkännande (23 dec).** 1 låt + 16 effekter ligger i `spel/audio` (bc32300, 7f5b17c), men
+  `AI_LJUD = false` i `spel/js/config.js` stänger av dem: bara syntljuden hörs, musikknappen är dold och `app/build.mjs` tar inte med
+  filerna. Säger Carl ja: skriv det i BESLUT.md, sätt `AI_LJUD = true` och lägg tillbaka musiken i butikstexten. AI-ljudet har legat i
+  TestFlight 1.0 (3), (4) och (5) och på den olänkade webbadressen `/spel/` från 22 dec 19:36, aldrig i App Store.
 - **Rapporten** https://kingensdator.taildec823.ts.net/rapport/airport-tycoon-idle-planes/ : 37/39 klara
   (`framsteg.mjs --rapport airport-tycoon-idle-planes`). Kvar:
   - **p5 Produktsidan:** nya bilder i `app/store/skarmbilder/<språk>/` (storebilder.cjs alla, 22 dec). De kan inte laddas upp

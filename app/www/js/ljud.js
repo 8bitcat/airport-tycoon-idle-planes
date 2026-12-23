@@ -1,7 +1,7 @@
 // Ljudet i flygplatsen. Musiken och effekterna i audio/ är gjorda med den lokala AI:n (tools/ljud/: ACE-Step och
 // Stable Audio Open). WebAudio spelar dem. Innan en fil har laddats hörs en kort ton, så att tryck alltid låter.
 // Obs: Capacitor svarar status 0 på lokala filer, därför godtas både ok och 0.
-import { NYCKEL } from './config.js';
+import { NYCKEL, AI_LJUD } from './config.js';
 
 const LAGER = NYCKEL + '.ljud';
 const val = (() => { const v = { musik: true, effekter: true }; try { Object.assign(v, JSON.parse(localStorage.getItem(LAGER) || '{}')); } catch { /* inget */ } return v; })();
@@ -26,7 +26,7 @@ export function vakna(){
   try { ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch { ctx = null; return; }
   musikVol = ctx.createGain(); musikVol.gain.value = val.musik ? VOL_M : 0; musikVol.connect(ctx.destination);
   effVol = ctx.createGain(); effVol.gain.value = val.effekter ? VOL_E : 0; effVol.connect(ctx.destination);
-  fetch('audio/manifest.json').then(r => (r.ok || r.status === 0) ? r.json() : {}).catch(() => ({})).then(m => {
+  if(AI_LJUD) fetch('audio/manifest.json').then(r => (r.ok || r.status === 0) ? r.json() : {}).catch(() => ({})).then(m => {
     lista = m || {}; Object.keys(lista.sfx || {}).forEach(n => las('sfx', n)); if(villHa) spelaMusik(villHa, true); });
 }
 // reservtoner: [startfrekvens, slutfrekvens, längd, vågform]

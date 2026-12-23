@@ -47,7 +47,7 @@ ALTRO DA SCOPRIRE
 UN POSTO TRANQUILLO DOVE TORNARE
 Gli aerei continuano a volare mentre sei via, ogni giorno ti aspetta un regalo, la torre di controllo ha tre missioni per te e una volta al giorno atterra un charter pieno di vacanzieri. Partite brevi, una mano, in verticale.
 
-Pixel art disegnata a mano e una colonna sonora acustica rilassante.
+Pixel art disegnata a mano.
 
 Niente pubblicità, niente loot box e nessun tracciamento. Tutti e dieci i livelli si raggiungono senza pagare. Acquisti facoltativi: Pacchetto iniziale, Prima classe, Voli notturni, Tutta la compagnia, Taschino di biglietti, Pacchetto colori e Blocco di biglietti.
 

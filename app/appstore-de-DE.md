@@ -47,7 +47,7 @@ NOCH MEHR ZU ENTDECKEN
 EIN RUHIGER ORT ZUM ZURÜCKKOMMEN
 Die Flugzeuge fliegen weiter, während du weg bist, jeden Tag wartet ein Geschenk, der Tower hat drei Aufträge für dich und einmal am Tag landet ein Charterflug voller Urlauber. Kurze Runden, eine Hand, Hochformat.
 
-Handgezeichnete Pixelgrafik und entspannte Akustikmusik.
+Handgezeichnete Pixelgrafik.
 
 Keine Werbung, keine Lootboxen und kein Tracking. Alle zehn Stufen sind ohne Bezahlen erreichbar. Optionale Käufe: Startpaket, Erste Klasse, Nachtflüge, Die ganze Airline, Tickettasche, Farbpaket und Ticketbündel.
 

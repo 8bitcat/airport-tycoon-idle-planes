@@ -47,7 +47,7 @@ ENCORE PLUS À DÉCOUVRIR
 UN ENDROIT CALME OÙ REVENIR
 Les avions continuent de voler pendant ton absence, un cadeau t’attend chaque jour, la tour de contrôle a trois missions pour toi et un charter plein de vacanciers atterrit une fois par jour. Parties courtes, à une main, en mode portrait.
 
-Pixel art dessiné à la main et musique acoustique relaxante.
+Pixel art dessiné à la main.
 
 Sans pub, sans loot boxes et sans pistage. Les dix niveaux sont accessibles sans payer. Achats facultatifs : Pack de départ, Première classe, Vols de nuit, Toute la compagnie, Poche de billets, Pack de couleurs et Liasse de billets.
 

@@ -48,7 +48,7 @@ MER ATT UPPTÄCKA
 ETT LUGNT STÄLLE ATT KOMMA TILLBAKA TILL
 Planen fortsätter att flyga medan du är borta, en gåva väntar varje dag, flygledartornet har tre uppdrag åt dig och ett charterplan fullt av semesterfirare landar en gång om dagen. Korta stunder, en hand, stående skärm.
 
-Handritad pixelgrafik och lugn akustisk musik.
+Handritad pixelgrafik.
 
 Ingen reklam, inga slumplådor och ingen spårning. Alla tio nivåer går att nå utan att betala. Köp som går att välja: Startpaketet, Första klass, Nattflyg, Hela flygbolaget, Biljettfickan, Färgpaketet och Biljettbunten.
 
