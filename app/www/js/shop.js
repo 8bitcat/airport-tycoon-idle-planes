@@ -12,7 +12,7 @@ export const PRODUKTER = {
   helabolaget: { usd: '$24.99', kr: 249, once: true, ikon: 'krona', namn: ['The Whole Airline', 'Hela flygbolaget'],
     text: ['First Class and Night Flights, all airline colours and 8,000 tickets.', 'Första klass och Nattflyg, alla flygbolagsfärger och 8 000 biljetter.'], marke: ['Everything', 'Allt'] },
   forstaklass: { usd: '$4.99', kr: 49, once: true, ikon: 'stol', namn: ['First Class', 'Första klass'],
-    text: ['Double ticket income, forever.', 'Dubbla biljettintäkter, för alltid.'], marke: ['Most popular', 'Populärast'] },
+    text: ['Double ticket income, forever.', 'Dubbla biljettintäkter, för alltid.'] },
   nattflyg: { usd: '$5.99', kr: 59, once: true, ikon: 'mane', namn: ['Night Flights', 'Nattflyg'],
     text: ['Flights keep earning for 24 hours while you are away, instead of 8.', 'Flygen tjänar i 24 timmar medan du är borta, i stället för 8.'] },
   startpaket: { usd: '$1.99', kr: 19, once: true, ikon: 'plan', namn: ['Starter Pack', 'Startpaketet'],

@@ -4,6 +4,7 @@ import { T as tr, SPRAK, SPRAKEN, sprakNamn, bytSprak, liten as gemen } from './
 import * as D from './data.js';
 import * as R from './ritning.js';
 import * as W from './varld.js';
+import { KABIN } from './balans.js';
 import { liten as figur, siv, vaska as vaskBild, FOT, SIVFOT } from './folk.js';
 import * as shop from './shop.js';
 import * as rate from './rate.js';
@@ -107,9 +108,9 @@ W.nar((n, d) => {
   else if(n === 'avgang'){ spela('kassa'); }
   else if(n === 'uppdragKlart'){ toast(tr(['Mission complete! Collect the tickets at the control tower.', 'Uppdraget är klart! Hämta biljetterna i flygledartornet.']), 'uppdrag'); }
   else if(n === 'uppdragBonus'){ toast(tr(['All three missions done: +25 tickets!', 'Alla tre uppdragen klara: +25 biljetter!']), 'biljett'); }
-  else if(n === 'niva'){ spela('fanfar'); konfetti(90); oppna('niva', { niva: d }); h('niva_upp', { plats: 'niva' + d }); rate.gladStund('niva' + d, W.speldagar()); }
+  else if(n === 'niva'){ spela('fanfar'); konfetti(90); oppna('niva', { niva: d }); h('niva_upp', { plats: 'niva' + d }); window.balans8?.niva(d); rate.gladStund('niva' + d, W.speldagar()); }
   else if(n === 'varldKlar'){ spela('fanfar'); konfetti(120); oppna('varldKlar'); h('varld_klar'); }
-  else if(n === 'saknar'){ if(d === 'biljetter'){ toast(tr(['Not enough tickets.', 'Inte tillräckligt med biljetter.']), 'biljett'); oppna('butik', null, 'biljetter'); } else { spela('oj'); toast(ingaMynt(), 'mynt'); } }
+  else if(n === 'saknar'){ if(d === 'biljetter'){ window.balans8?.valutaSlut(); toast(tr(['Not enough tickets.', 'Inte tillräckligt med biljetter.']), 'biljett'); oppna('butik', null, 'biljetter'); } else { spela('oj'); toast(ingaMynt(), 'mynt'); } }
   else if(n === 'byggt'){ spela('bygg'); konfetti(24);
     if(d === 'kontroll' && S().kontroller === 1 && S().guide.klar){ startaKoLage(); toast(tr(['The security queue has room for 4. Drag from its end to build it out!', 'Säkerhetskön har plats för 4. Dra från slutet för att bygga ut den!']), 'skanner'); } }
   else if(n === 'koFull'){ if(!T.koLage && S().guide.klar) T.koLapp = true; }   // lappen sitter vid kön tills spelaren tryckt (u5)
@@ -475,6 +476,8 @@ function mBygg(){
   pyntRad.h = 76;
   for(let i = 0; i < s.gater; i++){ const k = s.klass[i] || 0, pd = D.PLAN[k + 1];
     poster.push({ rad: planRad(i), titel: tr((pd || D.PLAN[k]).namn), pris: pd ? pd.pris : null, niva: pd ? pd.niva : 0, krav: !!pd && s.bana < pd.bana, mal: arMal('plan') }); }
+  { const kab = Array.from({ length: s.gater }, (_, i) => [W.prisKabin(i), i]).filter(([p]) => p != null).sort((a, b) => a[0] - b[0])[0];   // den billigaste gatens stolar
+    if(kab) P('stol', kabinTitel(kab[1]), kabinText(kab[1]), kab[0], 0, () => W.byggKabin(kab[1]), 'bkabin'); }
   // Grupperna (rapporten u3): det som går att köpa överst med nivåns mål först, sedan det man sparar till, de låsta ihopfällda
   const nu = [], spara = [], last = [], klar = [], ord = (a, b) => (b.mal - a.mal) || (a.pris - b.pris);
   for(const p of poster){ if(p.pris == null) klar.push(p); else if(p.krav || s.niva < p.niva) last.push(p); else if(s.mynt >= p.pris) nu.push(p); else spara.push(p); }
@@ -505,17 +508,23 @@ function planRad(i){
     return rad(x, y, w, 'plan', tr(['Gate {0}: {1}', 'Gate {0}: {1}'], bokstav(i), tr(pd.namn)), tr(['{0}, {1} seats (now {2}).', '{0}, {1} platser (nu {2}).'], tr(pd.typ), pd.pax, D.PLAN[k].pax), fmt(pd.pris), () => W.nyttPlanKlass(i, n), { av: s.mynt < pd.pris, varfor: fattasMynt(pd.pris), kIkon: 'mynt', id: 'bplan' + i, markera: arMal('plan') });
   };
 }
+// Finare stolar vid en gate: knappen finns i Bygg (den billigaste gaten) och i gatens egen ruta
+const kabinText = (i) => tr(['Step {0} of {1} · +{2}% on tickets from this gate.', 'Steg {0} av {1} · +{2} % på biljetterna från den här gaten.'], (S().kabin[i] || 0) + 1, W.kabinMax(i), Math.round(KABIN.bonus * 100));
+const kabinTitel = (i) => tr(['Nicer seats, gate {0}', 'Finare stolar, gate {0}'], bokstav(i));
 function mGate(){
   const i = T.mdata.g, s = S(), p = V.plan[i], k = s.klass[i] || 0;
-  ruta(tr(['Gate {0}', 'Gate {0}'], bokstav(i)), forstaKlassVinst() ? 452 : 380);
+  ruta(tr(['Gate {0}', 'Gate {0}'], bokstav(i)), forstaKlassVinst() ? 524 : 452);
   const Ri = MR.inre;
   const c = R.planSida(k, s.farg, T.fi >> 1); rit(R.himmel(Ri.w >> 1, 39), Ri.x, Ri.y); rit(c, jamn(Ri.x + Ri.w / 2 - c.width), Ri.y + 66 - c.height * 2);
   txt(tr(D.PLAN[k].namn) + ' · ' + tr(D.PLAN[k].typ), Ri.x + Ri.w / 2, Ri.y + 92, { size: 15, bold: true, align: 'center', max: Ri.w });
-  txt(tr(['{0} seats · {1} coins per seat', '{0} platser · {1} mynt per plats'], D.PLAN[k].pax, fmt(D.PLAN[k].biljett * W.biljettMult(null))), Ri.x + Ri.w / 2, Ri.y + 114, { size: 12, align: 'center', farg: INK2, max: Ri.w });
+  txt(tr(['{0} seats · {1} coins per seat', '{0} platser · {1} mynt per plats'], D.PLAN[k].pax, fmt(D.PLAN[k].biljett * W.biljettMult(null) * W.kabinMult(i))), Ri.x + Ri.w / 2, Ri.y + 114, { size: 12, align: 'center', farg: INK2, max: Ri.w });
   const lage = !p ? '' : { borta: tr(['In the air: back in {0}', 'I luften: tillbaka om {0}'], W.tidText(p.t)), landar: tr(['Landing', 'Landar']), avstig: tr(['Travellers getting off', 'Resenärerna stiger av']), service: tr(['Refuelling and loading bags', 'Tankas och lastas']), ombord: tr(['Boarding', 'Ombordstigning']), taxiUt: tr(['Taxiing out', 'Taxar ut']), startar: tr(['Taking off', 'Lyfter']) }[p.lage] || '';
   txt(lage, Ri.x + Ri.w / 2, Ri.y + 136, { size: 13, align: 'center', farg: GRON, max: Ri.w });
   planRad(i)(Ri.x, Ri.y + 156, Ri.w);
-  if(forstaKlassVinst()) rad(Ri.x, Ri.y + 228, Ri.w, 'stol', tr(shop.PRODUKTER.forstaklass.namn), forstaKlassVinst(), shop.pris('forstaklass'), () => kopIAP('forstaklass', 'gate'), { farg: 'gul', id: 'gatefk', h: 64, kbw: 92 });
+  const pk = W.prisKabin(i);
+  if(pk != null) rad(Ri.x, Ri.y + 228, Ri.w, 'stol', kabinTitel(i), kabinText(i), fmt(pk), () => W.byggKabin(i), { av: s.mynt < pk, varfor: fattasMynt(pk), kIkon: 'mynt', id: 'gkabin', h: 64 });
+  else rad(Ri.x, Ri.y + 228, Ri.w, 'bock', kabinTitel(i), k + 1 < D.PLAN.length ? tr(['A bigger plane has room for even nicer seats.', 'Ett större plan har plats för ännu finare stolar.']) : tr(['Fully built.', 'Färdigbyggt.']), null, null, { h: 64 });
+  if(forstaKlassVinst()) rad(Ri.x, Ri.y + 300, Ri.w, 'stol', tr(shop.PRODUKTER.forstaklass.namn), forstaKlassVinst(), shop.pris('forstaklass'), () => kopIAP('forstaklass', 'gate'), { farg: 'gul', id: 'gatefk', h: 64, kbw: 92 });
 }
 function mStation(){
   const id = T.mdata.id, st = D.STATIONER[id], s = S();
@@ -606,7 +615,7 @@ function iapRad(k){
     const s = S(), p = shop.PRODUKTER[k], ag = p.once && s.ager[k];
     rad(x, y, w, p.ikon, tr(p.namn), k === 'forstaklass' && !ag && forstaKlassVinst() ? tr(p.text) + ' ' + forstaKlassVinst() : tr(p.text), ag ? '' : shop.pris(k), () => kopIAP(k, 'butik'), { kIkon: ag ? 'bock' : null, farg: ag ? 'gra' : 'gul', av: ag, id: 'iap' + k, h: 76, kbw: 92 });
     if(p.marke && !ag){ const mt = k === 'startpaket' && s.erbj.startpaket ? W.tidText((s.erbj.startpaket + 72 * 3600e3 - NU()) / 1000) : tr(p.marke), mw = jamn(Math.min(100, textBredd(mt, 11, true) + 14)), mx = x + w - 8 - mw;
-      g.fillStyle = INK; g.fillRect(mx - 2, y + 2, mw + 4, 18); g.fillStyle = k === 'forstaklass' ? '#e8584a' : k === 'helabolaget' ? '#4f7fa8' : '#f08a3c'; g.fillRect(mx, y + 4, mw, 14);
+      g.fillStyle = INK; g.fillRect(mx - 2, y + 2, mw + 4, 18); g.fillStyle = k === 'helabolaget' ? '#4f7fa8' : '#f08a3c'; g.fillRect(mx, y + 4, mw, 14);
       txt(mt, mx + mw / 2, y + 11, { size: 11, bold: true, farg: '#fff8ec', align: 'center', max: mw - 4 }); }
   };
 }
@@ -772,8 +781,8 @@ function mGava(){
     txt(v.m ? fmt(v.m) : '+' + v.b, x + kw / 2, y + 70, { size: 13, bold: true, align: 'center', farg: fg });
     if(klar) rit(R.ikon('bock'), x + kw / 2 - 2, y + 34);
   });
-  txt(tr(['Days in a row: {0}  ·  +{1}% bonus', 'Dagar i rad: {0}  ·  +{1} % bonus'], s.dag.svit, Math.min(100, Math.max(0, s.dag.svit - 1) * 10)), Ri.x + Ri.w / 2, Ri.y + 222, { size: 13, align: 'center', farg: INK2 });
-  txtBryt(tr(['A missed day never takes away what you have. Only the bonus starts over.', 'En missad dag tar aldrig bort det du har. Bara bonusen börjar om.']), Ri.x + 6, Ri.y + 246, Ri.w - 12, { size: 12, farg: INK2 });
+  txt(tr(['Gifts collected: {0}  ·  +{1}% bonus', 'Hämtade gåvor: {0}  ·  +{1} % bonus'], s.dag.svit, Math.min(100, Math.max(0, s.dag.svit - 1) * 10)), Ri.x + Ri.w / 2, Ri.y + 222, { size: 13, align: 'center', farg: INK2 });
+  txtBryt(tr(['A missed day never takes anything away. Your bonus stays.', 'En missad dag tar aldrig bort något. Din bonus finns kvar.']), Ri.x + 6, Ri.y + 246, Ri.w - 12, { size: 12, farg: INK2 });
   knapp(Ri.x, Ri.y + Ri.h - 52, Ri.w, 48, kan ? tr(['Collect', 'Hämta']) : tr(['Come back tomorrow', 'Kom tillbaka i morgon']), () => {
     const r = W.taGava(); if(!r) return; spela('gava'); konfetti(60); h('dagens_gava', { plats: 'dag' + r.dag });
     oppna('belon', { ikon: 'gava', titel: tr(['Day {0}: gift collected!', 'Dag {0}: gåvan hämtad!'], r.dag), text: [r.m ? '+' + fmt(r.m) + ' ' + tr(['coins', 'mynt']) : '', r.b ? '+' + r.b + ' ' + tr(['tickets', 'biljetter']) : ''].filter(Boolean).join('  ·  ') });
@@ -832,8 +841,8 @@ function mNiva(){
 }
 // Första klass efter «Härligt!» på nivå 3 och 5, en gång per nivå (p3); visaNytt kommer när rutan stängs
 function fkVidNiva(n){
-  const s = S(); if(!nyheter() || (n !== 3 && n !== 5) || W.forstaKlass() || (s.erbj['fk' + n])) return false;
-  s.erbj['fk' + n] = NU(); W.spara(); h('fk_niva_visad', { niva: n });
+  const s = S(); if(!nyheter() || (n !== 3 && n !== 5) || T.erbjPass || W.forstaKlass() || (s.erbj['fk' + n])) return false;
+  T.erbjPass = true; s.erbj['fk' + n] = NU(); W.spara(); h('fk_niva_visad', { niva: n });
   T.efterStang = () => visaNytt(n); oppna('erbj', { k: 'forstaklass', niva: n }); return true;
 }
 // ---------- natt och väder (s4) ----------
@@ -917,14 +926,14 @@ function mVarldKlar(){
   knapp(Ri.x, Ri.y + Ri.h - 50, Ri.w, 46, tr(['Stay a little longer', 'Stanna lite till']), stang, { farg: 'natt', id: 'vkok', size: 14 });
 }
 function mValkommen(){
-  const d = T.mdata, s = S(), visaNatt = d.miste > 0 && !W.nattflyg();
+  const d = T.mdata, visaNatt = d.natt && !W.nattflyg();
   ruta(tr(['Welcome back!', 'Välkommen tillbaka!']), visaNatt ? 440 : 330, { lasa: true });
   const Ri = MR.inre;
   txtBryt(tr(['The planes kept flying while you were away for {0}.', 'Planen fortsatte att flyga medan du var borta i {0}.'], W.tidText(d.borta)), Ri.x + 4, Ri.y + 10, Ri.w - 8, { size: 13 });
   rit(R.ikon('mynt'), Ri.x + Ri.w / 2 - 74, Ri.y + 60); txt('+' + fmt(d.fick), Ri.x + Ri.w / 2 - 34, Ri.y + 76, { size: 26, bold: true, farg: '#c8642a' });
   if(visaNatt){
-    txtBryt(tr(['The flights stopped after {0} hours and {1} coins were lost. Night Flights keeps them going for 24 hours.', 'Flygen stannade efter {0} timmar och {1} mynt gick förlorade. Nattflyg håller dem igång i 24 timmar.'], d.tak / 3600, fmt(d.miste)), Ri.x + 4, Ri.y + 110, Ri.w - 8, { size: 12, farg: ROD });
-    knapp(Ri.x, Ri.y + 168, Ri.w, 44, tr(shop.PRODUKTER.nattflyg.namn) + '  ' + shop.pris('nattflyg'), () => { h('erbjudande_visat', { plats: 'valkommen' }); kopIAP('nattflyg', 'valkommen'); }, { farg: 'gul', ikon: 'mane', id: 'vnatt', size: 14 });
+    txtBryt(tr(shop.PRODUKTER.nattflyg.text), Ri.x + 4, Ri.y + 110, Ri.w - 8, { size: 13, farg: INK2 });
+    knapp(Ri.x, Ri.y + 168, Ri.w, 44, tr(shop.PRODUKTER.nattflyg.namn) + '  ' + shop.pris('nattflyg'), () => kopIAP('nattflyg', 'valkommen'), { farg: 'gul', ikon: 'mane', id: 'vnatt', size: 14 });
   }
   knapp(Ri.x, Ri.y + Ri.h - 50, Ri.w, 46, tr(['Collect', 'Hämta']), () => { spela('kassa'); konfetti(40); stang(); }, { farg: 'gron', ikon: 'mynt', id: 'vhamta' });
 }
@@ -1045,7 +1054,8 @@ function visaErbj(k, plats){ oppna('erbj', { k }); h('erbjudande_visat', { plats
 function kollaErbjudanden(){
   const s = S(); if(T.modal || !s.guide.klar) return;
   const ev = W.handelse(); if(ev && !s.ev.sagt){ s.ev.sagt = true; W.spara(); toast(tr(['Event: Destination of the week! Send {0} flights to {1} in 3 days and win the Sunset colour.', 'Händelse: Veckans resmål! Skicka {0} flyg till {1} på 3 dagar och vinn färgen Solnedgång.'], ev.mal, tr(D.RUTTER.find(r => r.id === ev.rutt).namn)), 'stjarna'); h('handelse_start'); }
-  if(!s.ager.startpaket && !s.erbj.startpaket && s.sessioner >= 3 && NU() - T.sessionStart > 60e3 && (V.koIn.length >= 5 || s.niva >= 2)){ s.erbj.startpaket = NU(); W.spara(); visaErbj('startpaket'); }
+  if(!W.finnsAttKopa()) window.balans8?.ingetAttKopa();
+  if(!T.erbjPass && !s.ager.startpaket && !s.erbj.startpaket && s.sessioner >= 3 && NU() - T.sessionStart > 60e3 && (V.koIn.length >= 5 || s.niva >= 2)){ T.erbjPass = true; s.erbj.startpaket = NU(); W.spara(); visaErbj('startpaket'); }
 }
 
 // ================= tryck =================
@@ -1082,7 +1092,7 @@ let sist = performance.now(), erbjT = 0;
 function loop(){
   const nu = performance.now(), dt = Math.min(0.1, (nu - sist) / 1000); sist = nu;
   T.t += dt; T.dt = dt; T.fi = Math.floor(T.t * 8);
-  W.uppdatera(dt);
+  W.uppdatera(dt); window.balans8?.tick(dt);
   guideKoll();
   erbjT += dt; if(erbjT > 2){ erbjT = 0; kollaErbjudanden(); }
   if(!S().guide.klar) T.cam += (T.maxCam - T.cam) * Math.min(1, dt * 4);
@@ -1119,7 +1129,7 @@ async function start(){
   try { st8()?.start(STATS_APP, { version: VERSION, befintlig: !ny && s.sessioner > 1 }); } catch { /* ok */ }
   T.cam = T.maxCam;
   const borta = W.tidBorta();
-  if(borta) oppna('valkommen', borta);
+  if(borta){ oppna('valkommen', borta); if(borta.natt){ T.erbjPass = true; h('erbjudande_visat', { plats: 'valkommen' }); } }   // högst ett erbjudande per spelpass
   W.spara();
   shop.kopplaKop({ ge: W.geKop, sett: (tid) => S().tx.includes(tid), minns: (tid) => { S().tx.push(tid); S().tx = S().tx.slice(-60); W.spara(); }, ager: (k) => !!S().ager[k] });
   shop.startaKop((k) => { if(k){ spela('kop'); toast(tr(['Purchase complete!', 'Köpet är klart!']), shop.PRODUKTER[k]?.ikon || 'bock'); } });
