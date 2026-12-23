@@ -31,6 +31,7 @@ https://airport.8bitcat.io (servertestet godkänt). Koncept: `KONCEPT.md`.
 - **Ingen session arbetar i mappen efter detta.**
 
 ## Nästa steg
+0. **Släpp balansen (1.0.2)** från grenen `balans` när 1.0.1 är godkänd: `node slapp-gren.mjs` i balansagenten. Se BESLUT.md 23 dec. Kör sedan `node app/build.mjs` så att `app/www` följer med nästa appbygge.
 1. **När 1.0.1 är godkänd:** kontrollera att den är ute (`node asc/asc-app.mjs inskick`) och att Färgpaketet är APPROVED.
    Nyheterna visas då av sig själva (`spel/js/nytt.js`). Spelet har inget Game Center, så inga sådana bilder ska bytas.
 2. **Vid avslag:** `node asc/asc-app.mjs inskick` visar skälet. Läs `D:\GamesProjects\APPLE-FEL.md`, rätta, bygg via

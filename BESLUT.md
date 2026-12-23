@@ -98,3 +98,8 @@ Rekommenderade val som togs utan att fråga (appstore.md: «gå på rekommendera
 - 2026-12-22: Bygge 5 (omritningen) är VALID i TestFlight, Carl INSTALLED. Inskicket 8066df75 är orört och väntar på granskning (kollat 19:02).
 - 2026-12-23: AI-ljudet stängs av (AI_LJUD = false) i självuppdateringen 1.0.1 och appversion 1.0.1, eftersom inget godkännande från Carl finns nedskrivet. Nyheterna s1–s8, p3 och Färgpaketet är dolda i App Store-bygget 1.0 (1) och kommer med appversion 1.0.1 via granskningen (`spel/js/nytt.js`).
 - 2026-12-23: Självuppdateringen 1.0.1 ute 09:00. Appversion 1.0.1 (bygge 6) inskickad 11:08, inskick 87606dbc-260e-49c1-a4ae-daada0378da5, AFTER_APPROVAL, med Färgpaketet. Inga priser på köp som är ute är ändrade.
+- 2026-12-23: Balansen (balansagenten, grenen `balans`, för 1.0.2). Nya spelare får regel 2 (`S.bal = 2`, siffrorna i `spel/js/balans.js`). Den som redan spelar behåller regel 1: samma priser, mål, gåvor och bortapengar som i 1.0.1.
+  - Ny sak att köpa: Finare stolar vid varje gate (+2 % per steg). Målen räknar flyg i stället för resenärer från nivå 4. Tiden borta ger 2 % av farten (3 % med markpersonal).
+  - Gåvan dag 5 och 7 ger 20 och 40 biljetter (30 och 60) och bygguppdraget 15 (20). Gåvans bonus nollas aldrig. Högst ett erbjudande per pass. Märket «Populärast» är borta.
+  - `node krav.mjs airporttycoonidleplanes`: «I BALANS: Airport Tycoon: Idle Planes – 16 av 20 mål klaras (mätt 2026-12-23 18:48 UTC)». De 4 andra gäller väntetider, som spelet inte har.
+  - Prov: `tools/balansprov.cjs` (gamla sparfiler mot livekoden), `tools/genomspel.cjs` (spelar med riktiga tryck).
